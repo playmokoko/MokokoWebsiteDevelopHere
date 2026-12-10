@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Server Rules · Mokoko! Community Wiki</title>
+  <meta name="description" content="Official Mokoko Minecraft server rules covering Chat & Community, Gameplay & Fair Play, Zero Tolerance Exploits & Overworld Protection, Support & Help, and Autofishing.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Server Rules · Mokoko! Community Wiki">
+  <meta property="og:description" content="Official Mokoko Minecraft server rules covering Chat & Community, Gameplay & Fair Play, Zero Tolerance Exploits & Overworld Protection, Support & Help, and Autofishing.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Server Rules · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Official Mokoko Minecraft server rules covering Chat & Community, Gameplay & Fair Play, Zero Tolerance Exploits & Overworld Protection, Support & Help, and Autofishing.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO SERVER RULES — TOWN CHARTER & OVERWORLD SHIELD UI
+       Same Cocoa & Candlelight palette, unique heraldic crest &
+       Overworld vs. Resource World architecture under .mk-rules.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 72% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 8% 95%, rgba(224, 99, 107, .14), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(125, 191, 138, .12), transparent 60%);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-rules,
+    .mk-rules *,
+    .mk-rules *::before,
+    .mk-rules *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-rules button,
+    .mk-rules input,
+    .mk-rules select {
+      font-family: inherit;
+    }
+
+    .mk-rules button {
+      cursor: pointer;
+    }
+
+    .mk-rules a,
+    .mk-rules button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mk-rules h1,
+    .mk-rules h2,
+    .mk-rules h3,
+    .mk-rules .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-rules h1,
+    .mk-rules h2,
+    .mk-rules h3,
+    .mk-rules p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-rules .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-rules .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-rules .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-rules .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Charter Hero Banner */
+    .mk-rules-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 58% 60% at 84% 48%, rgba(224, 99, 107, .15), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(242, 184, 87, .16), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 68%, #7dbf8a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .42)) drop-shadow(0 0 28px rgba(224, 99, 107, .24));
+      animation: mkTitlePulse 6s ease-in-out infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .32)) drop-shadow(0 0 24px rgba(224, 99, 107, .18)); }
+      50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .58)) drop-shadow(0 0 36px rgba(224, 99, 107, .34)); }
+    }
+
+    /* Animated Heraldic Crest & Candlelight */
+    .mk-crest-glow {
+      animation: mkCrestPulse 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes mkCrestPulse {
+      from { opacity: .65; transform: scale(.96); }
+      to { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    /* Zero Tolerance Crimson Callout */
+    .mk-crimson-callout {
+      background: linear-gradient(165deg, rgba(224, 99, 107, .16), rgba(34, 24, 19, .94));
+      border: 1px solid rgba(224, 99, 107, .48);
+      outline: 1px dashed rgba(224, 99, 107, .28);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 210, 210, .08);
+    }
+
+    #rule-search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .mk-rules *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-rules [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-rules .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-rules .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-rules .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-rules-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-crimson-callout {
+      background: linear-gradient(165deg, rgba(224, 99, 107, .14), rgba(255, 248, 245, .96));
+      border-color: rgba(186, 62, 72, 0.45);
+      outline-color: rgba(186, 62, 72, 0.25);
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-rules .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-rules .text-slate-200,
+    [data-theme="light"] .mk-rules .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-rules .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-rules .bg-night-950,
+    [data-theme="light"] .mk-rules .bg-night-950\/70,
+    [data-theme="light"] .mk-rules .bg-night-950\/75,
+    [data-theme="light"] .mk-rules .bg-night-950\/80,
+    [data-theme="light"] .mk-rules .bg-night-950\/85,
+    [data-theme="light"] .mk-rules .bg-night-950\/90,
+    [data-theme="light"] .mk-rules .bg-night-900,
+    [data-theme="light"] .mk-rules .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar {
+        background: rgba(251, 245, 235, 0.98);
+      }
+      .mk-title-glow {
+        filter: none;
+        animation: none;
+      }
+      .mk-rules-hero {
+        box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 236, 200, .10);
+      }
+      .mk-crimson-callout {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 210, 210, .08);
+      }
+      .mk-rules .mk-glass-card {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-rules .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-rules .mk-glass-hover:hover {
+        transform: none;
+        border-color: rgba(242, 184, 87, .18);
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-brass-plaque {
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55);
+      }
+      [data-theme="light"] .mk-rules-hero,
+      [data-theme="light"] .mk-rules .mk-glass-card,
+      [data-theme="light"] .mk-rules .mk-glass-hover {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, 0.14);
+      }
+      .mk-sheen-card::before {
+        display: none !important;
+      }
+      .mk-crest-glow {
+        animation: none;
+      }
+      .mk-rules .nav-link.active {
+        box-shadow: none !important;
+      }
+      .mk-rules .nav-link.active::after {
+        box-shadow: none;
+      }
+      .mk-rules .nav-link,
+      #srch,
+      #snow-toggle,
+      #pledge-btn,
+      #world-compare-tabs button,
+      #rule-cats button {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-title-glow,
+      .mk-crest-glow {
+        animation: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <style id="tw-static">*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.border{border-width:1px}.p-2\.5{padding:0.625rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-9{padding:2.25rem}.transition-\[transform\,opacity\]{transition-property:transform,opacity;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.border-t{border-top-width:1px}.duration-300{transition-duration:300ms}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-2{padding-bottom:0.5rem}.pl-0{padding-left:0px}.pl-4{padding-left:1rem}.pr-12{padding-right:3rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.absolute{position:absolute}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.bg-crimson{background-color:rgb(224 99 107 / 1)}.bg-crimson\/10{background-color:rgb(224 99 107 / 0.1)}.bg-crimson\/15{background-color:rgb(224 99 107 / 0.15)}.bg-crimson\/20{background-color:rgb(224 99 107 / 0.2)}.bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color:rgb(242 184 87 / 0.15)}.bg-gold\/20{background-color:rgb(242 184 87 / 0.2)}.bg-ice\/10{background-color:rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color:rgb(165 201 217 / 0.15)}.bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-900\/90{background-color:rgb(29 19 16 / 0.9)}.bg-night-950\/70{background-color:rgb(20 13 10 / 0.7)}.bg-night-950\/75{background-color:rgb(20 13 10 / 0.75)}.bg-night-950\/80{background-color:rgb(20 13 10 / 0.8)}.bg-night-950\/85{background-color:rgb(20 13 10 / 0.85)}.bg-night-950\/90{background-color:rgb(20 13 10 / 0.9)}.bg-pine{background-color:rgb(125 191 138 / 1)}.bg-pine\/10{background-color:rgb(125 191 138 / 0.1)}.bg-pine\/15{background-color:rgb(125 191 138 / 0.15)}.bg-pine\/20{background-color:rgb(125 191 138 / 0.2)}.bg-pine\/25{background-color:rgb(125 191 138 / 0.25)}.border-crimson\/30{border-color:rgb(224 99 107 / 0.3)}.border-crimson\/35{border-color:rgb(224 99 107 / 0.35)}.border-crimson\/40{border-color:rgb(224 99 107 / 0.4)}.border-crimson\/45{border-color:rgb(224 99 107 / 0.45)}.border-dashed{border-style:dashed}.border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/10{border-color:rgb(242 184 87 / 0.1)}.border-gold\/15{border-color:rgb(242 184 87 / 0.15)}.border-gold\/20{border-color:rgb(242 184 87 / 0.2)}.border-gold\/25{border-color:rgb(242 184 87 / 0.25)}.border-gold\/30{border-color:rgb(242 184 87 / 0.3)}.border-gold\/35{border-color:rgb(242 184 87 / 0.35)}.border-gold\/40{border-color:rgb(242 184 87 / 0.4)}.border-gold\/45{border-color:rgb(242 184 87 / 0.45)}.border-ice\/15{border-color:rgb(165 201 217 / 0.15)}.border-ice\/25{border-color:rgb(165 201 217 / 0.25)}.border-ice\/30{border-color:rgb(165 201 217 / 0.3)}.border-ice\/35{border-color:rgb(165 201 217 / 0.35)}.border-ice\/40{border-color:rgb(165 201 217 / 0.4)}.border-pine{border-color:rgb(125 191 138 / 1)}.border-pine\/25{border-color:rgb(125 191 138 / 0.25)}.border-pine\/30{border-color:rgb(125 191 138 / 0.3)}.border-pine\/35{border-color:rgb(125 191 138 / 0.35)}.border-pine\/40{border-color:rgb(125 191 138 / 0.4)}.bottom-6{bottom:1.5rem}.col-span-full{grid-column:1 / -1}.fixed{position:fixed}.flex{display:flex}.flex-1{flex:1 1 0%}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.font-bold{font-weight:700}.font-display{font-family:"Fraunces",Georgia,serif}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-mono{font-family:"JetBrains Mono",monospace}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-semibold{font-weight:600}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.grid{display:grid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.hidden{display:none}.inline-flex{display:inline-flex}.italic{font-style:italic}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.leading-\[1\.06\]{line-height:1.06}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.left-1\/2{left:50%}.list-none{list-style-type:none}.max-w-\[300px\]{max-width:300px}.max-w-xl{max-width:36rem}.mb-0{margin-bottom:0px}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}.opacity-0{opacity:0}.overflow-x-auto{overflow-x:auto}.placeholder-slate-400::placeholder{color:rgb(191 174 151 / 1)}.pointer-events-none{pointer-events:none}.relative{position:relative}.right-2\.5{right:0.625rem}.right-3\.5{right:0.875rem}.right-6{right:1.5rem}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shrink-0{flex-shrink:0}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-center{text-align:center}.text-crimson{color:rgb(224 99 107 / 1)}.text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-pine{color:rgb(125 191 138 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-white{color:rgb(255 244 226 / 1)}.text-xs{font-size:0.75rem;line-height:1rem}.top-1\/2{top:50%}.tracking-wider{letter-spacing:0.05em}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.underline{text-decoration-line:underline}.uppercase{text-transform:uppercase}.w-11{width:2.75rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-full{width:100%}.whitespace-nowrap{white-space:nowrap}.z-40{z-index:40}.z-50{z-index:50}.focus\:border-gold:focus{border-color:rgb(242 184 87 / 1)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.hover\:bg-gold:hover{background-color:rgb(242 184 87 / 1)}.hover\:bg-gold\/20:hover{background-color:rgb(242 184 87 / 0.2)}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / 0.25)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / 0.2)}.hover\:bg-ice\/25:hover{background-color:rgb(165 201 217 / 0.25)}.hover\:bg-pine\/25:hover{background-color:rgb(125 191 138 / 0.25)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / 0.6)}.hover\:border-ice\/40:hover{border-color:rgb(165 201 217 / 0.4)}.hover\:border-pine\/45:hover{border-color:rgb(125 191 138 / 0.45)}.hover\:text-night-950:hover{color:rgb(20 13 10 / 1)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}.selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / 0.3)}.selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}@media (min-width:640px){.sm\:p-4{padding:1rem}.sm\:p-7{padding:1.75rem}.sm\:p-9{padding:2.25rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:flex-row{flex-direction:row}.sm\:inline{display:inline}.sm\:items-center{align-items:center}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:inline{display:inline}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:flex-row{flex-direction:row}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:items-start{align-items:flex-start}.lg\:justify-start{justify-content:flex-start}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-left{text-align:left}.lg\:w-\[340px\]{width:340px}}</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="mk-rules font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          📜 Be respectful, play fair, and do not harvest terrain in the main Overworld (use the Resource World instead). Enable JavaScript for the interactive rule search and world guide.
+        </p>
+      </noscript>
+
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#overworld-shield" data-section="overworld-shield" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🌍 Overworld Rule</a>
+          <a href="#rules-directory" data-section="rules-directory" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 All Rules</a>
+          <a href="#support-fishing" data-section="support-fishing" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🛟 Support &amp; Fishing</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Search Shortcut -->
+          <button
+            id="srch"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-colors"
+            title="Search rules (press /)"
+            aria-label="Search rules"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="kb-hint hidden md:inline px-1.5 py-0.5 text-[10px] font-mono bg-night-950/80 border border-gold/25 rounded text-slate-300">/</kbd>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TOWN SQUARE CHARTER HERO + HERALDIC SHIELD CREST                    -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-2">
+        <div class="mk-rules-hero rounded-3xl p-6 sm:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column (7 cols) -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <p class="font-display italic text-lg text-gold mb-1.5">Kindness, fair play &amp; pristine landscapes</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Server Rules</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+                Be respectful, play fair, and don't touch the Overworld's terrain. Everything else follows from that.
+              </p>
+
+              <!-- 3 Golden Pillars Pills -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-pine/35 text-xs font-semibold text-slate-200">
+                  <span class="w-2 h-2 rounded-full bg-pine"></span>
+                  <strong class="text-pine">Be Respectful</strong> in Chat
+                </span>
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-gold/35 text-xs font-semibold text-slate-200">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span>
+                  <strong class="text-gold">Play Fair</strong> · No Scams or Macros
+                </span>
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-crimson/40 text-xs font-semibold text-slate-200">
+                  <span class="w-2 h-2 rounded-full bg-crimson"></span>
+                  <strong class="text-crimson">Protect</strong> the Overworld
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Column (5 cols): Interactive Mokoko Heraldic Shield & Pledge -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-gold/25 p-4 text-center shadow-2xl">
+                <svg viewBox="0 0 180 156" class="w-full h-40 mx-auto" aria-hidden="true">
+                  <!-- Warm Aura -->
+                  <circle class="mk-crest-glow" cx="90" cy="78" r="58" fill="#f2b857" opacity=".14"/>
+                  <!-- Shield Outer Frame -->
+                  <path d="M90 16 L142 34 V78 C142 112 118 134 90 144 C62 134 38 112 38 78 V34 Z" fill="#261a15" stroke="#f2b857" stroke-width="3" stroke-linejoin="round"/>
+                  <!-- Shield Inner Stitched Trim -->
+                  <path d="M90 23 L135 39 V78 C135 107 114 127 90 136 C66 127 45 107 45 78 V39 Z" fill="none" stroke="#f2b857" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>
+                  <!-- Quartered Heraldic Panels -->
+                  <path d="M90 25 L133 40 V76 H90 Z" fill="#7dbf8a" opacity=".2"/>
+                  <path d="M90 25 L47 40 V76 H90 Z" fill="#a5c9d9" opacity=".18"/>
+                  <path d="M47 76 H90 V134 C67 125 47 106 47 76 Z" fill="#f2b857" opacity=".16"/>
+                  <path d="M90 76 H133 C133 106 113 125 90 134 Z" fill="#e0636b" opacity=".2"/>
+                  <!-- Center Golden Heart / Pine Emblem -->
+                  <circle cx="90" cy="76" r="20" fill="#140d0a" stroke="#f2b857" stroke-width="2"/>
+                  <path d="M90 65 L96 75 H92 L98 85 H82 L88 75 H84 Z" fill="#7dbf8a"/>
+                  <rect x="88.5" y="85" width="3" height="4" fill="#8a5a36"/>
+                  <!-- Crown Star -->
+                  <polygon points="90,6 92.5,11 98,11.8 94,15.5 95,21 90,18.3 85,21 86,15.5 82,11.8 87.5,11" fill="#f2b857"/>
+                </svg>
+
+                <button
+                  type="button"
+                  id="pledge-btn"
+                  class="mt-2 w-full py-2 px-3 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 font-mono text-xs font-bold text-pine transition-colors"
+                >
+                  🛡️ Take the Cozy Citizen Pledge
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: STRICT OVERWORLD PROTECTION CALLOUT + WORLD COMPARISON   -->
+      <!-- =================================================================== -->
+      <section id="overworld-shield" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-crimson/15 border border-crimson/40 text-crimson text-xs font-mono font-bold uppercase tracking-wider">Zero Tolerance</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🌍 Exploits &amp; Griefing — Zero Tolerance</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Zero-Tolerance Exploits Banner + Strict Overworld Protection Callout -->
+        <div class="mk-crimson-callout rounded-3xl p-6 sm:p-7 mb-5">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+            <div class="space-y-4 flex-1">
+              <!-- Bug / Exploit Rule -->
+              <div class="flex items-start gap-3.5 rounded-2xl bg-night-950/75 border border-crimson/35 p-4">
+                <span class="w-9 h-9 rounded-xl bg-crimson/20 border border-crimson/45 text-crimson flex items-center justify-center text-lg shrink-0">🚫</span>
+                <div class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  <strong class="text-white">No bugs or exploits:</strong> if you find one, report it immediately. Using exploits results in an <strong class="text-crimson">instant ban and data wipe, no exceptions</strong>.
+                </div>
+              </div>
+
+              <!-- Strict Overworld Protection Callout (Verbatim Preserved) -->
+              <div class="flex items-start gap-3.5 rounded-2xl bg-night-950/85 border border-gold/35 p-4">
+                <span class="w-9 h-9 rounded-xl bg-gold/20 border border-gold/45 text-gold flex items-center justify-center text-lg shrink-0">🏔️</span>
+                <div class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  <b class="text-gold">Strict Overworld protection:</b> the main Overworld is for building, living, and exploring only. Mass mining, stripping trees, digging massive holes, or harvesting terrain for blocks is strictly illegal there — use the <strong class="text-pine">Resource World</strong> for materials instead. Anyone caught defacing, resource-raiding, or destroying the main world will be severely punished, up to a permanent ban.
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive World Guide Switcher (Overworld vs Resource World) -->
+            <div class="lg:w-[340px] shrink-0 rounded-2xl bg-night-950/85 border border-gold/25 p-4">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2.5">Where Should I Gather Blocks?</div>
+              <div class="grid grid-cols-2 gap-1.5 mb-3" id="world-compare-tabs">
+                <button type="button" data-wtab="overworld" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-gold/20 border-gold text-gold">🏡 Overworld</button>
+                <button type="button" data-wtab="resource" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-night-900 border-gold/20 text-slate-300 hover:border-pine/45 hover:text-white">⛏️ Resource World</button>
+              </div>
+              <div id="world-compare-body"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: SEARCHABLE RULEBOOK (CHAT & COMMUNITY + FAIR PLAY)       -->
+      <!-- =================================================================== -->
+      <section id="rules-directory" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Community Charter</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">📜 Chat, Community &amp; Fair Play</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-3.5 sm:p-4 border-gold/25 shadow-xl mb-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative flex-1">
+              <input
+                id="rule-search"
+                type="search"
+                placeholder="🔍 Search rules (e.g. respectful, english, spam, trolling, scamming, afk, mods, autofish)…"
+                aria-label="Search server rules"
+                class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+              >
+              <kbd id="rule-kbd" class="kb-hint absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-night-900 border border-gold/20 rounded pointer-events-none">/</kbd>
+              <button
+                type="button"
+                id="rule-clear"
+                aria-label="Clear search"
+                title="Clear search"
+                hidden
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-colors"
+              >✕</button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="rule-cats" aria-label="Filter rules by category">
+              <button type="button" data-rcat="All" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-gold/20 border-gold text-gold">✨ All (8)</button>
+              <button type="button" data-rcat="Chat" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">💬 Chat &amp; Community (4)</button>
+              <button type="button" data-rcat="FairPlay" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">⚖️ Fair Play &amp; Mods (4)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Rule Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="rules-grid"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: SUPPORT & HELP + FISHING AUTOFISH POLICY                 -->
+      <!-- =================================================================== -->
+      <section id="support-fishing" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Help &amp; Policies</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🛟 Support, Help &amp; Fishing</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Support & Help Card -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 border-ice/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 class="font-display font-bold text-white text-2xl flex items-center gap-2.5 mb-0">
+                  <span>🛟</span> Support &amp; Help
+                </h3>
+                <span class="px-2.5 py-0.5 rounded-lg bg-ice/15 border border-ice/35 font-mono text-[11px] font-bold text-ice">Staff Team</span>
+              </div>
+
+              <ul class="space-y-3 text-sm sm:text-base text-slate-200 list-none pl-0 mb-5">
+                <li class="flex items-start gap-3 rounded-xl bg-night-950/70 border border-ice/15 p-3.5">
+                  <span class="text-ice font-bold shrink-0">📸</span>
+                  <span><strong class="text-white">Lost items:</strong> if you lose items to a bug or glitch, contact the staff team — screenshots or video help a lot.</span>
+                </li>
+                <li class="flex items-start gap-3 rounded-xl bg-night-950/70 border border-ice/15 p-3.5">
+                  <span class="text-gold font-bold shrink-0">💬</span>
+                  <span><strong class="text-white">Ask questions:</strong> if you're ever unsure about a rule, just ask a staff member.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-gold/10 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">Need help with an issue or bug report?</span>
+              <a
+                href="https://discord.com/channels/1536291359143759964/1539247560563105832"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs font-bold transition-colors"
+              >
+                <span>🎫 Open Support Ticket →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Fishing Autofish Rule Card -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 border-pine/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 class="font-display font-bold text-white text-2xl flex items-center gap-2.5 mb-0">
+                  <span>🎣</span> Fishing
+                </h3>
+                <span class="px-2.5 py-0.5 rounded-lg bg-pine/15 border border-pine/35 font-mono text-[11px] font-bold text-pine">1 Account Max</span>
+              </div>
+
+              <div class="rounded-2xl bg-night-950/75 border border-pine/25 p-4 mb-4">
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-0">
+                  You can autofish using any client, however <strong class="text-pine">only one account per person</strong> is allowed to autofish — <strong class="text-crimson">no alts</strong>. See the <a href="../fishing" class="text-ice underline font-semibold">Fishing</a> section for how the plugin itself works.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="rounded-xl bg-pine/10 border border-pine/30 px-3 py-2.5 text-pine font-semibold">
+                  ✅ 1 Main Account Autofishing
+                </div>
+                <div class="rounded-xl bg-crimson/10 border border-crimson/30 px-3 py-2.5 text-crimson font-semibold">
+                  ❌ Alt Accounts Autofishing
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 mt-4 border-t border-gold/10 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">PyroFishingPro tiers, entropy &amp; augments</span>
+              <a href="../fishing" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-ice text-xs font-bold transition-colors">
+                <span>🐟 Fishing Guide →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../getting-started/joining">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Joining the Server</span>
+      </a>
+      <a class="pagenav-card next" href="../gameplay/survival">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Survival Basics</span>
+      </a>
+    </div>
+  </main>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. ALL CHAT, COMMUNITY & FAIR PLAY RULES (100% VERBATIM PRESERVED)
+  // =========================================================================
+  const RULES = [
+    // Chat & Community (4)
+    {
+      cat: "Chat",
+      catLabel: "Chat & Community",
+      icon: "🤝",
+      title: "Be respectful",
+      desc: "Treat all players and staff with respect at all times.",
+      tone: "pine"
+    },
+    {
+      cat: "Chat",
+      catLabel: "Chat & Community",
+      icon: "💬",
+      title: "English preferred",
+      desc: "We encourage English in the main chat so everyone can connect and make friends, but other languages are allowed.",
+      tone: "ice"
+    },
+    {
+      cat: "Chat",
+      catLabel: "Chat & Community",
+      icon: "🔕",
+      title: "No spam",
+      desc: "Avoid flooding the chat or using excessive capital letters.",
+      tone: "gold"
+    },
+    {
+      cat: "Chat",
+      catLabel: "Chat & Community",
+      icon: "✨",
+      title: "Appropriate content only",
+      desc: "Keep the chat clean and free of inappropriate topics.",
+      tone: "pine"
+    },
+
+    // Gameplay & Fair Play (4)
+    {
+      cat: "FairPlay",
+      catLabel: "Gameplay & Fair Play",
+      icon: "🎭",
+      title: "Trolling boundaries",
+      desc: "Light trolling is allowed, but don't take it too far — know your limits. If a player reports you, staff have the final say on punishments.",
+      tone: "gold"
+    },
+    {
+      cat: "FairPlay",
+      catLabel: "Gameplay & Fair Play",
+      icon: "🚫",
+      title: "No scamming",
+      desc: "Scamming is strictly prohibited both in-game and outside (Discord, etc).",
+      tone: "crimson"
+    },
+    {
+      cat: "FairPlay",
+      catLabel: "Gameplay & Fair Play",
+      icon: "💤",
+      title: "AFK policy",
+      desc: "Standard AFK is perfectly fine. Do not use auto-clickers or macros while away.",
+      tone: "ice"
+    },
+    {
+      cat: "FairPlay",
+      catLabel: "Gameplay & Fair Play",
+      icon: "🧩",
+      title: "Mod usage",
+      desc: "Quality-of-life mods (like Tweakeroo from Modrinth) are fine. Our anti-cheat may kick you if a mod pushes things too far.",
+      tone: "pine"
+    }
+  ];
+
+  const TONE_STYLES = {
+    pine:    { border: "border-pine/30",    badge: "bg-pine/15 text-pine border-pine/35" },
+    ice:     { border: "border-ice/30",     badge: "bg-ice/15 text-ice border-ice/35" },
+    gold:    { border: "border-gold/30",    badge: "bg-gold/15 text-gold border-gold/35" },
+    crimson: { border: "border-crimson/35", badge: "bg-crimson/15 text-crimson border-crimson/35" }
+  };
+
+  let curRuleCat = "All";
+
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  // =========================================================================
+  // 2. TOAST & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2600);
+  }
+
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  // Cozy Citizen Pledge Button
+  const pledgeBtn = $("pledge-btn");
+  let pledged = false;
+  try { pledged = localStorage.getItem("mk-rules-pledged") === "1"; } catch (e) {}
+  function updatePledgeBtn() {
+    if (pledged) {
+      pledgeBtn.textContent = "✅ Cozy Citizen Pledge Signed!";
+      pledgeBtn.className = "mt-2 w-full py-2 px-3 rounded-xl bg-pine/25 border border-pine font-mono text-xs font-bold text-pine transition-colors";
+    } else {
+      pledgeBtn.textContent = "🛡️ Take the Cozy Citizen Pledge";
+      pledgeBtn.className = "mt-2 w-full py-2 px-3 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 font-mono text-xs font-bold text-pine transition-colors";
+    }
+  }
+  updatePledgeBtn();
+  pledgeBtn.onclick = () => {
+    pledged = !pledged;
+    try { localStorage.setItem("mk-rules-pledged", pledged ? "1" : "0"); } catch (e) {}
+    updatePledgeBtn();
+    showToast(pledged ? "🛡️ Thank you for keeping Mokoko cozy & fair!" : "Pledge reset");
+  };
+
+  // =========================================================================
+  // 3. INTERACTIVE OVERWORLD VS. RESOURCE WORLD SWITCHER
+  // =========================================================================
+  const WORLD_GUIDE = {
+    overworld: {
+      allowed: [
+        "Building cozy homes, bases, and towns",
+        "Living, farming, and exploring",
+        "Protecting your builds with Land Claims"
+      ],
+      forbidden: [
+        "Mass mining or digging massive holes",
+        "Stripping forests or harvesting terrain for blocks"
+      ]
+    },
+    resource: {
+      allowed: [
+        "Mass mining ores, stone, sand, and dirt",
+        "Chopping trees and gathering building blocks",
+        "Farming natural resources freely"
+      ],
+      forbidden: [
+        "Permanent bases (world resets periodically)"
+      ]
+    }
+  };
+
+  let curWorldTab = "overworld";
+
+  function renderWorldCompare() {
+    document.querySelectorAll("#world-compare-tabs button[data-wtab]").forEach(btn => {
+      const active = btn.dataset.wtab === curWorldTab;
+      btn.className = active
+        ? (curWorldTab === "overworld"
+            ? "px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-gold/20 border-gold text-gold"
+            : "px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-pine/20 border-pine text-pine")
+        : "px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-night-900 border-gold/20 text-slate-300 hover:border-pine/45 hover:text-white";
+    });
+
+    const data = WORLD_GUIDE[curWorldTab];
+    $("world-compare-body").innerHTML = `
+      <div class="space-y-2 text-xs">
+        <div class="rounded-xl bg-pine/10 border border-pine/30 p-2.5 space-y-1">
+          <div class="font-mono font-bold text-pine uppercase text-[10px]">✅ Allowed</div>
+          ${data.allowed.map(item => `<div class="text-slate-200 leading-snug">• ${esc(item)}</div>`).join("")}
+        </div>
+        <div class="rounded-xl bg-crimson/10 border border-crimson/30 p-2.5 space-y-1">
+          <div class="font-mono font-bold text-crimson uppercase text-[10px]">❌ Not Allowed</div>
+          ${data.forbidden.map(item => `<div class="text-slate-200 leading-snug">• ${esc(item)}</div>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  $("world-compare-tabs").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-wtab]");
+    if (!btn) return;
+    curWorldTab = btn.dataset.wtab;
+    renderWorldCompare();
+  });
+
+  // =========================================================================
+  // 4. SEARCHABLE RULEBOOK RENDERER
+  // =========================================================================
+  function renderRules() {
+    const rawQ = $("rule-search").value;
+    const q = rawQ.toLowerCase().trim();
+    $("rule-clear").hidden = rawQ.length === 0;
+    $("rule-kbd").hidden = rawQ.length > 0;
+
+    const filtered = RULES.filter(rule => {
+      if (curRuleCat !== "All" && rule.cat !== curRuleCat) return false;
+      if (!q) return true;
+      return rule.title.toLowerCase().includes(q) ||
+        rule.desc.toLowerCase().includes(q) ||
+        rule.catLabel.toLowerCase().includes(q);
+    });
+
+    const grid = $("rules-grid");
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="col-span-full mk-glass-card rounded-2xl p-9 text-center">
+          <div class="text-3xl mb-2">📜</div>
+          <h3 class="font-display font-bold text-white text-lg mb-1">No rules match "${esc(rawQ)}"</h3>
+          <p class="text-sm text-slate-400 mb-4">Try searching for another keyword or reset the category filter.</p>
+          <button type="button" id="rule-reset-btn" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-colors">🔄 Show All Rules</button>
+        </div>
+      `;
+      const rb = $("rule-reset-btn");
+      if (rb) rb.onclick = () => {
+        $("rule-search").value = "";
+        curRuleCat = "All";
+        document.querySelectorAll("#rule-cats button").forEach(b => {
+          const active = b.dataset.rcat === "All";
+          b.className = active
+            ? "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-gold/20 border-gold text-gold"
+            : "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white";
+        });
+        renderRules();
+      };
+      return;
+    }
+
+    grid.innerHTML = filtered.map((rule, idx) => {
+      const st = TONE_STYLES[rule.tone];
+      return `
+        <article class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 flex flex-col justify-between gap-3 ${st.border}">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border ${st.badge}">${esc(rule.catLabel)}</span>
+              <span class="font-mono text-xs text-slate-400">#0${idx + 1}</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg flex items-center gap-2 mb-1.5">
+              <span>${rule.icon}</span>
+              <span>${esc(rule.title)}</span>
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">${esc(rule.desc)}</p>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  $("rule-cats").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-rcat]");
+    if (!btn) return;
+    curRuleCat = btn.dataset.rcat;
+    document.querySelectorAll("#rule-cats button").forEach(b => {
+      const active = b.dataset.rcat === curRuleCat;
+      b.className = active
+        ? "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-gold/20 border-gold text-gold"
+        : "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white";
+    });
+    renderRules();
+  });
+
+  $("rule-search").addEventListener("input", renderRules);
+  $("rule-clear").addEventListener("click", () => {
+    $("rule-search").value = "";
+    $("rule-search").focus();
+    renderRules();
+  });
+
+  // =========================================================================
+  // 5. SNOWFALL, KEYBOARD SHORTCUTS & SCROLL-SPY
+  // =========================================================================
+  const isTouch = matchMedia("(hover: none)").matches;
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+  let lastSnowW = 0;
+  let maxSnowH = 0;
+  let snowResizeTimer = null;
+
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 20 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.hidden) {
+      snowAnimId = null;
+      return;
+    }
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
+
+  // Search Shortcut & Keyboard Shortcuts
+  $("srch").onclick = () => {
+    $("rules-directory").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("rule-search").focus({ preventScroll: true }), 260);
+  };
+
+  document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      e.preventDefault();
+      $("rules-directory").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("rule-search").focus({ preventScroll: true }), 220);
+    }
+    if (e.key === "Escape" && document.activeElement === $("rule-search")) {
+      $("rule-search").value = "";
+      $("rule-search").blur();
+      renderRules();
+    }
+  });
+
+  // Back to Top (boolean-gated so DOM is only touched on state flip)
+  const btt = $("btt");
+  let bttShown = false;
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy (IntersectionObserver: 1px band at 175px + footer observer)
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
+    let spyLocked = false;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
+
+    const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const syncActive = () => {
+      if (spyLocked) return;
+      setActiveHref(footerInView ? lastHref : currentSectionHref);
+    };
+
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
+    };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const targetHref = link.getAttribute("href");
+        currentSectionHref = targetHref;
+        setActiveHref(targetHref);
+        spyLocked = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          spyLocked = false;
+          syncActive();
+        }, 900);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
+    }, { passive: true });
+
+    buildSectionObserver();
+    setActiveHref(null);
+  }
+
+  // Boot
+  function initRulesPage() {
+    renderWorldCompare();
+    renderRules();
+    initScrollSpy();
+    resizeSnow(true);
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
+      setSnow(false);
+    } else {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initRulesPage();
+  } else {
+    window.addEventListener("load", initRulesPage);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Survival Basics · Mokoko! Community Wiki</title>
+  <meta name="description" content="Standard survival rules, world settings (Mainworld Hard, Resource World Easy, Nether & End Hard, keep-inventory on, mob griefing disabled), and all 23 essential survival commands on the Mokoko Minecraft server.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Survival Basics · Mokoko! Community Wiki">
+  <meta property="og:description" content="Standard survival rules, world settings (Mainworld Hard, Resource World Easy, Nether & End Hard, keep-inventory on, mob griefing disabled), and all 23 essential survival commands on the Mokoko Minecraft server.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Survival Basics · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Standard survival rules, world settings (Mainworld Hard, Resource World Easy, Nether & End Hard, keep-inventory on, mob griefing disabled), and all 23 essential survival commands on the Mokoko Minecraft server.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO SURVIVAL BASICS — ADVENTURER'S CHARTER EDITION
+       Same Cocoa & Candlelight palette, distinct editorial &
+       bento-deck layout scoped under .mk-survival.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
+        radial-gradient(ellipse 55% 40% at 10% 95%, rgba(125, 191, 138, .12), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 95% 95%, rgba(224, 99, 107, .12), transparent 60%);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-survival,
+    .mk-survival *,
+    .mk-survival *::before,
+    .mk-survival *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-survival button,
+    .mk-survival input,
+    .mk-survival select {
+      font-family: inherit;
+    }
+
+    .mk-survival button {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .mk-survival a,
+    .mk-survival button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mk-survival h1,
+    .mk-survival h2,
+    .mk-survival h3,
+    .mk-survival .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-survival h1,
+    .mk-survival h2,
+    .mk-survival h3,
+    .mk-survival p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-survival .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-survival .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-survival .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-survival .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Panoramic Charter Hero Arch */
+    .mk-charter-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 55% at 50% 0%, rgba(242, 184, 87, .18), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 15% 100%, rgba(125, 191, 138, .12), transparent 65%),
+        radial-gradient(ellipse 45% 40% at 85% 100%, rgba(224, 99, 107, .12), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .20);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .42)) drop-shadow(0 0 30px rgba(224, 99, 107, .22));
+      animation: mkTitlePulse 6s ease-in-out infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .32)) drop-shadow(0 0 24px rgba(224, 99, 107, .18)); }
+      50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .58)) drop-shadow(0 0 38px rgba(224, 99, 107, .32)); }
+    }
+
+    /* Animated Pixel Campfire & Waystone Compass */
+    .mk-flame-outer {
+      transform-origin: 48px 54px;
+      animation: mkFlameDance 1.6s ease-in-out infinite alternate;
+    }
+    .mk-flame-inner {
+      transform-origin: 48px 54px;
+      animation: mkFlameDance 1.1s ease-in-out infinite alternate-reverse;
+    }
+    .mk-campfire-stoked .mk-flame-outer {
+      animation-duration: .45s;
+      transform: scale(1.16);
+    }
+    .mk-spark {
+      animation: mkSparkRise 2.2s ease-out infinite;
+    }
+    .mk-spark:nth-child(2) { animation-delay: -0.7s; }
+    .mk-spark:nth-child(3) { animation-delay: -1.4s; }
+    @keyframes mkFlameDance {
+      0% { transform: scaleY(.95) skewX(-2deg); }
+      100% { transform: scaleY(1.07) skewX(2deg); }
+    }
+    @keyframes mkSparkRise {
+      0% { opacity: 0; transform: translateY(0) scale(.7); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-22px) scale(1.1); }
+    }
+
+    .mk-compass-needle {
+      transform-origin: 48px 48px;
+      transition: transform .65s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    /* Section Header Ornament */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    /* Command Bento Card Accent Strip */
+    .mk-cmd-card {
+      position: relative;
+      border-left-width: 3px;
+    }
+
+    /* Calm Mode */
+    .calm #snow-canvas,
+    .calm .mk-sheen-card::before { display: none !important; }
+    .calm .mk-title-glow,
+    .calm .mk-flame-outer,
+    .calm .mk-flame-inner,
+    .calm .mk-spark { animation: none !important; }
+
+    #cmd-search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .mk-survival *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-survival [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-survival .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-survival .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-survival .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-charter-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-survival .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-survival .text-slate-200,
+    [data-theme="light"] .mk-survival .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-survival .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-survival .bg-night-950,
+    [data-theme="light"] .mk-survival .bg-night-950\/70,
+    [data-theme="light"] .mk-survival .bg-night-950\/75,
+    [data-theme="light"] .mk-survival .bg-night-950\/80,
+    [data-theme="light"] .mk-survival .bg-night-950\/85,
+    [data-theme="light"] .mk-survival .bg-night-950\/90,
+    [data-theme="light"] .mk-survival .bg-night-900,
+    [data-theme="light"] .mk-survival .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar {
+        background: rgba(251, 245, 235, 0.98);
+      }
+      .mk-title-glow {
+        filter: none;
+        animation: none;
+      }
+      .mk-charter-hero {
+        box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 236, 200, .10);
+      }
+      .mk-survival .mk-glass-card {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-survival .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-survival .mk-glass-hover:hover {
+        transform: none;
+        border-color: rgba(242, 184, 87, .18);
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-brass-plaque {
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55);
+      }
+      [data-theme="light"] .mk-charter-hero,
+      [data-theme="light"] .mk-survival .mk-glass-card,
+      [data-theme="light"] .mk-survival .mk-glass-hover {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, 0.14);
+      }
+      .mk-sheen-card::before {
+        display: none !important;
+      }
+      .mk-flame-outer,
+      .mk-flame-inner,
+      .mk-spark {
+        animation: none;
+      }
+      .mk-survival .nav-link.active {
+        box-shadow: none !important;
+      }
+      .mk-survival .nav-link.active::after {
+        box-shadow: none;
+      }
+      .mk-survival .nav-link,
+      #srch,
+      #snow-toggle,
+      #calm-toggle,
+      #cmd-cats button,
+      #cmd-grid [data-copy-cmd] {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-title-glow,
+      .mk-flame-outer,
+      .mk-flame-inner,
+      .mk-spark {
+        animation: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <style id="tw-static">.bg-gold\/20{background-color:rgb(242 184 87 / 0.2)}.bg-night-950\/70{background-color:rgb(20 13 10 / 0.7)}.border-gold{border-color:rgb(242 184 87 / 1)}.hover\:border-ice\/40:hover{border-color:rgb(165 201 217 / 0.4)}*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.border{border-width:1px}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-9{padding:2.25rem}.transition-\[transform\,opacity\]{transition-property:transform,opacity;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.border-b{border-bottom-width:1px}.border-l-crimson{border-left-color:rgb(224 99 107 / 1)}.border-l-gold{border-left-color:rgb(242 184 87 / 1)}.border-l-ice{border-left-color:rgb(165 201 217 / 1)}.border-l-pine{border-left-color:rgb(125 191 138 / 1)}.border-t{border-top-width:1px}.duration-300{transition-duration:300ms}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pl-4{padding-left:1rem}.pr-12{padding-right:3rem}.pt-3{padding-top:0.75rem}.-bottom-2{bottom:-0.5rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.absolute{position:absolute}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.bg-crimson{background-color:rgb(224 99 107 / 1)}.bg-crimson\/15{background-color:rgb(224 99 107 / 0.15)}.bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color:rgb(242 184 87 / 0.15)}.bg-ice{background-color:rgb(165 201 217 / 1)}.bg-ice\/10{background-color:rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color:rgb(165 201 217 / 0.15)}.bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-900\/90{background-color:rgb(29 19 16 / 0.9)}.bg-night-950\/75{background-color:rgb(20 13 10 / 0.75)}.bg-night-950\/80{background-color:rgb(20 13 10 / 0.8)}.bg-night-950\/85{background-color:rgb(20 13 10 / 0.85)}.bg-night-950\/90{background-color:rgb(20 13 10 / 0.9)}.bg-pine{background-color:rgb(125 191 138 / 1)}.bg-pine\/10{background-color:rgb(125 191 138 / 0.1)}.bg-pine\/15{background-color:rgb(125 191 138 / 0.15)}.bg-pine\/20{background-color:rgb(125 191 138 / 0.2)}.bg-transparent{background-color:transparent}.bg-white\/5{background-color:rgb(255 244 226 / 0.05)}.border-crimson\/25{border-color:rgb(224 99 107 / 0.25)}.border-crimson\/30{border-color:rgb(224 99 107 / 0.3)}.border-crimson\/35{border-color:rgb(224 99 107 / 0.35)}.border-crimson\/40{border-color:rgb(224 99 107 / 0.4)}.border-dashed{border-style:dashed}.border-gold\/10{border-color:rgb(242 184 87 / 0.1)}.border-gold\/15{border-color:rgb(242 184 87 / 0.15)}.border-gold\/20{border-color:rgb(242 184 87 / 0.2)}.border-gold\/25{border-color:rgb(242 184 87 / 0.25)}.border-gold\/30{border-color:rgb(242 184 87 / 0.3)}.border-gold\/35{border-color:rgb(242 184 87 / 0.35)}.border-gold\/40{border-color:rgb(242 184 87 / 0.4)}.border-ice\/25{border-color:rgb(165 201 217 / 0.25)}.border-ice\/30{border-color:rgb(165 201 217 / 0.3)}.border-ice\/35{border-color:rgb(165 201 217 / 0.35)}.border-pine\/25{border-color:rgb(125 191 138 / 0.25)}.border-pine\/30{border-color:rgb(125 191 138 / 0.3)}.border-pine\/35{border-color:rgb(125 191 138 / 0.35)}.border-pine\/40{border-color:rgb(125 191 138 / 0.4)}.border-pine\/45{border-color:rgb(125 191 138 / 0.45)}.border-pine\/50{border-color:rgb(125 191 138 / 0.5)}.bottom-6{bottom:1.5rem}.col-span-full{grid-column:1 / -1}.cursor-pointer{cursor:pointer}.fixed{position:fixed}.flex{display:flex}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.font-bold{font-weight:700}.font-display{font-family:"Fraunces",Georgia,serif}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-mono{font-family:"JetBrains Mono",monospace}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-semibold{font-weight:600}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.grid{display:grid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-16{height:4rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-24{height:6rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.hidden{display:none}.inline-flex{display:inline-flex}.italic{font-style:italic}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.leading-\[1\.06\]{line-height:1.06}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.left-1\/2{left:50%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-xl{max-width:36rem}.mb-0{margin-bottom:0px}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-7{margin-bottom:1.75rem}.min-w-0{min-width:0px}.mt-1{margin-top:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}.opacity-0{opacity:0}.opacity-90{opacity:0.9}.overflow-x-auto{overflow-x:auto}.placeholder-slate-400::placeholder{color:rgb(191 174 151 / 1)}.placeholder-slate-500::placeholder{color:rgb(154 138 118 / 1)}.pointer-events-none{pointer-events:none}.relative{position:relative}.right-2\.5{right:0.625rem}.right-3\.5{right:0.875rem}.right-6{right:1.5rem}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}.select-none{user-select:none}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shrink-0{flex-shrink:0}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-center{text-align:center}.text-crimson{color:rgb(224 99 107 / 1)}.text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-left{text-align:left}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-pine{color:rgb(125 191 138 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-white{color:rgb(255 244 226 / 1)}.text-xs{font-size:0.75rem;line-height:1rem}.top-1\/2{top:50%}.tracking-wider{letter-spacing:0.05em}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.underline{text-decoration-line:underline}.uppercase{text-transform:uppercase}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-16{width:4rem}.w-2\.5{width:0.625rem}.w-20{width:5rem}.w-24{width:6rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-full{width:100%}.whitespace-nowrap{white-space:nowrap}.z-40{z-index:40}.z-50{z-index:50}.focus\:border-gold:focus{border-color:rgb(242 184 87 / 1)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:bg-gold{background-color:rgb(242 184 87 / 1)}.group:hover .group-hover\:bg-ice{background-color:rgb(165 201 217 / 1)}.group:hover .group-hover\:text-night-950{color:rgb(20 13 10 / 1)}.hover\:bg-gold:hover{background-color:rgb(242 184 87 / 1)}.hover\:bg-gold\/15:hover{background-color:rgb(242 184 87 / 0.15)}.hover\:bg-gold\/20:hover{background-color:rgb(242 184 87 / 0.2)}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / 0.25)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / 0.2)}.hover\:bg-pine\/15:hover{background-color:rgb(125 191 138 / 0.15)}.hover\:border-gold:hover{border-color:rgb(242 184 87 / 1)}.hover\:border-gold\/45:hover{border-color:rgb(242 184 87 / 0.45)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / 0.6)}.hover\:border-ice:hover{border-color:rgb(165 201 217 / 1)}.hover\:text-gold:hover{color:rgb(242 184 87 / 1)}.hover\:text-night-950:hover{color:rgb(20 13 10 / 1)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}.selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / 0.3)}.selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:p-4{padding:1rem}.sm\:p-7{padding:1.75rem}.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:flex{display:flex}.sm\:gap-9{gap:2.25rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:h-20{height:5rem}.sm\:h-24{height:6rem}.sm\:inline{display:inline}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:w-20{width:5rem}.sm\:w-24{width:6rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:inline{display:inline}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.lg\:inline{display:inline}}</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="mk-survival font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🔥 This page needs JavaScript for the interactive command deck and starter guide. Please enable it and reload.
+        </p>
+      </noscript>
+
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#world-settings" data-section="world-settings" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⚙️ World Settings</a>
+          <a href="#starter-quest" data-section="starter-quest" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🧭 First 5 Minutes</a>
+          <a href="#command-deck" data-section="command-deck" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 Command Deck (23)</a>
+          <a href="#field-notes" data-section="field-notes" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🏕️ Field Notes</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Search Shortcut -->
+          <button
+            id="srch"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-colors"
+            title="Search commands (press /)"
+            aria-label="Search commands"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="kb-hint hidden md:inline px-1.5 py-0.5 text-[10px] font-mono bg-night-950/80 border border-gold/25 rounded text-slate-300">/</kbd>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+
+          <!-- Calm Mode Toggle -->
+          <button
+            id="calm-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-pine/15 border border-gold/20 text-slate-200 text-xs font-semibold transition-colors"
+            title="Toggle Calm Mode"
+            aria-pressed="false"
+          >
+            <span id="calm-ico" aria-hidden="true">🍃</span>
+            <span id="calm-label" class="hidden lg:inline">Calm</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PANORAMIC ADVENTURER'S CHARTER HERO (DISTINCT CENTERED CREST STYLE) -->
+      <!-- =================================================================== -->
+      <section class="mk-charter-hero rounded-3xl px-5 py-8 sm:px-10 sm:py-10 text-center">
+        <!-- Interactive Campfire + Title + Lodestone Compass Trio -->
+        <div class="max-w-4xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider mb-4">
+            <span>Gameplay · Holiday Edition</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-5 sm:gap-9 mb-4">
+            <!-- Interactive Pixel Campfire Emblem -->
+            <button
+              type="button"
+              id="campfire-btn"
+              class="group relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-night-950/85 border border-gold/30 hover:border-gold flex items-center justify-center shadow-xl transition-colors shrink-0"
+              title="Click to stoke the cozy campfire"
+              aria-label="Stoke the cozy campfire"
+            >
+              <svg id="campfire-svg" viewBox="0 0 96 96" class="w-16 h-16 sm:w-20 sm:h-20" aria-hidden="true">
+                <!-- Warm hearth glow -->
+                <circle cx="48" cy="52" r="28" fill="#f2b857" opacity=".16"/>
+                <!-- Sparks -->
+                <circle class="mk-spark" cx="40" cy="30" r="2" fill="#ffe196"/>
+                <circle class="mk-spark" cx="55" cy="26" r="1.8" fill="#f2b857"/>
+                <circle class="mk-spark" cx="48" cy="22" r="2.2" fill="#e0636b"/>
+                <!-- Outer Flame -->
+                <path class="mk-flame-outer" d="M48 20 C58 34 66 44 62 56 C59 64 37 64 34 56 C30 44 38 34 48 20 Z" fill="#e0636b"/>
+                <!-- Mid Flame -->
+                <path class="mk-flame-inner" d="M48 28 C55 38 60 46 57 55 C55 61 41 61 39 55 C36 46 41 38 48 28 Z" fill="#f2b857"/>
+                <!-- Core Flame -->
+                <path class="mk-flame-inner" d="M48 38 C52 44 54 50 52 55 C50 58 46 58 44 55 C42 50 44 44 48 38 Z" fill="#fff4e2"/>
+                <!-- Crossed Oak Logs -->
+                <rect x="22" y="62" width="52" height="9" rx="4" fill="#6b4a32" stroke="#3d2819" stroke-width="2" transform="rotate(14 48 66)"/>
+                <rect x="22" y="62" width="52" height="9" rx="4" fill="#825b3e" stroke="#3d2819" stroke-width="2" transform="rotate(-14 48 66)"/>
+                <!-- Snow Rim -->
+                <path d="M18 76 Q48 72 78 76" stroke="#fff4e2" stroke-width="4" stroke-linecap="round" fill="none"/>
+              </svg>
+              <span class="absolute -bottom-2 px-2 py-0.5 rounded-md bg-night-900 border border-gold/30 font-mono text-[9px] font-bold text-gold opacity-90 group-hover:bg-gold group-hover:text-night-950 transition-colors">Stoke Fire</span>
+            </button>
+
+            <!-- Title -->
+            <div>
+              <p class="font-display italic text-base sm:text-lg text-gold mb-1">Cozy world, stress-free survival</p>
+              <h1 class="font-display text-4xl sm:text-6xl font-extrabold mk-title-glow leading-[1.06] mb-0">Survival Basics</h1>
+            </div>
+
+            <!-- Interactive Waystone Compass Emblem -->
+            <button
+              type="button"
+              id="compass-btn"
+              class="hidden sm:flex group relative w-24 h-24 rounded-2xl bg-night-950/85 border border-ice/30 hover:border-ice flex-col items-center justify-center shadow-xl transition-colors shrink-0"
+              title="Click to spin the Waystone Compass"
+              aria-label="Spin the Waystone Compass"
+            >
+              <svg viewBox="0 0 96 96" class="w-20 h-20" aria-hidden="true">
+                <circle cx="48" cy="48" r="32" fill="#1d1310" stroke="#f2b857" stroke-width="2.5"/>
+                <circle cx="48" cy="48" r="26" fill="none" stroke="#a5c9d9" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>
+                <text x="48" y="29" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#f2b857">N</text>
+                <text x="48" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#bfae97">S</text>
+                <text x="26" y="51" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#bfae97">W</text>
+                <text x="70" y="51" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#bfae97">E</text>
+                <g id="compass-needle" class="mk-compass-needle" style="transform: rotate(32deg)">
+                  <polygon points="48,26 53,48 48,44 43,48" fill="#e0636b"/>
+                  <polygon points="48,70 53,48 48,52 43,48" fill="#a5c9d9"/>
+                  <circle cx="48" cy="48" r="3.5" fill="#fff4e2"/>
+                </g>
+              </svg>
+              <span class="absolute -bottom-2 px-2 py-0.5 rounded-md bg-night-900 border border-ice/30 font-mono text-[9px] font-bold text-ice opacity-90 group-hover:bg-ice group-hover:text-night-950 transition-colors">Spin</span>
+            </button>
+          </div>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-7">
+            The server runs standard survival rules with a handful of quality-of-life tweaks. Explore safely, keep your inventory on death, and travel effortlessly between homes, friends, and spawn.
+          </p>
+
+          <!-- 4 World Charter Status Pills -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 max-w-3xl mx-auto">
+            <div class="mk-brass-plaque rounded-xl px-3.5 py-2.5 text-left flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Difficulty</div>
+                <div class="font-display font-bold text-sm text-white">Hard · Easy (Resource)</div>
+              </div>
+            </div>
+
+            <div class="mk-brass-plaque rounded-xl px-3.5 py-2.5 text-left flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-pine shrink-0"></span>
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Keep-Inventory</div>
+                <div class="font-display font-bold text-sm text-pine">Enabled (ON)</div>
+              </div>
+            </div>
+
+            <div class="mk-brass-plaque rounded-xl px-3.5 py-2.5 text-left flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson shrink-0"></span>
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Mob Griefing</div>
+                <div class="font-display font-bold text-sm text-crimson">Disabled (OFF)</div>
+              </div>
+            </div>
+
+            <div class="mk-brass-plaque rounded-xl px-3.5 py-2.5 text-left flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-ice shrink-0"></span>
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Regen &amp; Hunger</div>
+                <div class="font-display font-bold text-sm text-ice">Vanilla</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: DIFFICULTY & WORLD SETTINGS (GAMERULE SWITCHBOARD)       -->
+      <!-- =================================================================== -->
+      <section id="world-settings" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">World Rules</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">⚙️ Difficulty &amp; World Settings</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 mb-5">
+          Difficulty varies by world, <strong class="text-pine">keep-inventory is on</strong>, and <strong class="text-crimson">mob griefing is disabled</strong>. <strong class="text-ice">Natural regeneration and hunger</strong> work as vanilla.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Gamerule 1 -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 border-gold/25">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-lg shrink-0">⚔️</span>
+                <div>
+                  <div class="font-mono text-xs text-gold mb-0.5">difficulty</div>
+                  <h3 class="font-display font-bold text-white text-lg mb-0">World Difficulty</h3>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[11px] font-bold text-gold shrink-0">PER WORLD</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-xs">
+              <div class="rounded-lg bg-night-950/75 border border-gold/15 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span class="text-slate-300">Mainworld</span>
+                <strong class="text-crimson">Hard</strong>
+              </div>
+              <div class="rounded-lg bg-night-950/75 border border-gold/15 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span class="text-slate-300">Resource World</span>
+                <strong class="text-pine">Easy</strong>
+              </div>
+              <div class="rounded-lg bg-night-950/75 border border-gold/15 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span class="text-slate-300">Nether</span>
+                <strong class="text-crimson">Hard</strong>
+              </div>
+              <div class="rounded-lg bg-night-950/75 border border-gold/15 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span class="text-slate-300">Resource Nether</span>
+                <strong class="text-crimson">Hard</strong>
+              </div>
+              <div class="rounded-lg bg-night-950/75 border border-gold/15 px-2.5 py-1.5 flex items-center justify-between gap-2 sm:col-span-2">
+                <span class="text-slate-300">End</span>
+                <strong class="text-crimson">Hard</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gamerule 2 -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 flex items-start justify-between gap-4 border-pine/30">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center text-lg shrink-0">🎒</span>
+              <div>
+                <div class="font-mono text-xs text-pine mb-0.5">keepInventory = true</div>
+                <h3 class="font-display font-bold text-white text-lg mb-1">Keep-Inventory is On</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-0">Explore caves, the Nether, and the End without losing your items or gear if you happen to fall.</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-pine/20 border border-pine/45 font-mono text-[11px] font-bold text-pine shrink-0">ON</span>
+          </div>
+
+          <!-- Gamerule 3 -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 flex items-start justify-between gap-4 border-crimson/30">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/35 text-crimson flex items-center justify-center text-lg shrink-0">🧨</span>
+              <div>
+                <div class="font-mono text-xs text-crimson mb-0.5">mobGriefing = false</div>
+                <h3 class="font-display font-bold text-white text-lg mb-1">Mob Griefing Disabled</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-0">Creepers, Endermen, and Ghasts will never blow up or pick up blocks from your landscape or builds.</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-crimson/15 border border-crimson/40 font-mono text-[11px] font-bold text-crimson shrink-0">OFF</span>
+          </div>
+
+          <!-- Gamerule 4 -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 flex items-start justify-between gap-4 border-ice/30">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-lg shrink-0">🍖</span>
+              <div>
+                <div class="font-mono text-xs text-ice mb-0.5">naturalRegeneration = true</div>
+                <h3 class="font-display font-bold text-white text-lg mb-1">Vanilla Regen &amp; Hunger</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-0">Keep your hunger bar topped up with cooked food and golden carrots for classic vanilla health regeneration.</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-ice/15 border border-ice/35 font-mono text-[11px] font-bold text-ice shrink-0">VANILLA</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIRST 5 MINUTES STARTER GUIDE (READ-ONLY)                -->
+      <!-- =================================================================== -->
+      <section id="starter-quest" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">New Player Route</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🧭 Your First 5 Minutes</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-5 sm:p-7 border-pine/25">
+          <div class="pb-4 border-b border-gold/10 mb-5">
+            <div class="font-display font-bold text-white text-lg">Quick Start Steps</div>
+            <p class="text-xs sm:text-sm text-slate-400 mb-0">Follow these five steps when you first join Mokoko — click any command to copy it.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="quest-steps"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: USEFUL COMMANDS (INTERACTIVE BENTO COMMAND DECK)         -->
+      <!-- =================================================================== -->
+      <section id="command-deck" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">23 Commands</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">📜 Useful Commands</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Bento Command Control Dock -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-4 sm:p-5 border-gold/25 shadow-xl mb-5 space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+            <!-- Search Input -->
+            <div class="relative lg:col-span-7">
+              <input
+                id="cmd-search"
+                type="search"
+                placeholder="🔍 Search commands or descriptions (e.g. home, tpa, rtp, vault, rank, vote)…"
+                aria-label="Search useful commands"
+                class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+              >
+              <kbd id="cmd-kbd" class="kb-hint absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-night-900 border border-gold/20 rounded pointer-events-none">/</kbd>
+              <button
+                type="button"
+                id="cmd-clear"
+                aria-label="Clear search"
+                title="Clear search"
+                hidden
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-colors"
+              >✕</button>
+            </div>
+
+            <!-- Live Target Player Name Input -->
+            <div class="lg:col-span-5 flex items-center gap-2.5 bg-night-950/80 border border-gold/20 rounded-xl px-3.5 py-2">
+              <label for="target-player-input" class="text-[11px] font-mono font-bold uppercase tracking-wider text-gold whitespace-nowrap">Target Player:</label>
+              <input
+                id="target-player-input"
+                type="text"
+                placeholder="Optional (e.g. Alex)"
+                maxlength="24"
+                class="w-full min-w-0 bg-transparent text-sm font-mono text-white placeholder-slate-500 focus:outline-none"
+              >
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gold/10">
+            <div class="flex flex-wrap gap-1.5" id="cmd-cats" aria-label="Filter commands by group"></div>
+            <div id="cmd-count" class="text-xs font-mono text-slate-400" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Bento Command Cards Grid (2 Columns on Desktop — distinct from tables!) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="cmd-grid"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: ADVENTURER'S FIELD NOTES (2-COLUMN EDITORIAL CARDS)      -->
+      <!-- =================================================================== -->
+      <section id="field-notes" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Field Notes</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🏕️ Survival Tips</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="mk-glass-card rounded-2xl p-5 border-ice/25 flex items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-lg shrink-0">🏡</span>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg mb-1">Always set a home before exploring</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">
+                Use <button type="button" onclick="copyText('/rtp', 'Copied /rtp')" class="font-mono text-ice bg-ice/10 px-1.5 py-0.5 rounded">/rtp</button> to find a scenic winter valley or forest, then immediately run <button type="button" onclick="copyText('/sethome', 'Copied /sethome')" class="font-mono text-pine bg-pine/10 px-1.5 py-0.5 rounded">/sethome</button> so you can always return with <code class="font-mono text-xs text-gold">/home</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="mk-glass-card rounded-2xl p-5 border-gold/25 flex items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-lg shrink-0">🔐</span>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg mb-1">Extra storage with Private Vaults</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">
+                Running out of backpack space on a long mining trip? Open your personal storage anywhere with <button type="button" onclick="copyText('/pv', 'Copied /pv')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded">/pv</button>, and protect your main base chests with <a href="../gameplay/claims" class="text-pine underline">Land Claims</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="mk-glass-card rounded-2xl p-5 border-pine/25 flex items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center text-lg shrink-0">🎁</span>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg mb-1">Daily kits, voting &amp; crates</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">
+                Claim starter gear via <button type="button" onclick="copyText('/kit', 'Copied /kit')" class="font-mono text-pine bg-pine/10 px-1.5 py-0.5 rounded">/kit</button>, support the server with <button type="button" onclick="copyText('/vote', 'Copied /vote')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded">/vote</button> and <code class="font-mono text-xs text-ice">/voteshop</code>, and visit <code class="font-mono text-xs text-gold">/crates</code> to open keys.
+              </p>
+            </div>
+          </div>
+
+          <div class="mk-glass-card rounded-2xl p-5 border-crimson/25 flex items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/35 text-crimson flex items-center justify-center text-lg shrink-0">🏆</span>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg mb-1">Track your rank progress</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">
+                Every block mined, fish caught, and mob defeated counts toward your next rank. Check <button type="button" onclick="copyText('/rankinfo', 'Copied /rankinfo')" class="font-mono text-ice bg-ice/10 px-1.5 py-0.5 rounded">/rankinfo</button> or browse the full <a href="../gameplay/rankup" class="text-gold underline">Rankup Guide</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../getting-started/rules">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Server Rules</span>
+      </a>
+      <a class="pagenav-card next" href="../gameplay/economy">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Economy &amp; Shops</span>
+      </a>
+    </div>
+  </main>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. ALL 23 SURVIVAL BASICS COMMANDS (100% VERBATIM PRESERVED)
+  // =========================================================================
+  const COMMANDS = [
+    { cmd: "/spawn",              base: "/spawn",      hasPlayer: false, effect: "Teleport back to spawn",                         cat: "Travel",   tone: "ice" },
+    { cmd: "/warp",               base: "/warp",       hasPlayer: false, effect: "Warp to a server location",                      cat: "Travel",   tone: "ice" },
+    { cmd: "/crates",             base: "/crates",     hasPlayer: false, effect: "Warp to server crates",                          cat: "Travel",   tone: "gold" },
+    { cmd: "/pwarp",              base: "/pwarp",      hasPlayer: false, effect: "Warp to a player's location",                    cat: "Travel",   tone: "ice" },
+    { cmd: "/rtp",                base: "/rtp",        hasPlayer: false, effect: "Teleport to a random location",                  cat: "Travel",   tone: "pine" },
+    { cmd: "/tpa <player>",       base: "/tpa",        hasPlayer: true,  effect: "Request to teleport to another player",          cat: "Teleport", tone: "gold" },
+    { cmd: "/tpahere <player>",   base: "/tpahere",    hasPlayer: true,  effect: "Request to teleport another player to you",      cat: "Teleport", tone: "gold" },
+    { cmd: "/tpaccept <player>",  base: "/tpaccept",   hasPlayer: true,  effect: "Accept a teleport request from another player",  cat: "Teleport", tone: "pine" },
+    { cmd: "/tpdeny <player>",    base: "/tpdeny",     hasPlayer: true,  effect: "Deny a teleport request from another player",    cat: "Teleport", tone: "crimson" },
+    { cmd: "/sethome",            base: "/sethome",    hasPlayer: false, effect: "Set your home location",                         cat: "Homes",    tone: "pine" },
+    { cmd: "/home",               base: "/home",       hasPlayer: false, effect: "Teleport to your set home",                      cat: "Homes",    tone: "pine" },
+    { cmd: "/homes",              base: "/homes",      hasPlayer: false, effect: "View your home locations",                       cat: "Homes",    tone: "ice" },
+    { cmd: "/removehome",         base: "/removehome", hasPlayer: false, effect: "Remove your home location",                      cat: "Homes",    tone: "crimson" },
+    { cmd: "/msg <player>",       base: "/msg",        hasPlayer: true,  effect: "Send a private message to another player",       cat: "Social",   tone: "ice" },
+    { cmd: "/r <player>",         base: "/r",          hasPlayer: true,  effect: "Reply to the last private message",              cat: "Social",   tone: "ice" },
+    { cmd: "/rankup",             base: "/rankup",     hasPlayer: false, effect: "Advance to the next rank",                       cat: "Progress", tone: "gold" },
+    { cmd: "/rankinfo",           base: "/rankinfo",   hasPlayer: false, effect: "View your rank information",                     cat: "Progress", tone: "gold" },
+    { cmd: "/ranklist",           base: "/ranklist",   hasPlayer: false, effect: "View the rank list",                             cat: "Progress", tone: "gold" },
+    { cmd: "/vote",               base: "/vote",       hasPlayer: false, effect: "Vote for the server",                            cat: "Progress", tone: "pine" },
+    { cmd: "/voteshop",           base: "/voteshop",   hasPlayer: false, effect: "Access the vote shop",                           cat: "Progress", tone: "pine" },
+    { cmd: "/guide",              base: "/guide",      hasPlayer: false, effect: "Open the gameplay guide",                        cat: "Social",   tone: "gold" },
+    { cmd: "/kit",                base: "/kit",        hasPlayer: false, effect: "Claim server kits",                              cat: "Social",   tone: "pine" },
+    { cmd: "/pv",                 base: "/pv",         hasPlayer: false, effect: "Open your personal private vault",               cat: "Social",   tone: "gold" }
+  ];
+
+  const CMD_CATEGORIES = [
+    { k: "All",      label: "✨ All (23)" },
+    { k: "Travel",   label: "🧭 Travel & Warps (5)" },
+    { k: "Teleport", label: "🤝 Player TP (4)" },
+    { k: "Homes",    label: "🏡 Homes (4)" },
+    { k: "Social",   label: "🎒 Vaults & Social (5)" },
+    { k: "Progress", label: "🏆 Ranks & Votes (5)" }
+  ];
+
+  const TONE_STYLES = {
+    pine:    { border: "border-l-pine",    badge: "bg-pine/15 text-pine border-pine/35",       code: "text-pine" },
+    ice:     { border: "border-l-ice",     badge: "bg-ice/15 text-ice border-ice/35",          code: "text-ice" },
+    gold:    { border: "border-l-gold",    badge: "bg-gold/15 text-gold border-gold/35",       code: "text-gold" },
+    crimson: { border: "border-l-crimson", badge: "bg-crimson/15 text-crimson border-crimson/35", code: "text-crimson" }
+  };
+
+  const STARTER_STEPS = [
+    { id: "kit",     step: "01", title: "Claim Starter Kit", cmd: "/kit",      desc: "Grab basic tools and food" },
+    { id: "rtp",     step: "02", title: "Find Your Spot",    cmd: "/rtp",      desc: "Teleport to wild terrain" },
+    { id: "sethome", step: "03", title: "Set Your Home",     cmd: "/sethome",  desc: "Bookmark your base location" },
+    { id: "pv",      step: "04", title: "Open Private Vault",cmd: "/pv",       desc: "Store rare loot safely" },
+    { id: "vote",    step: "05", title: "Vote for Rewards",  cmd: "/vote",     desc: "Earn Vote Keys & points" }
+  ];
+
+  let curCmdCat = "All";
+
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      if (document.documentElement.classList.contains("calm")) return;
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  // =========================================================================
+  // 3. INTERACTIVE CAMPFIRE & WAYSTONE COMPASS HERO BUTTONS
+  // =========================================================================
+  const campfireBtn = $("campfire-btn");
+  const campfireSvg = $("campfire-svg");
+  let stokeTimer = null;
+  campfireBtn.onclick = () => {
+    campfireSvg.classList.add("mk-campfire-stoked");
+    clearTimeout(stokeTimer);
+    stokeTimer = setTimeout(() => campfireSvg.classList.remove("mk-campfire-stoked"), 1800);
+    showToast("🔥 Campfire stoked! Warmth & cozy vibes restored.");
+  };
+
+  let compassAngle = 32;
+  const DIRECTIONS = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"];
+  $("compass-btn").onclick = () => {
+    compassAngle += 135 + Math.floor(Math.random() * 180);
+    $("compass-needle").style.transform = `rotate(${compassAngle}deg)`;
+    const dir = DIRECTIONS[Math.round((((compassAngle % 360) + 360) % 360) / 45) % 8];
+    showToast(`🧭 Waystone needle points ${dir} — ready for /rtp!`);
+  };
+
+  // =========================================================================
+  // 4. FIRST 5 MINUTES STARTER STEPS (READ-ONLY)
+  // =========================================================================
+  function renderStarterQuests() {
+    $("quest-steps").innerHTML = STARTER_STEPS.map(q => `
+      <div class="rounded-2xl p-4 border bg-night-950/75 border-gold/15 flex flex-col justify-between gap-3">
+        <div>
+          <div class="mb-2">
+            <span class="font-mono text-xs font-bold text-pine">STEP ${q.step}</span>
+          </div>
+          <div class="font-display font-bold text-sm text-white">${q.title}</div>
+          <p class="text-xs text-slate-400 mt-1 mb-0">${q.desc}</p>
+        </div>
+        <button
+          type="button"
+          data-quest-copy="${q.cmd}"
+          class="w-full py-1.5 px-2.5 rounded-lg bg-night-900/90 hover:bg-gold/15 border border-gold/25 font-mono text-xs font-bold text-gold transition-colors text-center"
+        >
+          📋 ${q.cmd}
+        </button>
+      </div>
+    `).join("");
+  }
+
+  $("quest-steps").addEventListener("click", e => {
+    const copyBtn = e.target.closest("[data-quest-copy]");
+    if (copyBtn) {
+      copyText(copyBtn.dataset.questCopy, `📋 Copied: ${copyBtn.dataset.questCopy}`);
+    }
+  });
+
+  // =========================================================================
+  // 5. BENTO COMMAND DECK & TARGET PLAYER HELPER
+  // =========================================================================
+  function renderCommandCategories() {
+    $("cmd-cats").innerHTML = CMD_CATEGORIES.map(c => {
+      const active = c.k === curCmdCat;
+      return `<button type="button" data-cmd-cat="${c.k}" aria-pressed="${active}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${active ? "bg-gold/20 border-gold text-gold" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${c.label}</button>`;
+    }).join("");
+  }
+
+  function renderCommandDeck() {
+    const rawQ = $("cmd-search").value;
+    const q = rawQ.toLowerCase().trim();
+    const targetPlayer = $("target-player-input").value.trim();
+
+    $("cmd-clear").hidden = rawQ.length === 0;
+    $("cmd-kbd").hidden = rawQ.length > 0;
+
+    const filtered = COMMANDS.filter(item => {
+      if (curCmdCat !== "All" && item.cat !== curCmdCat) return false;
+      if (!q) return true;
+      return item.cmd.toLowerCase().includes(q) || item.effect.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+    });
+
+    $("cmd-count").textContent = `Showing ${filtered.length} of ${COMMANDS.length} commands`;
+
+    const grid = $("cmd-grid");
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="col-span-full mk-glass-card rounded-2xl p-9 text-center">
+          <div class="text-3xl mb-2">🧭</div>
+          <h3 class="font-display font-bold text-white text-lg mb-1">No commands match "${esc(rawQ)}"</h3>
+          <p class="text-sm text-slate-400 mb-4">Try searching for another keyword or reset the category filter.</p>
+          <button type="button" id="cmd-reset-all" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-colors">🔄 Show All 23 Commands</button>
+        </div>
+      `;
+      const rb = $("cmd-reset-all");
+      if (rb) rb.onclick = () => {
+        $("cmd-search").value = "";
+        curCmdCat = "All";
+        renderCommandCategories();
+        renderCommandDeck();
+      };
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+      const st = TONE_STYLES[item.tone];
+      const displayCmd = (item.hasPlayer && targetPlayer) ? `${item.base} ${targetPlayer}` : item.cmd;
+      const copyPayload = item.hasPlayer
+        ? (targetPlayer ? `${item.base} ${targetPlayer}` : `${item.base} `)
+        : item.base;
+
+      return `
+        <div class="mk-cmd-card mk-glass-card mk-no-stitch mk-glass-hover mk-sheen-card rounded-2xl p-4 flex items-center justify-between gap-3 ${st.border}">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <code class="font-mono text-sm sm:text-base font-bold ${st.code}">${esc(displayCmd)}</code>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${st.badge}">${esc(item.cat)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-snug mb-0">${esc(item.effect)}</p>
+          </div>
+          <button
+            type="button"
+            data-copy-cmd="${esc(copyPayload)}"
+            class="px-3 py-2 rounded-xl bg-night-950/90 hover:bg-gold/20 border border-gold/25 hover:border-gold font-mono text-xs font-bold text-slate-200 hover:text-gold transition-colors shrink-0"
+            title="Copy ${esc(displayCmd)}"
+          >
+            📋 Copy
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  $("cmd-grid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-copy-cmd]");
+    if (!btn) return;
+    const cmd = btn.dataset.copyCmd;
+    copyText(cmd, `📋 Copied: ${cmd.trim()}`);
+  });
+
+  $("cmd-cats").addEventListener("click", e => {
+    const btn = e.target.closest("[data-cmd-cat]");
+    if (!btn) return;
+    curCmdCat = btn.dataset.cmdCat;
+    renderCommandCategories();
+    renderCommandDeck();
+  });
+
+  $("cmd-search").addEventListener("input", renderCommandDeck);
+  $("target-player-input").addEventListener("input", renderCommandDeck);
+  $("cmd-clear").addEventListener("click", () => {
+    $("cmd-search").value = "";
+    $("cmd-search").focus();
+    renderCommandDeck();
+  });
+
+  // =========================================================================
+  // 6. SNOWFALL, CALM MODE, KEYBOARD SHORTCUTS & SCROLL-SPY
+  // =========================================================================
+  const isTouch = matchMedia("(hover: none)").matches;
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+  let lastSnowW = 0;
+  let maxSnowH = 0;
+  let snowResizeTimer = null;
+
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 20 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.hidden || document.documentElement.classList.contains("calm")) {
+      snowAnimId = null;
+      return;
+    }
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on && !document.documentElement.classList.contains("calm")) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
+
+  // Calm Mode
+  const calmBtn = $("calm-toggle");
+  function updateCalmUI() {
+    const on = document.documentElement.classList.contains("calm");
+    calmBtn.setAttribute("aria-pressed", String(on));
+    $("calm-ico").textContent = on ? "🌿" : "🍃";
+    $("calm-label").textContent = on ? "Calm: On" : "Calm";
+    if (on) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (snowEnabled) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      if (!document.hidden && !snowAnimId) animateSnow();
+    }
+  }
+  try {
+    const c = localStorage.getItem("mk-calm");
+    if (c === "1" || (c === null && matchMedia("(prefers-reduced-motion:reduce)").matches)) {
+      document.documentElement.classList.add("calm");
+    }
+  } catch (e) {}
+  calmBtn.onclick = () => {
+    document.documentElement.classList.toggle("calm");
+    try { localStorage.setItem("mk-calm", document.documentElement.classList.contains("calm") ? "1" : "0"); } catch (e) {}
+    updateCalmUI();
+  };
+
+  // Search Shortcut & Keyboard Shortcuts
+  $("srch").onclick = () => {
+    $("command-deck").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("cmd-search").focus({ preventScroll: true }), 260);
+  };
+
+  document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      e.preventDefault();
+      $("command-deck").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("cmd-search").focus({ preventScroll: true }), 220);
+    }
+    if (e.key === "Escape" && document.activeElement === $("cmd-search")) {
+      $("cmd-search").value = "";
+      $("cmd-search").blur();
+      renderCommandDeck();
+    }
+  });
+
+  // Back to Top (boolean-gated so DOM is only touched on state flip)
+  const btt = $("btt");
+  let bttShown = false;
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy (IntersectionObserver: 1px band at 175px + footer observer)
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
+    let spyLocked = false;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
+
+    const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const syncActive = () => {
+      if (spyLocked) return;
+      setActiveHref(footerInView ? lastHref : currentSectionHref);
+    };
+
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
+    };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const targetHref = link.getAttribute("href");
+        currentSectionHref = targetHref;
+        setActiveHref(targetHref);
+        spyLocked = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          spyLocked = false;
+          syncActive();
+        }, 900);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
+    }, { passive: true });
+
+    buildSectionObserver();
+    setActiveHref(null);
+  }
+
+  // Boot
+  function initSurvivalPage() {
+    renderStarterQuests();
+    renderCommandCategories();
+    renderCommandDeck();
+    initScrollSpy();
+    resizeSnow(true);
+    updateCalmUI();
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
+      setSnow(false);
+    } else if (!document.documentElement.classList.contains("calm")) {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initSurvivalPage();
+  } else {
+    window.addEventListener("load", initSurvivalPage);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Ranks &amp; Perks · Mokoko! Community Wiki</title>
+  <meta name="description" content="How ranks work on the Mokoko Minecraft server, the documented rank tiers and perks (Ink, Tofu, Cat, Moko), and answers to common rank questions.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Ranks &amp; Perks · Mokoko! Community Wiki">
+  <meta property="og:description" content="How ranks work on the Mokoko Minecraft server, the documented rank tiers and perks (Ink, Tofu, Cat, Moko), and answers to common rank questions.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ranks &amp; Perks · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="How ranks work on the Mokoko Minecraft server, the documented rank tiers and perks (Ink, Tofu, Cat, Moko), and answers to common rank questions.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO RANKS & PERKS — FIRESIDE HALL OF HONOR EDITION
+       Same Cocoa & Candlelight palette, unique Stepping-Stone
+       Medal Pedestal & Tier Spotlight layout under .mk-perks.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    /* Fixed gradient layer. Replaces `background-attachment: fixed` on body, which
+       forces a full-viewport repaint on every scroll frame on mobile. isolation keeps
+       the z-index:-1 layer above body's own background colour (from shared style.css). */
+    body {
+      isolation: isolate;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 72% 42% at 50% -6%, rgba(242, 184, 87, .18), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 8% 95%, rgba(224, 99, 107, .13), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(125, 191, 138, .12), transparent 60%);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    /* Intrinsic size (set from JS) so the bitmap is never stretched by width/height:100% */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Mobile polish: no grey tap flash, no double-tap-zoom delay */
+    a, button, summary, [role="button"] {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-perks,
+    .mk-perks *,
+    .mk-perks *::before,
+    .mk-perks *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-perks button,
+    .mk-perks input,
+    .mk-perks select {
+      font-family: inherit;
+    }
+
+    .mk-perks button {
+      cursor: pointer;
+    }
+
+    .mk-perks h1,
+    .mk-perks h2,
+    .mk-perks h3,
+    .mk-perks .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-perks h1,
+    .mk-perks h2,
+    .mk-perks h3,
+    .mk-perks p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-perks .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-perks .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-perks .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-perks .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Hall of Honor Hero */
+    .mk-honor-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 62% 58% at 50% 0%, rgba(242, 184, 87, .18), transparent 68%),
+        radial-gradient(ellipse 48% 42% at 15% 100%, rgba(224, 99, 107, .13), transparent 65%),
+        radial-gradient(ellipse 48% 42% at 85% 100%, rgba(125, 191, 138, .12), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 68%, #7dbf8a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      display: inline-block;
+      padding-bottom: 0.06em;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 28px rgba(224, 99, 107, .24));
+    }
+
+    /* Seasonal Ribbon Banner */
+    .mk-season-ribbon {
+      background: linear-gradient(95deg, rgba(242, 184, 87, .18), rgba(224, 99, 107, .12) 55%, rgba(34, 24, 19, .92));
+      border: 1px solid rgba(242, 184, 87, .38);
+      box-shadow: 0 14px 32px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 244, 226, .12);
+    }
+
+    /* Star & Medal Glow */
+    .mk-star-pulse {
+      transform-origin: center;
+      animation: mkStarTwinkle 3.4s ease-in-out infinite alternate;
+    }
+    @keyframes mkStarTwinkle {
+      from { opacity: .82; transform: scale(.96) rotate(-3deg); }
+      to { opacity: 1; transform: scale(1.06) rotate(3deg); }
+    }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    /* FAQ Accordion */
+    .mk-faq-item summary { list-style: none; }
+    .mk-faq-item summary::-webkit-details-marker { display: none; }
+    .mk-faq-item summary::after {
+      content: "▾";
+      font-size: 1.15rem;
+      color: #f2b857;
+      transition: transform .2s ease;
+      flex-shrink: 0;
+    }
+    .mk-faq-item[open] summary::after { transform: rotate(180deg); }
+    .mk-faq-item[open] { border-color: rgba(242, 184, 87, .48); }
+
+    .mk-perks *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-perks [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-perks .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-perks .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-perks .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-honor-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-season-ribbon {
+      background: linear-gradient(95deg, rgba(242, 184, 87, .22), rgba(255, 248, 240, .96));
+      border-color: rgba(180, 120, 20, 0.45);
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-perks .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-perks .text-slate-200,
+    [data-theme="light"] .mk-perks .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-perks .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-perks .bg-night-950,
+    [data-theme="light"] .mk-perks .bg-night-950\/65,
+    [data-theme="light"] .mk-perks .bg-night-950\/70,
+    [data-theme="light"] .mk-perks .bg-night-950\/75,
+    [data-theme="light"] .mk-perks .bg-night-950\/80,
+    [data-theme="light"] .mk-perks .bg-night-950\/85,
+    [data-theme="light"] .mk-perks .bg-night-950\/90,
+    [data-theme="light"] .mk-perks .bg-night-900,
+    [data-theme="light"] .mk-perks .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-perks .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-perks .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-perks .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-perks .text-crimson { color: #a8323e !important; }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    /* =========================================================
+       Cheaper look-alikes for touch / small screens only.
+       Desktop (hover + wide) is untouched.
+       ========================================================= */
+    @media (hover: none), (max-width: 760px) {
+      /* Sticky bar: no backdrop blur, slightly more opaque solid fill, lighter shadow */
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+      }
+      [data-theme="light"] .mk-jumpbar {
+        background: rgba(251, 245, 235, 0.98);
+      }
+
+      /* Gradient-clipped title: drop the stacked drop-shadow glow */
+      .mk-title-glow { filter: none; }
+
+      /* Smaller blurred shadows on cards / hero / ribbon / plaques */
+      .mk-glass-card {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .7);
+      }
+      .mk-honor-hero {
+        box-shadow: 0 10px 22px -14px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 236, 200, .10);
+      }
+      .mk-season-ribbon {
+        box-shadow: 0 8px 16px -12px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 244, 226, .12);
+      }
+      .mk-brass-plaque {
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65);
+      }
+      #toast > .mk-glass-card,
+      #btt {
+        box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .55);
+      }
+      [data-theme="light"] .mk-honor-hero,
+      [data-theme="light"] .mk-glass-card,
+      [data-theme="light"] .mk-glass-hover,
+      [data-theme="light"] .mk-glass-hover:hover {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, 0.16);
+      }
+
+      /* No hover lift (hover is "sticky" after a tap on touch screens) */
+      .mk-glass-hover:hover {
+        transform: none;
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 8px 16px -12px rgba(0, 0, 0, .7);
+      }
+
+      /* Cursor-following sheen overlay is pointless without a cursor */
+      .mk-sheen-card::before { display: none; }
+
+      /* Infinite decorative animation */
+      .mk-star-pulse { animation: none; }
+
+      /* No glow on the active nav pill */
+      .mk-perks .nav-link.active { box-shadow: none !important; }
+      .mk-perks .nav-link.active::after { box-shadow: none; }
+
+      /* ~40px touch targets for pills and small buttons */
+      .mk-perks .nav-link,
+      #snow-toggle,
+      .mk-perks [data-copy-cmd] {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+      }
+      /* inline-flex swallows the plain space between the command and its "($200/use)" note */
+      #rank-cards-grid [data-copy-cmd] { gap: .6em; }
+      #rank-cards-grid [data-copy-cmd] > span:empty { display: none; }
+    }
+
+    /* Hide the decorative canvas / animation when the user asked to save data.
+       No !important: the Snow toggle (inline display:block) can still turn it on. */
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-star-pulse { animation: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <!-- Precompiled Tailwind 3.4.17 (replaces cdn.tailwindcss.com play script). Kept last in <head>, where the CDN injected its <style>. -->
+  <style id="tw-static">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.right-6{right:1.5rem}.isolate{isolation:isolate}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.m-0{margin:0}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}.mb-0{margin-bottom:0}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-7{margin-bottom:1.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-xl{max-width:36rem}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.translate-y-20{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-20{--tw-translate-y:5rem}.translate-y-6{--tw-translate-y:1.5rem}.transform,.translate-y-6{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.scroll-mt-28{scroll-margin-top:7rem}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-crimson\/35{border-color:rgba(224,99,107,.35)}.border-gold{--tw-border-opacity:1;border-color:rgb(242 184 87/var(--tw-border-opacity,1))}.border-gold\/10{border-color:rgba(242,184,87,.1)}.border-gold\/15{border-color:rgba(242,184,87,.15)}.border-gold\/25{border-color:rgba(242,184,87,.25)}.border-gold\/30{border-color:rgba(242,184,87,.3)}.border-gold\/35{border-color:rgba(242,184,87,.35)}.border-gold\/40{border-color:rgba(242,184,87,.4)}.border-gold\/45{border-color:rgba(242,184,87,.45)}.border-ice\/25{border-color:rgba(165,201,217,.25)}.border-ice\/30{border-color:rgba(165,201,217,.3)}.border-ice\/35{border-color:rgba(165,201,217,.35)}.border-pine\/30{border-color:rgba(125,191,138,.3)}.border-pine\/35{border-color:rgba(125,191,138,.35)}.border-pine\/40{border-color:rgba(125,191,138,.4)}.bg-crimson\/15{background-color:rgba(224,99,107,.15)}.bg-gold\/10{background-color:rgba(242,184,87,.1)}.bg-gold\/15{background-color:rgba(242,184,87,.15)}.bg-gold\/20{background-color:rgba(242,184,87,.2)}.bg-ice\/10{background-color:rgba(165,201,217,.1)}.bg-ice\/15{background-color:rgba(165,201,217,.15)}.bg-night-900{--tw-bg-opacity:1;background-color:rgb(29 19 16/var(--tw-bg-opacity,1))}.bg-night-950{--tw-bg-opacity:1;background-color:rgb(20 13 10/var(--tw-bg-opacity,1))}.bg-night-950\/80{background-color:rgba(20,13,10,.8)}.bg-night-950\/85{background-color:rgba(20,13,10,.85)}.bg-night-950\/90{background-color:rgba(20,13,10,.9)}.bg-pine\/10{background-color:rgba(125,191,138,.1)}.bg-pine\/15{background-color:rgba(125,191,138,.15)}.bg-pine\/20{background-color:rgba(125,191,138,.2)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-5{padding-bottom:1.25rem}.pl-0{padding-left:0}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Fraunces,Georgia,serif}.font-mono{font-family:JetBrains Mono,monospace}.font-sans{font-family:Nunito,system-ui,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.08\]{line-height:1.08}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:.05em}.text-crimson{--tw-text-opacity:1;color:rgb(224 99 107/var(--tw-text-opacity,1))}.text-gold{color:rgb(242 184 87/var(--tw-text-opacity,1))}.text-gold,.text-ice{--tw-text-opacity:1}.text-ice{color:rgb(165 201 217/var(--tw-text-opacity,1))}.text-pine{--tw-text-opacity:1;color:rgb(125 191 138/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(240 227 208/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(226 210 187/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(191 174 151/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 244 226/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.outline{outline-style:solid}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-gold{--tw-ring-opacity:1;--tw-ring-color:rgb(242 184 87/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[transform\2c border-color\2c box-shadow\]{transition-property:transform,border-color,box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[transform\2c opacity\2c color\2c border-color\]{transition-property:transform,opacity,color,border-color;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[transform\2c opacity\]{transition-property:transform,opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-gold\/30 ::-moz-selection{background-color:rgba(242,184,87,.3)}.selection\:bg-gold\/30 ::selection{background-color:rgba(242,184,87,.3)}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 244 226/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 244 226/var(--tw-text-opacity,1))}.selection\:bg-gold\/30::-moz-selection{background-color:rgba(242,184,87,.3)}.selection\:bg-gold\/30::selection{background-color:rgba(242,184,87,.3)}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 244 226/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 244 226/var(--tw-text-opacity,1))}.hover\:border-gold:hover{--tw-border-opacity:1;border-color:rgb(242 184 87/var(--tw-border-opacity,1))}.hover\:border-gold\/60:hover{border-color:rgba(242,184,87,.6)}.hover\:bg-gold\/15:hover{background-color:rgba(242,184,87,.15)}.hover\:bg-ice\/20:hover{background-color:rgba(165,201,217,.2)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 244 226/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:mr-1\.5{margin-right:.375rem}.sm\:inline{display:inline}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-9{padding:2.25rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:text-6xl{font-size:3.75rem;line-height:1}}</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="mk-perks font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          ★ Ranks on Mokoko (Ink, Tofu, Cat, Moko) are earned by playing and helping out — never sold. Enable JavaScript for the interactive Tier Spotlight and command copy buttons.
+        </p>
+      </noscript>
+
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity,color,border-color] duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#how-it-works" data-section="how-it-works" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🌟 How Ranks Work</a>
+          <a href="#rank-ladder" data-section="rank-ladder" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🪜 Rank Ladder</a>
+          <a href="#rank-tiers" data-section="rank-tiers" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🏅 Rank Tiers (I–IV)</a>
+          <a href="#quick-faq" data-section="quick-faq" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">❓ Quick FAQ</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- HALL OF HONOR HERO + SEASON OF GIVING & CALLOUT BANNERS             -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-2">
+        <div class="mk-honor-hero rounded-3xl p-6 sm:p-9">
+          <div class="max-w-3xl mx-auto text-center">
+            <p class="font-display italic text-lg text-gold mb-1.5">Earned by heart, never sold</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.08]">Ranks &amp; Perks</h1>
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-7">
+              The only premium ranks are handed out by staff based on your playtime and how much you help out — status here is about effort, not your wallet.
+            </p>
+          </div>
+
+          <!-- Season of Giving Banner -->
+          <div class="mk-season-ribbon rounded-2xl p-4 sm:p-5 max-w-3xl mx-auto mb-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-gold/20 border border-gold/45 text-gold flex items-center justify-center text-xl font-bold shrink-0 mk-star-pulse" aria-hidden="true">
+              ★
+            </div>
+            <div class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              <strong class="font-display text-gold text-base sm:text-lg block sm:inline sm:mr-1.5">Season of Giving</strong>
+              <span>Ranks are earned by playing, helping the community and being noticed by staff — they are never sold.</span>
+            </div>
+          </div>
+
+          <!-- No Rank Begging Callout -->
+          <div class="max-w-3xl mx-auto">
+            <div class="rounded-2xl bg-night-950/80 border border-crimson/35 px-4 py-3.5 text-sm text-slate-200 flex items-start gap-3">
+              <span class="text-crimson text-base font-bold shrink-0 mt-0.5">🚫</span>
+              <span><b class="text-crimson">No rank begging:</b> asking staff for a rank will not speed things up. Just play, be chill and help others out — staff will notice.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: HOW RANKS WORK (3-STEP COMMUNITY JOURNEY)                -->
+      <!-- =================================================================== -->
+      <section id="how-it-works" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">100% Free-to-Play</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🌟 How Ranks Work</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-ice/15 border border-ice/35 text-ice font-mono font-bold flex items-center justify-center">01</span>
+              <span class="text-xs font-mono text-ice bg-ice/10 px-2.5 py-1 rounded-lg">Playtime</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Play</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Keep playing on the server and making Mokoko your home. Playtime is one of the things staff look at.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-pine/15 border border-pine/35 text-pine font-mono font-bold flex items-center justify-center">02</span>
+              <span class="text-xs font-mono text-pine bg-pine/10 px-2.5 py-1 rounded-lg">Community</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Help out</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Answer questions, welcome new players and contribute to the community. Effort matters more than anything else.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/35 text-gold font-mono font-bold flex items-center justify-center">03</span>
+              <span class="text-xs font-mono text-gold bg-gold/10 px-2.5 py-1 rounded-lg">Staff Promotion</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Get noticed</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Staff hand out ranks themselves. There is no application, no purchase and no shortcut.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: INTERACTIVE RANK LADDER (4 DOCUMENTED TIERS)             -->
+      <!-- =================================================================== -->
+      <section id="rank-ladder" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">4 Documented Tiers</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🪜 Rank Ladder</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-400 mb-5">Select any tier on the ladder to spotlight its quotas, commands, and perks.</p>
+
+        <!-- 4-Step Stepping-Stone Ladder -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5" id="ladder-steps" aria-label="Documented rank progression"></div>
+
+        <!-- Spotlight Detail Panel for Selected Tier -->
+        <div id="tier-spotlight" class="mk-glass-card mk-sheen-card rounded-3xl p-5 sm:p-7 border-gold/25"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: ALL 4 RANK TIERS & PERKS GRID                            -->
+      <!-- =================================================================== -->
+      <section id="rank-tiers" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">Full Breakdown</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🏅 Rank Tiers</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="rank-cards-grid"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: QUICK FAQ                                                -->
+      <!-- =================================================================== -->
+      <section id="quick-faq" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Common Questions</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">❓ Quick FAQ</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid gap-3 max-w-4xl mx-auto">
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors" open>
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🙏 Admin please give me rank! please i beg</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Begging or asking staff for ranks won't work and will honestly just lower your chances. Just play the game, be chill, and help others out. We'll notice your effort and give you the rank when you've earned it.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🤝 Does bringing friends to the server help?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Absolutely! Inviting your friends to make Mokoko their forever home is a huge help to the community, and it definitely boosts your chances of getting noticed for a rank upgrade.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>👑 I got the Ink rank, how do I get the highest Moko rank?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Just keep playing, helping people out, and doing your thing. Staff will notice your progress and promote you to the next rank over time.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>💡 How will we upkeep the server if it gets too big and expensive?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Honestly, we'll figure it out when we get there. Right now the goal is to keep the world alive and completely F2P. If we ever need funds just to keep the lights on, the only thing that ever goes on the store is cosmetics.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🫙 So what's the store page for?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              It's literally just a tip jar. If you love the server and want to help cover the hosting bills, you can donate at <a href="http://store.mokoko.org/" target="_blank" rel="noopener noreferrer" class="text-gold underline font-semibold">store.mokoko.org</a>. You get no in-game advantages for it — just a Discord donor role and a huge thank you from Mokoko.
+            </p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../tycoon/restaurant-tycoon">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Restaurant Tycoon</span>
+      </a>
+      <a class="pagenav-card next" href="../community/staff">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Staff Team</span>
+      </a>
+    </div>
+  </main>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. EXACT DOCUMENTED RANK TIERS DATA (INK, TOFU, CAT, MOKO — VERBATIM)
+  // =========================================================================
+  const RANK_TIERS = [
+    {
+      id: "ink",
+      tier: "Tier I",
+      name: "Ink",
+      note: "Entry rank",
+      icon: "🖋️",
+      accent: "#a5c9d9",
+      tone: "ice",
+      stats: { sethomes: "+4", auctions: "+2", pwarps: "+1", shops: "8", pv: "+2" },
+      perks: [
+        "Extra 4 sethomes",
+        "Extra 2 auctions",
+        "Extra player warp",
+        "8 total playershops",
+        "Extra 2 pv"
+      ],
+      commands: [
+        { cmd: "/nick", copy: "/nick", note: "Custom nickname" },
+        { cmd: "/feed", copy: "/feed", note: "$200/use" },
+        { cmd: "/ender", copy: "/ender", note: "Portable Ender Chest" },
+        { cmd: "/workbench", copy: "/workbench", note: "Portable Crafting Table" }
+      ]
+    },
+    {
+      id: "tofu",
+      tier: "Tier II",
+      name: "Tofu",
+      note: "More homes & auctions",
+      icon: "🧈",
+      accent: "#7dbf8a",
+      tone: "pine",
+      stats: { sethomes: "+8", auctions: "+4", pwarps: "+2", shops: "16", pv: "+4" },
+      perks: [
+        "Extra 8 sethomes",
+        "Extra 4 auctions",
+        "Extra 2 pwarp",
+        "16 total player shops",
+        "Extra 4 pv"
+      ],
+      commands: [
+        { cmd: "/condense", copy: "/condense", note: "Compact ingots/items into blocks" },
+        { cmd: "/uncondense", copy: "/uncondense", note: "Unpack blocks back into items" }
+      ]
+    },
+    {
+      id: "cat",
+      tier: "Tier III",
+      name: "Cat",
+      note: "Quality-of-life commands",
+      icon: "🐱",
+      accent: "#f2b857",
+      tone: "gold",
+      stats: { sethomes: "+12", auctions: "+6", pwarps: "+3", shops: "24", pv: "+6" },
+      perks: [
+        "Extra 12 sethomes",
+        "Extra 6 auctions",
+        "Extra 3 pwarp",
+        "24 total player shops",
+        "Extra 6 pv"
+      ],
+      commands: [
+        { cmd: "/anvil", copy: "/anvil", note: "$400/use" },
+        { cmd: "/dispose", copy: "/dispose", note: "Trash unwanted items" }
+      ]
+    },
+    {
+      id: "moko",
+      tier: "Tier IV",
+      name: "Moko",
+      note: "Top documented tier",
+      icon: "👑",
+      accent: "#e0636b",
+      tone: "crimson",
+      stats: { sethomes: "+16", auctions: "+8", pwarps: "+4", shops: "32", pv: "+8" },
+      perks: [
+        "Extra 16 sethomes",
+        "Extra 8 auctions",
+        "Extra 4 pwarp",
+        "32 total playershops",
+        "Extra 8 pv"
+      ],
+      commands: [
+        { cmd: "/heads", copy: "/heads", note: "Decorative heads browser" },
+        { cmd: "/repair", copy: "/repair", note: "$800/use" },
+        { cmd: "/glow", copy: "/glow", note: "Toggle player glow outline" },
+        { cmd: "/heal", copy: "/heal", note: "$300/use" }
+      ]
+    }
+  ];
+
+  const TONE_BADGES = {
+    ice:     "bg-ice/15 text-ice border-ice/35",
+    pine:    "bg-pine/15 text-pine border-pine/35",
+    gold:    "bg-gold/15 text-gold border-gold/35",
+    crimson: "bg-crimson/15 text-crimson border-crimson/35"
+  };
+
+  let activeTierIdx = 0;
+
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  const touchMQ = matchMedia("(hover: none)");
+  const isTouch = () => touchMQ.matches;
+
+  document.addEventListener("mousemove", e => {
+    if (isTouch()) return;
+    const card = e.target.closest(".mk-sheen-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // =========================================================================
+  // 3. INTERACTIVE RANK LADDER & SPOTLIGHT RENDERER
+  // =========================================================================
+  function renderLadderAndSpotlight() {
+    $("ladder-steps").innerHTML = RANK_TIERS.map((r, idx) => {
+      const selected = idx === activeTierIdx;
+      return `
+        <button
+          type="button"
+          data-tier-idx="${idx}"
+          aria-pressed="${selected}"
+          class="mk-glass-card mk-no-stitch mk-glass-hover rounded-2xl p-4 text-left flex flex-col justify-between gap-2 transition-[transform,border-color,box-shadow] ${selected ? "ring-2 ring-gold border-gold" : ""}"
+          style="border-color: ${selected ? r.accent : `color-mix(in srgb, ${r.accent} 34%, rgba(242,184,87,.18))`};"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${TONE_BADGES[r.tone]}">${esc(r.tier)}</span>
+            <span class="text-xl">${r.icon}</span>
+          </div>
+          <div>
+            <div class="font-display text-2xl font-extrabold" style="color:${r.accent}">${esc(r.name)}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${esc(r.note)}</div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    const cur = RANK_TIERS[activeTierIdx];
+    $("tier-spotlight").innerHTML = `
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-5 border-b border-gold/15 mb-5">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-night-950/90 border flex items-center justify-center text-2xl shrink-0" style="border-color:${cur.accent}">
+            ${cur.icon}
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-0" style="color:${cur.accent}">${esc(cur.name)}</h3>
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold border ${TONE_BADGES[cur.tone]}">${esc(cur.tier)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 mb-0">${esc(cur.note)} · Click any command pill to copy</p>
+          </div>
+        </div>
+
+        <!-- 5 Brass Stat Plaques -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+          <div class="mk-brass-plaque rounded-xl px-3 py-2 text-center">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Sethomes</div>
+            <div class="font-mono text-base font-extrabold text-white">${cur.stats.sethomes}</div>
+          </div>
+          <div class="mk-brass-plaque rounded-xl px-3 py-2 text-center">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Auctions</div>
+            <div class="font-mono text-base font-extrabold text-white">${cur.stats.auctions}</div>
+          </div>
+          <div class="mk-brass-plaque rounded-xl px-3 py-2 text-center">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Pwarps</div>
+            <div class="font-mono text-base font-extrabold text-white">${cur.stats.pwarps}</div>
+          </div>
+          <div class="mk-brass-plaque rounded-xl px-3 py-2 text-center">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Shops</div>
+            <div class="font-mono text-base font-extrabold text-gold">${cur.stats.shops}</div>
+          </div>
+          <div class="mk-brass-plaque rounded-xl px-3 py-2 text-center col-span-2 sm:col-span-1">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Vaults (PV)</div>
+            <div class="font-mono text-base font-extrabold text-pine">${cur.stats.pv}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked Commands in this Tier -->
+      <div>
+        <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">Commands Unlocked at ${esc(cur.name)}</div>
+        <div class="flex flex-wrap gap-2">
+          ${cur.commands.map(c => `
+            <button
+              type="button"
+              data-copy-cmd="${esc(c.copy)}"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-950/85 hover:bg-gold/15 border border-gold/25 hover:border-gold text-xs font-mono font-bold text-gold transition-colors"
+            >
+              <span>📋 ${esc(c.cmd)}</span>
+              <span class="font-sans font-normal text-slate-400">(${esc(c.note)})</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  $("ladder-steps").addEventListener("click", e => {
+    const btn = e.target.closest("[data-tier-idx]");
+    if (!btn) return;
+    activeTierIdx = Number(btn.dataset.tierIdx);
+    renderLadderAndSpotlight();
+  });
+
+  $("tier-spotlight").addEventListener("click", e => {
+    const btn = e.target.closest("[data-copy-cmd]");
+    if (!btn) return;
+    copyText(btn.dataset.copyCmd, `📋 Copied: ${btn.dataset.copyCmd}`);
+  });
+
+  // =========================================================================
+  // 4. ALL 4 RANK TIER CARDS GRID (VERBATIM PERKS & COMMANDS)
+  // =========================================================================
+  $("rank-cards-grid").innerHTML = RANK_TIERS.map(r => `
+    <article class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 flex flex-col justify-between gap-4" style="border-color: color-mix(in srgb, ${r.accent} 38%, rgba(242,184,87,.18));">
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-gold/10">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-night-950/90 border flex items-center justify-center text-xl" style="border-color:${r.accent}">${r.icon}</span>
+            <div>
+              <h3 class="font-display text-2xl font-extrabold m-0" style="color:${r.accent}">${esc(r.name)}</h3>
+              <span class="text-xs text-slate-400">${esc(r.note)}</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border ${TONE_BADGES[r.tone]}">${esc(r.tier)}</span>
+        </div>
+
+        <ul class="space-y-2 text-sm text-slate-200 list-none pl-0 mb-0">
+          ${r.perks.map(p => `
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${r.accent}"></span>
+              <span>${esc(p)}</span>
+            </li>
+          `).join("")}
+        </ul>
+      </div>
+
+      <div class="pt-3 border-t border-gold/10">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Commands</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${r.commands.map(c => `
+            <button
+              type="button"
+              data-copy-cmd="${esc(c.copy)}"
+              class="px-2.5 py-1 rounded-lg bg-night-950/85 hover:bg-gold/15 border border-gold/25 hover:border-gold font-mono text-xs font-bold text-gold transition-colors"
+              title="Copy ${esc(c.cmd)} (${esc(c.note)})"
+            >
+              ${esc(c.cmd)} <span class="font-sans font-normal text-slate-400">${c.note.startsWith("$") ? `(${esc(c.note)})` : ""}</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  $("rank-cards-grid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-copy-cmd]");
+    if (!btn) return;
+    copyText(btn.dataset.copyCmd, `📋 Copied: ${btn.dataset.copyCmd}`);
+  });
+
+  // =========================================================================
+  // 5. SNOWFALL, BACK TO TOP & SCROLL-SPY
+  // =========================================================================
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+
+  // Fill the canvas with fresh flakes. Width changes call this; the canvas height only ever grows.
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = Math.max(snowCanvas.height, window.innerHeight);
+    const cap = isTouch() ? 20 : 48;
+    const count = Math.min(cap, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.hidden) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+
+  // Don't burn battery in background tabs
+  document.addEventListener("visibilitychange", () => {
+    cancelAnimationFrame(snowAnimId);
+    if (!document.hidden && snowEnabled) animateSnow();
+  });
+
+  // Back to Top: only touch the DOM when the state actually flips
+  const btt = $("btt");
+  let bttShown = false;
+  function updateBtt() {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }
+  window.addEventListener("scroll", updateBtt, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy (IntersectionObserver instead of scroll + getBoundingClientRect)
+  const SPY_LINE = 175;        // same line the old scroll handler measured against
+  let rebuildSpy = () => {};   // assigned by initScrollSpy; called from the resize handler
+
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    // Per-section position relative to the 1px detection band: "above" | "in" | "below"
+    const pos = new Map(sections.map(sec => [sec, "below"]));
+    let atBottom = false;
+    let locked = false;
+    let lockTimer = null;
+    let currentHref = null;
+    let bandObs = null;
+    let endObs = null;
+
+    const setActiveHref = href => {
+      if (href === currentHref) return;   // only touch the DOM when something changed
+      currentHref = href;
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    // Same rule as before: last section whose top has reached the line (i.e. not "below"); none while the hero is in view.
+    const apply = () => {
+      if (locked) return;
+      if (atBottom) { setActiveHref("#" + sections[sections.length - 1].id); return; }
+      let currentId = null;
+      for (const sec of sections) if (pos.get(sec) !== "below") currentId = sec.id;
+      setActiveHref(currentId ? "#" + currentId : null);
+    };
+
+    // An IntersectionObserver only fires when a section starts/stops touching the band. A fast jump (Home key,
+    // scrollbar drag, scrollTo) can carry a section from above the band to below it with no event at all, so
+    // sections not currently "in" the band are re-classified from their rect. This runs on band events and
+    // when a scroll gesture ends - never once per scroll frame.
+    const reconcile = () => {
+      for (const sec of sections) {
+        if (pos.get(sec) === "in") continue;
+        const r = sec.getBoundingClientRect();
+        pos.set(sec, r.bottom <= SPY_LINE ? "above" : (r.top > SPY_LINE + 1 ? "below" : pos.get(sec)));
+      }
+      apply();
+    };
+    if ("onscrollend" in window) window.addEventListener("scrollend", reconcile, { passive: true });
+
+    const build = () => {
+      if (bandObs) bandObs.disconnect();
+      if (endObs) endObs.disconnect();
+
+      // 1px band at SPY_LINE .. SPY_LINE+1 px from the viewport top
+      const bottomMargin = Math.max(0, window.innerHeight - (SPY_LINE + 1));
+      bandObs = new IntersectionObserver(entries => {
+        const reported = new Map();
+        for (const e of entries) {
+          let state;
+          if (e.isIntersecting) state = "in";
+          else {
+            const band = e.rootBounds;
+            state = band && e.boundingClientRect.bottom <= band.top ? "above" : "below";
+          }
+          reported.set(e.target, state);
+        }
+        for (const sec of sections) {
+          if (reported.has(sec)) pos.set(sec, reported.get(sec));
+        }
+        reconcile();   // also heals sections that jumped over the band without an event
+      }, { rootMargin: `-${SPY_LINE}px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => bandObs.observe(sec));
+
+      // "Scrolled to the bottom": page-nav fully visible with the same 4px slack as before.
+      const endEl = document.querySelector(".pagenav") || document.querySelector("footer");
+      if (endEl) {
+        const r = endEl.getBoundingClientRect();
+        const gapBelow = document.documentElement.scrollHeight - (r.bottom + window.scrollY);
+        endObs = new IntersectionObserver(entries => {
+          atBottom = entries[entries.length - 1].isIntersecting;
+          apply();
+        }, { rootMargin: `0px 0px ${Math.round(4 - gapBelow)}px 0px`, threshold: 0.99 });
+        endObs.observe(endEl);
+      }
+    };
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        setActiveHref(link.getAttribute("href"));   // immediate highlight
+        locked = true;                              // ignore the observers while the smooth scroll runs
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => { locked = false; apply(); }, 900);
+      });
+    });
+
+    rebuildSpy = build;
+    build();
+  }
+
+  // One debounced resize handler for snow + scroll-spy.
+  // Height-only changes (mobile address bar) don't regenerate flakes or rebuild the observer.
+  let lastW = window.innerWidth;
+  let lastH = window.innerHeight;
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const w = window.innerWidth, h = window.innerHeight;
+      const widthChanged = w !== lastW;
+      const heightChanged = h !== lastH;
+      lastW = w; lastH = h;
+      if (widthChanged) resizeSnow();
+      else if (h > snowCanvas.height) snowCanvas.height = h;   // grow only
+      // The band's bottom margin depends on innerHeight. On touch that jitters with the address bar, so ignore it there;
+      // on desktop a height change is a real resize, so rebuild to keep the line exactly where it was.
+      if (widthChanged || (heightChanged && !isTouch())) rebuildSpy();
+    }, 150);
+  }, { passive: true });
+
+  // Boot
+  function initPerksPage() {
+    renderLadderAndSpotlight();
+    initScrollSpy();
+    lastW = window.innerWidth;
+    lastH = window.innerHeight;
+    resizeSnow();
+    updateBtt();
+
+    // Snow defaults to OFF for reduced-motion, reduced-data and low-end touch devices; the toggle still works.
+    const lowEndTouch = isTouch() && navigator.hardwareConcurrency <= 4;
+    const snowOffByDefault =
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      matchMedia("(prefers-reduced-data: reduce)").matches ||
+      lowEndTouch;
+    if (snowOffByDefault) {
+      setSnow(false);
+    } else {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initPerksPage();
+  } else {
+    window.addEventListener("load", initPerksPage);
+  }
+})();
+</script>
+</body>
+</html>

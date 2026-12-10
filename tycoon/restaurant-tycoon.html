@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Restaurant Tycoon · Mokoko! Community Wiki</title>
+  <meta name="description" content="Restaurant Tycoon on the Mokoko server — team up with friends to run Mokdonald, Café Tycoon or Sushi Tycoon and grow a restaurant empire together.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Restaurant Tycoon · Mokoko! Community Wiki">
+  <meta property="og:description" content="Restaurant Tycoon on the Mokoko server — team up with friends to run Mokdonald, Café Tycoon or Sushi Tycoon and grow a restaurant empire together.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Restaurant Tycoon · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Restaurant Tycoon on the Mokoko server — team up with friends to run Mokdonald, Café Tycoon or Sushi Tycoon and grow a restaurant empire together.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO RESTAURANT TYCOON — KITCHEN PASS & DINER UI
+       Same Cocoa & Candlelight palette, scoped under .mk-tycoon.
+       ========================================================= */
+    html { scroll-padding-top: 136px; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 10% 95%, rgba(224, 99, 107, .12), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(125, 191, 138, .12), transparent 60%);
+    }
+    [data-theme="light"] body::before { display: none; }
+
+    #snow-canvas {
+      position: fixed; top: 0; left: 0; max-width: 100vw;
+      pointer-events: none; z-index: 1;
+    }
+
+    .mk-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+    .mk-no-scrollbar::-webkit-scrollbar { display: none; }
+
+    .mk-tycoon, .mk-tycoon *, .mk-tycoon *::before, .mk-tycoon *::after { box-sizing: border-box; }
+    .mk-tycoon button, .mk-tycoon input, .mk-tycoon select { font-family: inherit; }
+    .mk-tycoon button { cursor: pointer; }
+    .mk-tycoon a,
+    .mk-tycoon button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .mk-tycoon h1, .mk-tycoon h2, .mk-tycoon h3, .mk-tycoon .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+    .mk-tycoon h1, .mk-tycoon h2, .mk-tycoon h3, .mk-tycoon p { margin-top: 0; }
+
+    /* Sticky Jump Bar */
+    .mk-jumpbar {
+      position: sticky; top: 66px; z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+    .mk-tycoon .nav-link {
+      position: relative; border: 1px solid transparent; color: #e2d2bb; text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-tycoon .nav-link:hover { background: rgba(255, 244, 226, 0.06); color: #fff4e2; }
+    .mk-tycoon .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important; font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-tycoon .nav-link.active::after {
+      content: ""; position: absolute; left: 22%; right: 22%; bottom: 3px; height: 2px;
+      border-radius: 999px; background: #f2b857; box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16); outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px); border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    .mk-sheen-card { position: relative; overflow: hidden; }
+    .mk-sheen-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease; z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Hero */
+    .mk-diner-hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse 58% 60% at 84% 50%, rgba(242, 184, 87, .18), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(224, 99, 107, .15), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18); outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 38%, #e0636b 74%, #7dbf8a 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+      display: inline-block; padding-bottom: 0.06em;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .42)) drop-shadow(0 0 28px rgba(224, 99, 107, .24));
+    }
+
+    /* Floating Cloche + Steam */
+    .mk-cloche-float { transform-origin: center; animation: mkCloche 3.2s ease-in-out infinite alternate; }
+    @keyframes mkCloche { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+    .mk-steam { animation: mkSteam 2.6s ease-in-out infinite; opacity: 0; transform-origin: center bottom; }
+    .mk-steam.s2 { animation-delay: .8s; }
+    .mk-steam.s3 { animation-delay: 1.6s; }
+    @keyframes mkSteam {
+      0% { opacity: 0; transform: translateY(6px) scaleY(.8); }
+      40% { opacity: .75; }
+      100% { opacity: 0; transform: translateY(-8px) scaleY(1.1); }
+    }
+
+    /* Restaurant Tabs */
+    .mk-tab {
+      border: 1px solid rgba(242, 184, 87, .22);
+      background: rgba(20, 13, 10, .7);
+      color: #e2d2bb;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-tab:hover { border-color: rgba(242, 184, 87, .6); color: #fff4e2; }
+    .mk-tab[aria-selected="true"] {
+      background: rgba(242, 184, 87, .2);
+      border-color: #f2b857; color: #f2b857;
+      box-shadow: 0 0 18px rgba(242, 184, 87, .25);
+    }
+
+    /* Vibe Picker Options */
+    .mk-vibe {
+      border: 1px solid rgba(242, 184, 87, .22);
+      background: rgba(20, 13, 10, .75);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .mk-vibe:hover { border-color: rgba(242, 184, 87, .6); transform: translateY(-1px); }
+    .mk-vibe[aria-pressed="true"] {
+      border-color: #7dbf8a; background: rgba(125, 191, 138, .16);
+      box-shadow: 0 0 16px rgba(125, 191, 138, .25);
+    }
+
+    /* Checklist */
+    .mk-check {
+      border: 1px solid rgba(242, 184, 87, .2);
+      background: rgba(20, 13, 10, .7);
+      transition: border-color .2s ease, background .2s ease; text-align: left; width: 100%;
+    }
+    .mk-check:hover { border-color: rgba(242, 184, 87, .55); }
+    .mk-check .box {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      border: 2px solid #4a3525; background: #1b1310;
+      display: flex; align-items: center; justify-content: center;
+      color: transparent; transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .mk-check[aria-checked="true"] { border-color: rgba(125, 191, 138, .55); background: rgba(125, 191, 138, .1); }
+    .mk-check[aria-checked="true"] .box { background: #7dbf8a; border-color: #7dbf8a; color: #140d0a; }
+    .mk-check[aria-checked="true"] .label { text-decoration: line-through; text-decoration-color: rgba(125, 191, 138, .6); opacity: .8; }
+
+    /* Progress Bar */
+    .mk-progress { height: 10px; border-radius: 999px; background: #1b1310; border: 1px solid #4a3525; overflow: hidden; }
+    .mk-progress > div {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #f2b857, #7dbf8a);
+      transition: width .45s cubic-bezier(.3, .9, .3, 1);
+    }
+
+    .mk-sec-rule { display: flex; align-items: center; gap: 0.85rem; margin: 3.5rem 0 1.5rem; flex-wrap: wrap; }
+    .mk-sec-rule-line { height: 1px; flex: 1; min-width: 40px; background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent); }
+
+    .mk-tycoon *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-tycoon [hidden] { display: none !important; }
+
+    .mk-fade-in { animation: mkFade .35s ease both; }
+    @keyframes mkFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* Light Theme */
+    [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.92); border-color: rgba(166, 114, 28, 0.28); }
+    [data-theme="light"] .mk-tycoon .nav-link { color: #4a3525; }
+    [data-theme="light"] .mk-tycoon .nav-link:hover { background: rgba(166, 114, 28, 0.08); color: #1f140d; }
+    [data-theme="light"] .mk-tycoon .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important; border-color: rgba(180, 120, 20, 0.65) !important; color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-diner-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28); outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16); color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque { background: #f5ead8; border-color: rgba(166, 114, 28, 0.42); box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12); }
+    [data-theme="light"] .mk-tab, [data-theme="light"] .mk-vibe, [data-theme="light"] .mk-check { background: #f7efe2; color: #3b2819; border-color: rgba(166, 114, 28, 0.35); }
+    [data-theme="light"] .mk-tab[aria-selected="true"] { background: rgba(212, 148, 36, .22); color: #8a5406; }
+    [data-theme="light"] .mk-check .box { background: #efe3d0; border-color: rgba(166, 114, 28, 0.5); }
+    [data-theme="light"] .mk-progress { background: #efe3d0; border-color: rgba(166, 114, 28, 0.4); }
+    [data-theme="light"] .mk-tycoon .text-white { color: #23160f !important; }
+    [data-theme="light"] .mk-tycoon .text-slate-200,
+    [data-theme="light"] .mk-tycoon .text-slate-300 { color: #4a3525 !important; }
+    [data-theme="light"] .mk-tycoon .text-slate-400 { color: #6e5440 !important; }
+    [data-theme="light"] .mk-tycoon .bg-night-950,
+    [data-theme="light"] .mk-tycoon .bg-night-950\/70,
+    [data-theme="light"] .mk-tycoon .bg-night-950\/85,
+    [data-theme="light"] .mk-tycoon .bg-night-900,
+    [data-theme="light"] .mk-tycoon .bg-night-900\/90 {
+      background-color: #f7efe2 !important; border-color: rgba(166, 114, 28, 0.28) !important; color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow { background: linear-gradient(100deg, #5c3214 0%, #b56c12 45%, #a8323e 85%); -webkit-background-clip: text; background-clip: text; filter: none; }
+    [data-theme="light"] .mk-tycoon .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-tycoon .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-tycoon .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-tycoon .text-crimson { color: #a8323e !important; }
+
+    @media (max-width: 760px) { .mk-jumpbar { top: 58px; } }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar {
+        background: rgba(251, 245, 235, 0.98);
+      }
+      .mk-title-glow {
+        filter: none;
+      }
+      .mk-diner-hero,
+      .mk-tycoon .mk-glass-card {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-tycoon .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-tycoon .mk-glass-hover:hover {
+        transform: none;
+        border-color: rgba(242, 184, 87, .18);
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-brass-plaque {
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55);
+      }
+      [data-theme="light"] .mk-diner-hero,
+      [data-theme="light"] .mk-tycoon .mk-glass-card,
+      [data-theme="light"] .mk-tycoon .mk-glass-hover {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, 0.14);
+      }
+      .mk-sheen-card::before {
+        display: none !important;
+      }
+      .mk-cloche-float,
+      .mk-steam {
+        animation: none;
+      }
+      .mk-tycoon .nav-link.active {
+        box-shadow: none !important;
+      }
+      .mk-tycoon .nav-link.active::after {
+        box-shadow: none;
+      }
+      .mk-tab[aria-selected="true"],
+      .mk-vibe[aria-pressed="true"] {
+        box-shadow: none;
+      }
+      .mk-vibe:hover {
+        transform: none;
+      }
+      .mk-tycoon .nav-link,
+      #snow-toggle,
+      .mk-diner-hero a[href^="#"],
+      #tips a[href^="#"] {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-cloche-float,
+      .mk-steam {
+        animation: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <style id="tw-static">*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.border{border-width:1px}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.transition-\[transform\,opacity\]{transition-property:transform,opacity;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.duration-300{transition-duration:300ms}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:0.5rem}.pt-1{padding-top:0.25rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.bg-crimson\/15{background-color:rgb(224 99 107 / 0.15)}.bg-gold\/10{background-color:rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color:rgb(242 184 87 / 0.15)}.bg-gold\/20{background-color:rgb(242 184 87 / 0.2)}.bg-ice\/10{background-color:rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color:rgb(165 201 217 / 0.15)}.bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-900\/90{background-color:rgb(29 19 16 / 0.9)}.bg-night-950\/85{background-color:rgb(20 13 10 / 0.85)}.bg-pine\/10{background-color:rgb(125 191 138 / 0.1)}.bg-pine\/15{background-color:rgb(125 191 138 / 0.15)}.bg-pine\/20{background-color:rgb(125 191 138 / 0.2)}.border-crimson\/25{border-color:rgb(224 99 107 / 0.25)}.border-crimson\/30{border-color:rgb(224 99 107 / 0.3)}.border-dashed{border-style:dashed}.border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/20{border-color:rgb(242 184 87 / 0.2)}.border-gold\/25{border-color:rgb(242 184 87 / 0.25)}.border-gold\/30{border-color:rgb(242 184 87 / 0.3)}.border-gold\/35{border-color:rgb(242 184 87 / 0.35)}.border-gold\/40{border-color:rgb(242 184 87 / 0.4)}.border-ice\/25{border-color:rgb(165 201 217 / 0.25)}.border-ice\/30{border-color:rgb(165 201 217 / 0.3)}.border-ice\/35{border-color:rgb(165 201 217 / 0.35)}.border-ice\/40{border-color:rgb(165 201 217 / 0.4)}.border-pine\/30{border-color:rgb(125 191 138 / 0.3)}.border-pine\/35{border-color:rgb(125 191 138 / 0.35)}.border-pine\/40{border-color:rgb(125 191 138 / 0.4)}.bottom-6{bottom:1.5rem}.fixed{position:fixed}.flex{display:flex}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.font-bold{font-weight:700}.font-display{font-family:"Fraunces",Georgia,serif}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-mono{font-family:"JetBrains Mono",monospace}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-semibold{font-weight:600}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-8{gap:2rem}.grid{display:grid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.h-11{height:2.75rem}.h-16{height:4rem}.h-20{height:5rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.hidden{display:none}.inline-flex{display:inline-flex}.italic{font-style:italic}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.leading-\[1\.06\]{line-height:1.06}.leading-relaxed{line-height:1.625}.left-1\/2{left:50%}.max-w-\[300px\]{max-width:300px}.max-w-xl{max-width:36rem}.mb-0{margin-bottom:0px}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.min-w-0{min-width:0px}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-5{margin-top:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}.no-underline{text-decoration-line:none}.opacity-0{opacity:0}.opacity-70{opacity:0.7}.overflow-x-auto{overflow-x:auto}.pointer-events-none{pointer-events:none}.right-6{right:1.5rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}.self-start{align-self:flex-start}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shrink-0{flex-shrink:0}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-center{text-align:center}.text-crimson{color:rgb(224 99 107 / 1)}.text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-left{text-align:left}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-pine{color:rgb(125 191 138 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-white{color:rgb(255 244 226 / 1)}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.tracking-wider{letter-spacing:0.05em}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.uppercase{text-transform:uppercase}.w-11{width:2.75rem}.w-16{width:4rem}.w-20{width:5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.whitespace-nowrap{white-space:nowrap}.z-40{z-index:40}.z-50{z-index:50}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / 0.25)}.hover\:bg-gold\/30:hover{background-color:rgb(242 184 87 / 0.3)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / 0.2)}.hover\:bg-ice\/25:hover{background-color:rgb(165 201 217 / 0.25)}.hover\:bg-pine\/15:hover{background-color:rgb(125 191 138 / 0.15)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / 0.6)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}.selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / 0.3)}.selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}@media (min-width:640px){.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-9{padding:2.25rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:flex-row{flex-direction:row}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:inline{display:inline}.sm\:items-center{align-items:center}.sm\:self-auto{align-self:auto}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:justify-start{justify-content:flex-start}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-left{text-align:left}}</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="mk-tycoon font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🍽️ Restaurant Tycoon is a co-op experience — team up with friends to run Mokdonald, Café Tycoon or Sushi Tycoon.
+        </p>
+      </noscript>
+
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Done!</span>
+        </div>
+      </div>
+
+      <!-- Back to Top -->
+      <button id="btt" type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
+        aria-label="Back to top" title="Back to top">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+      </button>
+
+      <!-- Sticky Jump Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#what-is" data-section="what-is" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🍽️ What Is It</a>
+          <a href="#restaurants" data-section="restaurants" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🏪 Restaurants</a>
+          <a href="#play-together" data-section="play-together" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🤝 Play Together</a>
+          <a href="#choose" data-section="choose" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🎯 Choose</a>
+          <a href="#tips" data-section="tips" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">💡 Tips</a>
+        </nav>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="snow-toggle" type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall" aria-pressed="true">
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- HERO                                                                -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-2">
+        <div class="mk-diner-hero rounded-3xl p-6 sm:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <p class="font-display italic text-lg text-gold mb-1.5">Gameplay · Co-op</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Restaurant Tycoon</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+                Team up with your friends and build your own restaurant empire together.
+              </p>
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <a href="#restaurants" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-colors no-underline">
+                  <span>🏪</span><span>3 Restaurants</span>
+                </a>
+                <a href="#play-together" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-colors no-underline">
+                  <span>🤝</span><span>Co-op Teamwork</span>
+                </a>
+                <a href="#choose" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-pine/15 border border-pine/35 text-xs font-semibold text-pine transition-colors no-underline">
+                  <span>🎯</span><span>Pick Your Spot</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-gold/25 p-4 text-center shadow-2xl">
+                <svg viewBox="0 0 180 144" class="w-full h-36 mx-auto" aria-hidden="true">
+                  <ellipse cx="90" cy="80" rx="62" ry="40" fill="#f2b857" opacity=".14"/>
+                  <!-- Steam -->
+                  <path class="mk-steam" d="M72 52 q-5 -8 0 -15 q5 -7 0 -14" fill="none" stroke="#fff4e2" stroke-width="2.5" stroke-linecap="round"/>
+                  <path class="mk-steam s2" d="M90 50 q-5 -8 0 -15 q5 -7 0 -14" fill="none" stroke="#fff4e2" stroke-width="2.5" stroke-linecap="round"/>
+                  <path class="mk-steam s3" d="M108 52 q-5 -8 0 -15 q5 -7 0 -14" fill="none" stroke="#fff4e2" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Cloche -->
+                  <g class="mk-cloche-float">
+                    <circle cx="90" cy="62" r="4.5" fill="#f2b857" stroke="#593b1a" stroke-width="1.5"/>
+                    <path d="M44 100 A46 40 0 0 1 136 100 Z" fill="#e2d2bb" stroke="#593b1a" stroke-width="2"/>
+                    <path d="M56 92 A36 30 0 0 1 80 70" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+                  </g>
+                  <!-- Plate / counter -->
+                  <rect x="34" y="100" width="112" height="9" rx="4.5" fill="#f2b857" stroke="#593b1a" stroke-width="1.5"/>
+                  <rect x="26" y="109" width="128" height="16" rx="6" fill="#7a5236" stroke="#472e1d" stroke-width="2"/>
+                  <rect x="26" y="109" width="128" height="6" rx="3" fill="#9b703c"/>
+                </svg>
+                <div class="text-[11px] font-mono text-gold font-bold mt-1">🍽️ Serve Together · Grow Together</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- WHAT IS RESTAURANT TYCOON                                           -->
+      <!-- =================================================================== -->
+      <section id="what-is" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Overview</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🍽️ What is Restaurant Tycoon?</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+          Restaurant Tycoon is a <strong class="text-gold">cooperative experience</strong> where you and other players work together to build and manage a restaurant. <strong class="text-white">Work as a team, serve customers, and grow your restaurant into a thriving business.</strong>
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-ice font-mono text-xs font-bold flex items-center justify-center">01</span>
+              <span class="text-xs font-mono text-ice bg-ice/10 px-2.5 py-0.5 rounded-lg">Team</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Team Up</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">Invite your friends and work together to run your restaurant.</p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/35 text-gold font-mono text-xs font-bold flex items-center justify-center">02</span>
+              <span class="text-xs font-mono text-gold bg-gold/10 px-2.5 py-0.5 rounded-lg">Serve</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Serve &amp; Earn</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">Serve customers, keep your business running and earn money together.</p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-pine/15 border border-pine/35 text-pine font-mono text-xs font-bold flex items-center justify-center">03</span>
+              <span class="text-xs font-mono text-pine bg-pine/10 px-2.5 py-0.5 rounded-lg">Grow</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Grow &amp; Upgrade</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">Improve your restaurant as a team and turn it into a thriving business.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- AVAILABLE RESTAURANTS (INTERACTIVE TABS)                            -->
+      <!-- =================================================================== -->
+      <section id="restaurants" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Menu</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🏪 Available Restaurants</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-5 sm:p-7 border-gold/25">
+          <div role="tablist" aria-label="Restaurants" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5" id="rest-tabs">
+            <button type="button" role="tab" aria-selected="true" data-rest="mokdonald" class="mk-tab rounded-2xl p-3 text-left">
+              <div class="text-2xl mb-1">🍔</div>
+              <div class="font-display font-bold text-sm">Mokdonald</div>
+              <div class="text-[11px] font-mono opacity-70">Fast food</div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-rest="cafe" class="mk-tab rounded-2xl p-3 text-left">
+              <div class="text-2xl mb-1">☕</div>
+              <div class="font-display font-bold text-sm">Café Tycoon</div>
+              <div class="text-[11px] font-mono opacity-70">Cozy café</div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-rest="sushi" class="mk-tab rounded-2xl p-3 text-left">
+              <div class="text-2xl mb-1">🍣</div>
+              <div class="font-display font-bold text-sm">Sushi Tycoon</div>
+              <div class="text-[11px] font-mono opacity-70">Sushi bar</div>
+            </button>
+          </div>
+
+          <div id="rest-panel" role="tabpanel" class="rounded-2xl bg-night-950/85 border border-gold/20 p-5 sm:p-6 flex items-center gap-5 mk-fade-in">
+            <div id="rest-emoji" class="mk-brass-plaque w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shrink-0">🍔</div>
+            <div class="min-w-0">
+              <div id="rest-type" class="text-xs font-mono uppercase tracking-wider text-gold mb-1">Fast-Food Restaurant</div>
+              <div id="rest-name" class="font-display font-bold text-white text-xl sm:text-2xl mb-1">Mokdonald</div>
+              <p id="rest-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-0">Work together to run a fast-food restaurant and serve hungry customers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick reference table (accessible, matches original info) -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="mk-brass-plaque rounded-2xl p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-gold mb-1">🍔 Mokdonald</div>
+            <div class="text-xs text-slate-400">Work together to run a fast-food restaurant and serve hungry customers.</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-ice mb-1">☕ Café Tycoon</div>
+            <div class="text-xs text-slate-400">Team up to build and manage a cozy café for your customers.</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-pine mb-1">🍣 Sushi Tycoon</div>
+            <div class="text-xs text-slate-400">Work together to run a sushi restaurant and serve Japanese-inspired dishes.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PLAY TOGETHER (READ-ONLY)                                         -->
+      <!-- =================================================================== -->
+      <section id="play-together" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">Teamwork</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🤝 Play Together</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+          Restaurant Tycoon is designed around teamwork. Invite your friends and work together to keep your restaurant running smoothly. <strong class="text-white">Everyone can contribute</strong> to the growth and success of the restaurant.
+        </p>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-5 sm:p-7 border-ice/30">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="mk-brass-plaque rounded-2xl px-4 py-3 flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-base flex items-center justify-center shrink-0">🤝</span>
+              <span class="text-sm text-white font-semibold">Team up with other players</span>
+            </div>
+            <div class="mk-brass-plaque rounded-2xl px-4 py-3 flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-base flex items-center justify-center shrink-0">🍳</span>
+              <span class="text-sm text-white font-semibold">Work together to run your restaurant</span>
+            </div>
+            <div class="mk-brass-plaque rounded-2xl px-4 py-3 flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-base flex items-center justify-center shrink-0">🛎️</span>
+              <span class="text-sm text-white font-semibold">Serve customers &amp; keep business running</span>
+            </div>
+            <div class="mk-brass-plaque rounded-2xl px-4 py-3 flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-base flex items-center justify-center shrink-0">💰</span>
+              <span class="text-sm text-white font-semibold">Earn money together</span>
+            </div>
+            <div class="mk-brass-plaque rounded-2xl px-4 py-3 flex items-center gap-3 sm:col-span-2">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-base flex items-center justify-center shrink-0">📈</span>
+              <span class="text-sm text-white font-semibold">Grow and improve your restaurant as a team</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CHOOSE YOUR RESTAURANT (VIBE PICKER)                                -->
+      <!-- =================================================================== -->
+      <section id="choose" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-crimson/15 border border-crimson/30 text-crimson text-xs font-mono font-bold uppercase tracking-wider">Decide</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🎯 Choose Your Restaurant</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+          Pick the restaurant that sounds the most fun for your group. Whether you're running a fast-food restaurant, a relaxing café, or a sushi bar, the goal is the same: <strong class="text-white">work together and build a successful restaurant.</strong>
+        </p>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-5 sm:p-7 border-crimson/25">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">What sounds the most fun for your group?</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5" id="vibe-list">
+            <button type="button" class="mk-vibe rounded-2xl p-4 text-left" aria-pressed="false" data-vibe="fast">
+              <div class="text-2xl mb-1">⚡</div>
+              <div class="font-display font-bold text-white text-sm">Fast-food action</div>
+            </button>
+            <button type="button" class="mk-vibe rounded-2xl p-4 text-left" aria-pressed="false" data-vibe="cozy">
+              <div class="text-2xl mb-1">🛋️</div>
+              <div class="font-display font-bold text-white text-sm">Relaxing &amp; cozy</div>
+            </button>
+            <button type="button" class="mk-vibe rounded-2xl p-4 text-left" aria-pressed="false" data-vibe="sushi">
+              <div class="text-2xl mb-1">🎌</div>
+              <div class="font-display font-bold text-white text-sm">Japanese-inspired dishes</div>
+            </button>
+          </div>
+
+          <div id="vibe-result" class="rounded-2xl bg-night-950/85 border border-pine/30 p-4 sm:p-5 flex items-center gap-4" hidden>
+            <div id="vibe-emoji" class="mk-brass-plaque w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shrink-0">🍔</div>
+            <div class="min-w-0">
+              <div class="text-xs font-mono uppercase tracking-wider text-pine mb-0.5">Your pick</div>
+              <div id="vibe-name" class="font-display font-bold text-white text-lg">Mokdonald</div>
+              <p id="vibe-desc" class="text-sm text-slate-300 mb-0">Work together to run a fast-food restaurant and serve hungry customers.</p>
+            </div>
+          </div>
+          <p id="vibe-empty" class="text-sm text-slate-400 mb-0">Tap an option above to see which restaurant fits.</p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TIPS                                                                -->
+      <!-- =================================================================== -->
+      <section id="tips" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Pro Tips</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">💡 Tips</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+          <div class="mk-brass-plaque rounded-2xl p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-gold mb-1">👯 Friends</div>
+            <div class="font-display font-bold text-white text-base">Play with friends</div>
+            <div class="text-xs text-slate-400 mt-0.5">Makes managing your restaurant easier and more enjoyable.</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-ice mb-1">💬 Communication</div>
+            <div class="font-display font-bold text-white text-base">Divide the tasks</div>
+            <div class="text-xs text-slate-400 mt-0.5">Communicate with your team and split tasks between players.</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-pine mb-1">🛠️ Upgrades</div>
+            <div class="font-display font-bold text-white text-base">Keep it running smoothly</div>
+            <div class="text-xs text-slate-400 mt-0.5">Keep your restaurant running while working towards upgrades.</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-crimson mb-1">🏆 Growth</div>
+            <div class="font-display font-bold text-white text-base">Build a thriving business</div>
+            <div class="text-xs text-slate-400 mt-0.5">Work together to grow your restaurant into a success.</div>
+          </div>
+        </div>
+
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 border-gold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: linear-gradient(95deg, rgba(242,184,87,.14), rgba(34,24,19,.92) 60%);">
+          <div class="flex items-start sm:items-center gap-3 text-sm text-slate-200">
+            <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold/40 text-gold flex items-center justify-center text-base shrink-0">🍽️</span>
+            <span>Ready to cook up something great? <strong class="text-white">Grab your friends</strong> and pick a restaurant.</span>
+          </div>
+          <a href="#restaurants" class="px-3.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-colors shrink-0 self-start sm:self-auto no-underline">
+            🏪 View Restaurants
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../fishing/baits">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Baits</span>
+      </a>
+      <a class="pagenav-card next" href="../community/ranks">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Ranks &amp; Perks</span>
+      </a>
+    </div>
+  </main>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // ===== Toast & cursor sheen =====
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add("translate-y-20", "opacity-0", "pointer-events-none"), 2400);
+  }
+
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  // ===== Restaurant data =====
+  const RESTAURANTS = {
+    mokdonald: { emoji: "🍔", name: "Mokdonald",    type: "Fast-Food Restaurant", desc: "Work together to run a fast-food restaurant and serve hungry customers." },
+    cafe:      { emoji: "☕", name: "Café Tycoon",   type: "Cozy Café",            desc: "Team up to build and manage a cozy café for your customers." },
+    sushi:     { emoji: "🍣", name: "Sushi Tycoon",  type: "Sushi Restaurant",     desc: "Work together to run a sushi restaurant and serve Japanese-inspired dishes." }
+  };
+
+  // ===== Tabs =====
+  const tabs = Array.from(document.querySelectorAll("#rest-tabs [data-rest]"));
+  function selectRest(key) {
+    const r = RESTAURANTS[key]; if (!r) return;
+    tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.rest === key)));
+    $("rest-emoji").textContent = r.emoji;
+    $("rest-type").textContent = r.type;
+    $("rest-name").textContent = r.name;
+    $("rest-desc").textContent = r.desc;
+    const p = $("rest-panel");
+    p.classList.remove("mk-fade-in"); void p.offsetWidth; p.classList.add("mk-fade-in");
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectRest(t.dataset.rest));
+    t.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[n].focus(); selectRest(tabs[n].dataset.rest);
+      }
+    });
+  });
+
+  // ===== Vibe picker =====
+  const VIBES = { fast: "mokdonald", cozy: "cafe", sushi: "sushi" };
+  const vibes = Array.from(document.querySelectorAll("#vibe-list [data-vibe]"));
+  vibes.forEach(v => v.addEventListener("click", () => {
+    const r = RESTAURANTS[VIBES[v.dataset.vibe]];
+    vibes.forEach(x => x.setAttribute("aria-pressed", String(x === v)));
+    $("vibe-emoji").textContent = r.emoji;
+    $("vibe-name").textContent = r.name;
+    $("vibe-desc").textContent = r.desc;
+    $("vibe-result").hidden = false;
+    $("vibe-empty").hidden = true;
+    const box = $("vibe-result");
+    box.classList.remove("mk-fade-in"); void box.offsetWidth; box.classList.add("mk-fade-in");
+  }));
+
+  // ===== Snowfall =====
+  const isTouch = matchMedia("(hover: none)").matches;
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [], snowAnimId = null, snowEnabled = true;
+  let lastSnowW = 0, maxSnowH = 0, snowResizeTimer = null;
+
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 20 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1, speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2, opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+  function animateSnow() {
+    if (!snowEnabled || document.hidden) {
+      snowAnimId = null;
+      return;
+    }
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (const f of flakes) {
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
+
+  // ===== Back to top =====
+  const btt = $("btt");
+  let bttShown = false;
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // ===== Scroll-spy (IntersectionObserver: 1px band at 175px + footer observer) =====
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const links = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sections = links.map(l => $(l.dataset.section)).filter(Boolean);
+    if (!sections.length) return;
+
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
+    let locked = false;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
+
+    const setActive = href => {
+      if (href === activeHref) return;
+      activeHref = href;
+      links.forEach(link => {
+        const match = link.getAttribute("href") === href;
+        link.classList.toggle("active", match);
+        if (match) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const left = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+          }
+        } else link.removeAttribute("aria-current");
+      });
+    };
+
+    const syncActive = () => {
+      if (locked) return;
+      setActive(footerInView ? lastHref : currentSectionHref);
+    };
+
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
+    };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
+
+    links.forEach(link => link.addEventListener("click", () => {
+      const targetHref = link.getAttribute("href");
+      currentSectionHref = targetHref;
+      setActive(targetHref);
+      locked = true;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => {
+        locked = false;
+        syncActive();
+      }, 900);
+    }));
+
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
+    }, { passive: true });
+
+    buildSectionObserver();
+    setActive(null);
+  }
+
+  function init() {
+    initScrollSpy();
+    resizeSnow(true);
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
+      setSnow(false);
+    } else {
+      animateSnow();
+    }
+  }
+  if (document.readyState === "complete") init();
+  else window.addEventListener("load", init);
+})();
+</script>
+</body>
+</html>

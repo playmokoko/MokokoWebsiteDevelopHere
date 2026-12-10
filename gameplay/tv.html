@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Time &amp; Weather Voting · Mokoko! Community Wiki</title>
+  <meta name="description" content="Vote with other players on the Mokoko Minecraft server to change the time of day or weather using /tv day, /tv night, /tv storm, /tv clear, /tv si, and /tv false.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Time &amp; Weather Voting · Mokoko! Community Wiki">
+  <meta property="og:description" content="Vote with other players on the Mokoko Minecraft server to change the time of day or weather using /tv day, /tv night, /tv storm, /tv clear, /tv si, and /tv false.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Time &amp; Weather Voting · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Vote with other players on the Mokoko Minecraft server to change the time of day or weather using /tv day, /tv night, /tv storm, /tv clear, /tv si, and /tv false.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO TIME & WEATHER VOTING — COCOA & CANDLELIGHT UI
+       Scoped under .mk-tv so ../assets/shell.js & style.css
+       control the topbar, sidebar, and page navigation cleanly.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(242, 184, 87, .16), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(224, 99, 107, .13), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(242, 140, 60, .12), transparent 60%),
+        radial-gradient(ellipse 60% 30% at 15% 20%, rgba(60, 120, 80, .14), transparent 60%);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-tv,
+    .mk-tv *,
+    .mk-tv *::before,
+    .mk-tv *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-tv button,
+    .mk-tv input,
+    .mk-tv select {
+      font-family: inherit;
+    }
+
+    .mk-tv button {
+      cursor: pointer;
+    }
+
+    .mk-tv a,
+    .mk-tv button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mk-tv h1,
+    .mk-tv h2,
+    .mk-tv h3,
+    .mk-tv .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    /* Reset default wiki heading/paragraph top margins inside custom sections */
+    .mk-tv h1,
+    .mk-tv h2,
+    .mk-tv h3,
+    .mk-tv p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar (sits cleanly below #topbarSlot) */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-tv .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-tv .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-tv .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-tv .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Cards */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 26px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Minimalist Frost Divider */
+    .mk-frost-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 3.75rem auto;
+      max-width: 36rem;
+      opacity: .85;
+    }
+    @media (min-width: 768px) { .mk-frost-divider { margin: 4.75rem auto; } }
+    .mk-frost-divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(242, 184, 87, .42), transparent);
+    }
+
+    /* String Lights Garland */
+    .mk-garland { width: 100%; height: auto; display: block; pointer-events: none; }
+    .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+    .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
+    .mk-bulb:nth-of-type(3n+2) { animation-delay: -3s; }
+    @keyframes mkGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+    /* Hero Title Glow */
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 32px rgba(224, 99, 107, .25));
+    }
+
+    /* ---------- Hero sky scene (2-ID override beats #mainContent blue-theme box rules) ---------- */
+    html body #mainContent .mk-tv #mk-scene-stage,
+    html[data-theme] body #mainContent .mk-tv #mk-scene-stage,
+    html body[data-theme] #mainContent .mk-tv #mk-scene-stage,
+    html[data-theme="blue"] body #mainContent .mk-tv #mk-scene-stage,
+    html body[data-theme="blue"] #mainContent .mk-tv #mk-scene-stage {
+      position: relative !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: 0 none transparent !important;
+      border-width: 0 !important;
+      border-color: transparent !important;
+      outline: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html body #mainContent .mk-tv #mk-scene-stage::before,
+    html body #mainContent .mk-tv #mk-scene-stage::after,
+    html body #mainContent .mk-tv #mk-scene-wrap::before,
+    html body #mainContent .mk-tv #mk-scene-wrap::after,
+    html body #mainContent .mk-tv #scene-caption::before,
+    html body #mainContent .mk-tv #scene-caption::after {
+      content: none !important;
+      display: none !important;
+    }
+    html body #mainContent .mk-tv #mk-scene-wrap,
+    html[data-theme] body #mainContent .mk-tv #mk-scene-wrap,
+    html body[data-theme] #mainContent .mk-tv #mk-scene-wrap,
+    html body #mainContent .mk-tv #scene-caption,
+    html[data-theme] body #mainContent .mk-tv #scene-caption,
+    html body[data-theme] #mainContent .mk-tv #scene-caption {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: 0 none transparent !important;
+      border-width: 0 !important;
+      border-color: transparent !important;
+      outline: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .mk-scene-aura {
+      position: absolute; width: 300px; height: 200px; border-radius: 9999px;
+      background: radial-gradient(circle, rgba(242, 184, 87, .26) 0%, rgba(165, 201, 217, .14) 48%, transparent 74%);
+      filter: blur(22px); pointer-events: none; z-index: 0;
+      animation: mkAuraBreath 5s ease-in-out infinite alternate;
+    }
+    @keyframes mkAuraBreath { from { opacity: .72; transform: scale(.96); } to { opacity: 1; transform: scale(1.06); } }
+    .mk-scene-wrap { position: relative; z-index: 1; width: min(400px, 100%); margin: 0 auto; }
+
+    .mk-skybox { position: relative; overflow: hidden; border-radius: 1rem; border: 1px solid rgba(242, 184, 87, .24); isolation: isolate; }
+    .mk-scene { height: 260px; }
+    .mk-skybox .sk { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; pointer-events: none; }
+    .sk-day { background: linear-gradient(180deg, #2d6fa3 0%, #68aed4 58%, #cbe3ee 100%); }
+    .sk-night { background: linear-gradient(180deg, #0d1226 0%, #1c2242 58%, #34293d 100%); }
+    .sk-disc { position: absolute; border-radius: 9999px; }
+    .sk-sun .sk-disc { top: 1.75rem; right: 2rem; width: 3.5rem; height: 3.5rem; background: #ffe680; box-shadow: 0 0 40px 12px rgba(255, 230, 128, .65); }
+    .sk-moon .sk-disc { top: 1.75rem; right: 2.25rem; width: 3rem; height: 3rem; background: #fff4e2; box-shadow: 0 0 32px 8px rgba(255, 244, 226, .45); }
+    .sk-star { position: absolute; width: 5px; height: 5px; border-radius: 9999px; background: #fff; opacity: .85; }
+
+    /* Clouds are drawn as SVG puffs so they read as clouds, not blurred pills */
+    .sk-cloud svg, .sk-bank svg { position: absolute; display: block; }
+    .sk-cloud svg { fill: #fff; opacity: .94; filter: drop-shadow(0 5px 6px rgba(35, 80, 120, .22)); }
+    .mk-drift { animation: mkDrift 18s ease-in-out infinite alternate; }
+    .mk-drift.slow { animation-duration: 26s; animation-direction: alternate-reverse; }
+    @keyframes mkDrift { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
+
+    /* Storm: a dark cloud bank rolls in from the top, then the rain follows */
+    .sk-dark { position: absolute; inset: 0; background: rgba(18, 22, 32, .58); }
+    .sk-bank { position: absolute; inset: 0; transform: translateY(-55%); transition: transform 1.5s cubic-bezier(.2, .7, .2, 1); }
+    .sk-bank svg { fill: #2a313e; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); }
+    .sk-bank svg.alt { fill: #1f252f; }
+    .sk-flash { position: absolute; inset: 0; background: rgba(214, 232, 255, .9); opacity: 0; animation: mkFlash 8s linear infinite; }
+    @keyframes mkFlash { 0%, 90%, 100% { opacity: 0; } 91% { opacity: .3; } 92% { opacity: 0; } 93.5% { opacity: .18; } 95% { opacity: 0; } }
+
+    .sk-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: #efe6d4; transition: background 1.1s ease; }
+    .sk-snowline { position: absolute; left: 0; right: 0; bottom: 22%; height: 6px; background: #fff8ea; transition: background 1.1s ease; }
+    .sk-vane { position: absolute; left: 1.25rem; bottom: 14%; width: 2.5rem; height: 3.5rem; }
+    .mk-vane-spin { transform-origin: 20px 14px; animation: mkVaneSpin 7s ease-in-out infinite alternate; }
+    @keyframes mkVaneSpin { 0% { transform: rotate(-14deg); } 100% { transform: rotate(14deg); } }
+
+    .mk-skybox[data-time="day"] .sk-day,
+    .mk-skybox[data-time="night"] .sk-night,
+    .mk-skybox[data-time="day"] .sk-sun,
+    .mk-skybox[data-time="night"] .sk-moon,
+    .mk-skybox[data-weather="clear"] .sk-cloud,
+    .mk-skybox[data-weather="storm"] .sk-storm { opacity: 1; }
+    .mk-skybox[data-weather="storm"] .sk-bank { transform: translateY(0); }
+    .mk-skybox[data-weather="storm"] .sk-rain { opacity: 1; transition-delay: .8s; }
+    .mk-skybox[data-weather="storm"] .sk-sun { opacity: .2; }
+    .mk-skybox[data-time="night"] .sk-cloud { opacity: .28; }
+    .mk-skybox[data-time="night"] .sk-ground { background: #4a4d6a; }
+    .mk-skybox[data-time="night"] .sk-snowline { background: #6d7396; }
+    .mk-skybox[data-weather="storm"] .mk-vane-spin { animation-duration: 1.4s; }
+
+    .mk-rain-streak { position: absolute; top: 0; width: 1.5px; height: 18px; background: linear-gradient(180deg, transparent, rgba(190, 215, 235, .85)); animation: mkRainFall .75s linear infinite; }
+    @keyframes mkRainFall {
+      from { transform: translate(0, -24px) rotate(12deg); opacity: 0; }
+      25% { opacity: 1; }
+      to { transform: translate(-30px, 270px) rotate(12deg); opacity: 0; }
+    }
+
+    /* FAQ Accordion */
+    .mk-faq-item summary { list-style: none; }
+    .mk-faq-item summary::-webkit-details-marker { display: none; }
+    .mk-faq-item summary::after {
+      content: "▾";
+      font-size: 1.15rem;
+      color: #f2b857;
+      transition: transform .2s ease;
+      flex-shrink: 0;
+    }
+    .mk-faq-item[open] summary::after { transform: rotate(180deg); }
+    .mk-faq-item[open] { border-color: rgba(242, 184, 87, .48); }
+
+    /* Calm Mode */
+    .calm #snow-canvas,
+    .calm .mk-garland,
+    .calm .mk-sheen-card::before { display: none !important; }
+    .calm .mk-title-glow,
+    .calm .mk-bulb,
+    .calm .mk-scene-aura,
+    .calm .mk-vane-spin,
+    .calm .mk-drift,
+    .calm .sk-flash,
+    .calm .mk-rain-streak { animation: none !important; }
+
+    #cmd-search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .mk-tv *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-tv [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility (when toggled via ../assets/theme.js) */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-tv .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-tv .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-tv .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.95), rgba(246, 237, 224, 0.96));
+      border-color: rgba(166, 114, 28, 0.26);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-tv .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-tv .text-slate-200,
+    [data-theme="light"] .mk-tv .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-tv .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-tv .bg-night-950,
+    [data-theme="light"] .mk-tv .bg-night-950\/60,
+    [data-theme="light"] .mk-tv .bg-night-950\/70,
+    [data-theme="light"] .mk-tv .bg-night-950\/75,
+    [data-theme="light"] .mk-tv .bg-night-950\/80,
+    [data-theme="light"] .mk-tv .bg-night-950\/85,
+    [data-theme="light"] .mk-tv .bg-night-950\/90,
+    [data-theme="light"] .mk-tv .bg-night-900,
+    [data-theme="light"] .mk-tv .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+
+    [data-theme="light"] .mk-tv .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-tv .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-tv .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-tv .text-crimson { color: #a8323e !important; }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+      .mk-garland { opacity: .65; }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar {
+        background: rgba(251, 245, 235, 0.98);
+      }
+      .mk-title-glow {
+        filter: none;
+      }
+      .mk-scene-aura {
+        display: none;
+      }
+      .sk-cloud svg,
+      .sk-bank svg {
+        filter: none;
+      }
+      .mk-tv .mk-glass-card {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-tv .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-tv .mk-glass-hover:hover {
+        transform: none;
+        border-color: rgba(242, 184, 87, .18);
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-brass-plaque {
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55);
+      }
+      [data-theme="light"] .mk-tv .mk-glass-card,
+      [data-theme="light"] .mk-tv .mk-glass-hover {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, 0.14);
+      }
+      .mk-sheen-card::before {
+        display: none !important;
+      }
+      .mk-bulb,
+      .mk-drift,
+      .sk-flash,
+      .mk-vane-spin,
+      .mk-rain-streak {
+        animation: none;
+      }
+      .mk-tv .nav-link.active {
+        box-shadow: none !important;
+      }
+      .mk-tv .nav-link.active::after {
+        box-shadow: none;
+      }
+      .mk-tv .nav-link,
+      #srch,
+      #snow-toggle,
+      #set-btn,
+      #cmd-cats button,
+      #cmd-tbody [data-copy-cmd] {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+      #set-btn {
+        min-width: 40px;
+        justify-content: center;
+      }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-bulb,
+      .mk-scene-aura,
+      .mk-drift,
+      .sk-flash,
+      .mk-vane-spin,
+      .mk-rain-streak {
+        animation: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <style id="tw-static">*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.border{border-width:1px}.p-2{padding:0.5rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.transition-\[transform\,opacity\]{transition-property:transform,opacity;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.duration-300{transition-duration:300ms}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pl-4{padding-left:1rem}.pr-12{padding-right:3rem}.pt-1{padding-top:0.25rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.absolute{position:absolute}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.bg-crimson\/15{background-color:rgb(224 99 107 / 0.15)}.bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color:rgb(242 184 87 / 0.15)}.bg-gold\/20{background-color:rgb(242 184 87 / 0.2)}.bg-ice{background-color:rgb(165 201 217 / 1)}.bg-ice\/10{background-color:rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color:rgb(165 201 217 / 0.15)}.bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-900\/90{background-color:rgb(29 19 16 / 0.9)}.bg-night-950{background-color:rgb(20 13 10 / 1)}.bg-night-950\/65{background-color:rgb(20 13 10 / 0.65)}.bg-night-950\/70{background-color:rgb(20 13 10 / 0.7)}.bg-night-950\/80{background-color:rgb(20 13 10 / 0.8)}.bg-night-950\/85{background-color:rgb(20 13 10 / 0.85)}.bg-night-950\/90{background-color:rgb(20 13 10 / 0.9)}.bg-pine{background-color:rgb(125 191 138 / 1)}.bg-pine\/10{background-color:rgb(125 191 138 / 0.1)}.bg-pine\/15{background-color:rgb(125 191 138 / 0.15)}.bg-pine\/20{background-color:rgb(125 191 138 / 0.2)}.bg-white\/5{background-color:rgb(255 244 226 / 0.05)}.border-collapse{border-collapse:collapse}.border-crimson\/30{border-color:rgb(224 99 107 / 0.3)}.border-crimson\/35{border-color:rgb(224 99 107 / 0.35)}.border-dashed{border-style:dashed}.border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/10{border-color:rgb(242 184 87 / 0.1)}.border-gold\/15{border-color:rgb(242 184 87 / 0.15)}.border-gold\/20{border-color:rgb(242 184 87 / 0.2)}.border-gold\/25{border-color:rgb(242 184 87 / 0.25)}.border-gold\/30{border-color:rgb(242 184 87 / 0.3)}.border-gold\/35{border-color:rgb(242 184 87 / 0.35)}.border-gold\/40{border-color:rgb(242 184 87 / 0.4)}.border-ice\/25{border-color:rgb(165 201 217 / 0.25)}.border-ice\/30{border-color:rgb(165 201 217 / 0.3)}.border-ice\/35{border-color:rgb(165 201 217 / 0.35)}.border-pine\/30{border-color:rgb(125 191 138 / 0.3)}.border-pine\/35{border-color:rgb(125 191 138 / 0.35)}.border-pine\/40{border-color:rgb(125 191 138 / 0.4)}.bottom-6{bottom:1.5rem}.cursor-pointer{cursor:pointer}.divide-gold\/10 > :not([hidden]) ~ :not([hidden]){border-color:rgb(242 184 87 / 0.1)}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.fixed{position:fixed}.flex{display:flex}.flex-1{flex:1 1 0%}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.font-bold{font-weight:700}.font-display{font-family:"Fraunces",Georgia,serif}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-mono{font-family:"JetBrains Mono",monospace}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-semibold{font-weight:600}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-8{gap:2rem}.grid{display:grid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.hidden{display:none}.inline-flex{display:inline-flex}.italic{font-style:italic}.items-center{align-items:center}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.leading-\[1\.08\]{line-height:1.08}.leading-relaxed{line-height:1.625}.left-1\/2{left:50%}.m-0{margin:0px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-xl{max-width:36rem}.mb-0{margin-bottom:0px}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-9{margin-bottom:2.25rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}.opacity-0{opacity:0}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.placeholder-slate-400::placeholder{color:rgb(191 174 151 / 1)}.pointer-events-none{pointer-events:none}.relative{position:relative}.right-0{right:0px}.right-2\.5{right:0.625rem}.right-3\.5{right:0.875rem}.right-6{right:1.5rem}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shrink-0{flex-shrink:0}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-center{text-align:center}.text-crimson{color:rgb(224 99 107 / 1)}.text-gold{color:rgb(242 184 87 / 1)}.text-gold\/80{color:rgb(242 184 87 / 0.8)}.text-ice{color:rgb(165 201 217 / 1)}.text-ice\/70{color:rgb(165 201 217 / 0.7)}.text-left{text-align:left}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-pine{color:rgb(125 191 138 / 1)}.text-right{text-align:right}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-white{color:rgb(255 244 226 / 1)}.text-xs{font-size:0.75rem;line-height:1rem}.top-1\/2{top:50%}.tracking-wider{letter-spacing:0.05em}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.uppercase{text-transform:uppercase}.w-11{width:2.75rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-52{width:13rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.whitespace-nowrap{white-space:nowrap}.z-40{z-index:40}.z-50{z-index:50}.focus\:border-gold:focus{border-color:rgb(242 184 87 / 1)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.hover\:bg-crimson\/25:hover{background-color:rgb(224 99 107 / 0.25)}.hover\:bg-gold:hover{background-color:rgb(242 184 87 / 1)}.hover\:bg-gold\/15:hover{background-color:rgb(242 184 87 / 0.15)}.hover\:bg-gold\/20:hover{background-color:rgb(242 184 87 / 0.2)}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / 0.25)}.hover\:bg-gold\/5:hover{background-color:rgb(242 184 87 / 0.05)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / 0.2)}.hover\:bg-ice\/25:hover{background-color:rgb(165 201 217 / 0.25)}.hover\:bg-pine\/15:hover{background-color:rgb(125 191 138 / 0.15)}.hover\:bg-pine\/20:hover{background-color:rgb(125 191 138 / 0.2)}.hover\:bg-pine\/25:hover{background-color:rgb(125 191 138 / 0.25)}.hover\:bg-white\/10:hover{background-color:rgb(255 244 226 / 0.1)}.hover\:border-gold:hover{border-color:rgb(242 184 87 / 1)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / 0.6)}.hover\:border-ice\/40:hover{border-color:rgb(165 201 217 / 0.4)}.hover\:text-gold:hover{color:rgb(242 184 87 / 1)}.hover\:text-night-950:hover{color:rgb(20 13 10 / 1)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}.selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / 0.3)}.selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}@media (min-width:640px){.sm\:p-4{padding:1rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:flex-row{flex-direction:row}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:inline{display:inline}.sm\:items-center{align-items:center}.sm\:table-cell{display:table-cell}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:inline{display:inline}}@media (min-width:1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-\[1\.25fr_1fr\]{grid-template-columns:1.25fr 1fr}.lg\:justify-start{justify-content:flex-start}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-left{text-align:left}}</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="mk-tv font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🌤️ This page needs JavaScript for command search and the copy buttons. The command list below still works. Please enable it and reload.
+        </p>
+      </noscript>
+
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar (Sits below #topbarSlot) -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-4 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#how-it-works" data-section="how-it-works" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap"><span aria-hidden="true">🗳️</span> How It Works</a>
+          <a href="#commands-sec" data-section="commands-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap"><span aria-hidden="true">📜</span> Commands &amp; Options</a>
+          <a href="#faq-sec" data-section="faq-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap"><span aria-hidden="true">❓</span> Quick Guide</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Search Shortcut -->
+          <button
+            id="srch"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-colors"
+            title="Search commands (press /)"
+            aria-label="Search commands"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="kb-hint hidden md:inline px-1.5 py-0.5 text-[10px] font-mono bg-night-950/80 border border-gold/25 rounded text-slate-300">/</kbd>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+
+          <!-- Settings Popover -->
+          <div class="relative">
+            <button
+              id="set-btn"
+              type="button"
+              class="flex items-center justify-center w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/20 text-slate-200 text-xs font-semibold transition-colors"
+              title="Settings"
+              aria-label="Settings"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="set-menu"
+            >
+              <span aria-hidden="true">⚙️</span>
+            </button>
+            <div id="set-menu" class="absolute right-0 mt-2.5 w-52 p-2 rounded-2xl mk-glass-card mk-no-stitch border-gold/30 shadow-2xl z-50 space-y-1" hidden>
+              <button id="calm" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-pine/15 hover:text-white transition-colors text-left">
+                <span id="calm-ico" class="w-5 text-center" aria-hidden="true">🍃</span>
+                <span id="calm-lab">Calm Mode: Off</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SPLIT EDITORIAL HERO + SKY-WATCHER CAT SHOWCASE                     -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-4">
+        <!-- Curved SVG Holiday String-Lights Garland -->
+        <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
+          <g class="mk-bulb"><rect x="28" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="30" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="30" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="73" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="75" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="75" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="118" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="120" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="120" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="178" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="180" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="180" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="223" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="225" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="225" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="268" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="270" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="270" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="328" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="330" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="330" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="373" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="375" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="375" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="418" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="420" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="420" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="478" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="480" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="480" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="523" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="525" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="525" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="568" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="570" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="570" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="628" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="630" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="630" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="673" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="675" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="675" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="718" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="720" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="720" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="778" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="780" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="780" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="823" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="825" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="825" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="868" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="870" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="870" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="928" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="930" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="930" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="973" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="975" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="975" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1018" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1020" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="1020" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1078" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1080" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="1080" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1123" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="1125" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="1125" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1168" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1170" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1170" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+        </svg>
+
+        <div class="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-center mt-5 mb-8">
+          <!-- Left Column -->
+          <div class="text-center lg:text-left">
+            <div class="eyebrow mb-1">Gameplay · Holiday Edition</div>
+            <p class="font-display italic text-lg text-gold mb-2">Sunshine or starlight, voted together</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mk-title-glow mb-4 leading-[1.08]">Time &amp; Weather Voting</h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+              Vote with other players to change the time of day or weather across the server. Start a proposal with <span class="font-mono text-gold">/tv</span>, then approve or reject it together.
+            </p>
+
+            <!-- 3 Crisp Spec Callout Pills -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <button
+                type="button"
+                onclick="copyText('/tv day', 'Copied /tv day')"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-gold/15 border border-gold/35 text-xs font-semibold text-slate-200 transition-colors"
+              >
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                <span class="font-mono font-bold text-gold">/tv day</span> Tap to copy
+              </button>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-ice/30 text-xs font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-ice"></span>
+                <span id="hero-opt-count" class="font-mono font-bold text-white">4</span> Sky &amp; Weather Options
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-pine/30 text-xs font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-pine"></span>
+                <span class="font-mono font-bold text-pine">/tv si</span> &amp; <span class="font-mono font-bold text-crimson">/tv false</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: live sky preview of what each /tv option does -->
+          <div id="mk-scene-stage" class="mk-scene-stage">
+            <div class="mk-scene-aura" aria-hidden="true"></div>
+            <div id="mk-scene-wrap" class="mk-scene-wrap">
+              <div id="scene" class="mk-skybox mk-scene" data-time="day" data-weather="clear" role="img" aria-label="Preview of the server sky changing between day, a storm, clear weather and night">
+                <div class="sk sk-day"></div>
+                <div class="sk sk-night"></div>
+                <div class="sk sk-sun"><span class="sk-disc"></span></div>
+                <div class="sk sk-moon"><span class="sk-disc"></span><span class="sk-star" style="top:1.75rem;left:2.5rem"></span><span class="sk-star" style="top:3.5rem;left:6rem;background:#f2b857"></span><span class="sk-star" style="top:2.25rem;left:48%"></span><span class="sk-star" style="top:5rem;left:4rem;background:#a5c9d9"></span><span class="sk-star" style="top:4rem;left:68%"></span></div>
+                <div class="sk sk-cloud">
+                  <div class="mk-drift" style="position:absolute;inset:0">
+                    <svg viewBox="0 0 120 60" style="left:6%;top:2.25rem;width:8rem"><use href="#mk-cloud"/></svg>
+                    <svg viewBox="0 0 120 60" style="left:46%;top:5.75rem;width:5.5rem"><use href="#mk-cloud"/></svg>
+                  </div>
+                  <div class="mk-drift slow" style="position:absolute;inset:0">
+                    <svg viewBox="0 0 120 60" style="left:62%;top:.75rem;width:4.25rem;opacity:.8"><use href="#mk-cloud"/></svg>
+                  </div>
+                </div>
+                <div class="sk-ground"></div>
+                <div class="sk-snowline"></div>
+                <svg class="sk-vane" viewBox="0 0 40 56" aria-hidden="true"><rect x="18" y="14" width="4" height="42" rx="1.5" fill="#8a5a36"/><g class="mk-vane-spin"><path d="M4 14h32" stroke="#f2b857" stroke-width="3" stroke-linecap="round"/><path d="M32 10l6 4-6 4z" fill="#f2b857"/><circle cx="6" cy="14" r="3.5" fill="#fff4e2" stroke="#f2b857" stroke-width="1.5"/></g><circle cx="20" cy="14" r="3.5" fill="#f2b857"/></svg>
+                <div class="sk sk-storm">
+                  <span class="sk-dark"></span>
+                  <div class="sk-bank">
+                    <svg class="alt" viewBox="0 0 120 60" style="left:-1.5rem;top:-.25rem;width:12rem"><use href="#mk-cloud"/></svg>
+                    <svg viewBox="0 0 120 60" style="left:5.25rem;top:.25rem;width:12rem"><use href="#mk-cloud"/></svg>
+                    <svg class="alt" viewBox="0 0 120 60" style="left:13.5rem;top:-.5rem;width:12rem"><use href="#mk-cloud"/></svg>
+                    <svg viewBox="0 0 120 60" style="left:.5rem;top:2.25rem;width:8rem"><use href="#mk-cloud"/></svg>
+                    <svg viewBox="0 0 120 60" style="left:15rem;top:2.5rem;width:8rem"><use href="#mk-cloud"/></svg>
+                  </div>
+                  <span class="sk-flash"></span>
+                </div>
+                <div class="sk sk-rain"><span class="mk-rain-streak" style="left:10%;animation-delay:0s"></span><span class="mk-rain-streak" style="left:19%;animation-delay:.32s"></span><span class="mk-rain-streak" style="left:28%;animation-delay:.14s"></span><span class="mk-rain-streak" style="left:37%;animation-delay:.5s"></span><span class="mk-rain-streak" style="left:46%;animation-delay:.22s"></span><span class="mk-rain-streak" style="left:55%;animation-delay:.6s"></span><span class="mk-rain-streak" style="left:64%;animation-delay:.08s"></span><span class="mk-rain-streak" style="left:73%;animation-delay:.42s"></span><span class="mk-rain-streak" style="left:82%;animation-delay:.27s"></span><span class="mk-rain-streak" style="left:91%;animation-delay:.55s"></span></div>
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="mk-cloud" d="M26 52a18 18 0 0 1 2-35 24 24 0 0 1 46-6 20 20 0 0 1 22 20 16 16 0 0 1 0 21z"/></defs></svg>
+              </div>
+              <p id="scene-caption" class="mt-3 mb-0 flex items-center justify-center gap-2 text-xs text-slate-300">
+                <span id="scene-cmd-text" class="font-mono font-bold text-gold">/tv day</span>
+                <span id="scene-title">Time set to day</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: HOW IT WORKS (3-STEP VISUAL FLOW)                        -->
+      <!-- =================================================================== -->
+      <section id="how-it-works" class="scroll-mt-28">
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-ice">Server-Wide Democracy</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0"><span aria-hidden="true">🗳️</span> How It Works</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">Use <code class="font-mono text-gold">/tv</code> followed by a time or weather option to start a vote. Once a vote is active, players can approve or reject the proposed change.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/35 text-gold font-mono font-bold flex items-center justify-center">01</span>
+              <button type="button" onclick="copyText('/tv day', 'Copied /tv day')" class="text-xs font-mono text-gold bg-gold/10 hover:bg-gold/20 px-2.5 py-1 rounded-lg transition-colors">Try /tv day</button>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Start a Proposal</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Type <span class="font-mono text-gold">/tv</span> followed by <span class="font-mono text-white">day</span>, <span class="font-mono text-white">night</span>, <span class="font-mono text-white">storm</span>, or <span class="font-mono text-white">clear</span> to launch a poll.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-pine/15 border border-pine/35 text-pine font-mono font-bold flex items-center justify-center">02</span>
+              <button type="button" onclick="copyText('/tv si', 'Copied /tv si')" class="text-xs font-mono text-pine bg-pine/10 hover:bg-pine/20 px-2.5 py-1 rounded-lg transition-colors">Copy /tv si</button>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Approve or Reject</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Players online vote <strong class="text-pine">Yes</strong> with <span class="font-mono text-pine">/tv si</span> or <strong class="text-crimson">No</strong> with <span class="font-mono text-crimson">/tv false</span> while the poll is open.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-ice/15 border border-ice/35 text-ice font-mono font-bold flex items-center justify-center">03</span>
+              <span class="text-xs font-mono text-ice bg-ice/10 px-2.5 py-1 rounded-lg">Server-Wide</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Sky Updates</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Once enough players approve the proposal, the server's time of day or weather updates immediately for everyone.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: COMMANDS & AVAILABLE OPTIONS                             -->
+      <!-- =================================================================== -->
+      <section id="commands-sec" class="scroll-mt-28">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+          <div>
+            <span class="font-display italic text-lg text-pine">Command Reference</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0"><span aria-hidden="true">📜</span> Voting Commands &amp; Options</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">Click any command to copy it straight to your clipboard.</p>
+          </div>
+          <span id="cmd-total-badge" class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">6 Commands</span>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-3.5 sm:p-4 border-gold/25 shadow-xl mb-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative flex-1">
+              <input
+                id="cmd-search"
+                type="search"
+                placeholder="🔍 Filter commands or options (e.g. day, night, storm, clear, si, false)…"
+                aria-label="Filter voting commands"
+                class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+              >
+              <kbd id="cmd-kbd" class="kb-hint absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-night-900 border border-gold/20 rounded pointer-events-none">/</kbd>
+              <button
+                type="button"
+                id="cmd-clear"
+                aria-label="Clear search"
+                title="Clear search"
+                hidden
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-colors"
+              >✕</button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="cmd-cats" role="group" aria-label="Filter commands by category">
+              <button type="button" data-cmd-cat="All" aria-pressed="true" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-gold/20 border-gold text-gold"><span aria-hidden="true">✨</span> <span data-count-label="All">All (6)</span></button>
+              <button type="button" data-cmd-cat="Start" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"><span aria-hidden="true">🌤️</span> <span data-count-label="Start">Starting a Vote (4)</span></button>
+              <button type="button" data-cmd-cat="Vote" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"><span aria-hidden="true">🗳️</span> <span data-count-label="Vote">Voting (2)</span></button>
+            </div>
+          </div>
+        </div>
+
+        <p id="cmd-status" class="sr-only" role="status" aria-live="polite"></p>
+
+        <!-- Commands Table Card -->
+        <div class="mk-glass-card rounded-2xl overflow-hidden mb-8">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-gold/15 bg-night-950/65 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 px-5">Command</th>
+                  <th class="py-3.5 px-4">Effect</th>
+                  <th class="py-3.5 px-4 hidden sm:table-cell">Group</th>
+                  <th class="py-3.5 px-5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="cmd-tbody" class="divide-y divide-gold/10 text-sm">
+                <!-- Server-rendered so the table works without JavaScript; JS re-renders it when filtering -->
+                <tr class="hover:bg-gold/5 transition-colors group">
+                  <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap"><code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">/tv day</code></td>
+                  <td class="py-3.5 px-4 text-slate-200">Start a vote to change the time to day</td>
+                  <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-gold/15 text-gold border-gold/35">Starting a vote</span></td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><button type="button" data-copy-cmd="/tv day" class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-colors">📋 Copy</button></td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors group">
+                  <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap"><code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">/tv night</code></td>
+                  <td class="py-3.5 px-4 text-slate-200">Start a vote to change the time to night</td>
+                  <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-ice/15 text-ice border-ice/35">Starting a vote</span></td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><button type="button" data-copy-cmd="/tv night" class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-colors">📋 Copy</button></td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors group">
+                  <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap"><code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">/tv storm</code></td>
+                  <td class="py-3.5 px-4 text-slate-200">Start a vote to change the weather to a storm</td>
+                  <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-crimson/15 text-crimson border-crimson/35">Starting a vote</span></td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><button type="button" data-copy-cmd="/tv storm" class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-colors">📋 Copy</button></td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors group">
+                  <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap"><code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">/tv clear</code></td>
+                  <td class="py-3.5 px-4 text-slate-200">Start a vote to clear the weather</td>
+                  <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-pine/15 text-pine border-pine/35">Starting a vote</span></td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><button type="button" data-copy-cmd="/tv clear" class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-colors">📋 Copy</button></td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors group">
+                  <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap"><code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">/tv si</code></td>
+                  <td class="py-3.5 px-4 text-slate-200">Vote in favor of the current proposal</td>
+                  <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-pine/15 text-pine border-pine/35">Voting</span></td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><button type="button" data-copy-cmd="/tv si" class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-colors">📋 Copy</button></td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors group">
+                  <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap"><code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">/tv false</code></td>
+                  <td class="py-3.5 px-4 text-slate-200">Vote against the current proposal</td>
+                  <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-crimson/15 text-crimson border-crimson/35">Voting</span></td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><button type="button" data-copy-cmd="/tv false" class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-colors">📋 Copy</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 Available Options Cards -->
+        <div class="mb-3">
+          <h3 class="font-display text-2xl font-extrabold text-white mb-1">🌈 Available Options</h3>
+          <p class="text-sm text-slate-400 mb-4">Each option you can pass to <code class="font-mono text-gold">/tv &lt;option&gt;</code>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 flex flex-col justify-between gap-4 border-gold/30">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-gold text-lg m-0">☀️ Day</h4>
+                <button type="button" onclick="copyText('/tv day', 'Copied /tv day')" class="px-2.5 py-1.5 rounded-lg bg-gold/15 border border-gold/35 font-mono text-xs font-bold text-gold hover:bg-gold/25 transition-colors">/tv day</button>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">Changes the server time to daytime.</p>
+            </div>
+            <div class="text-xs font-mono text-slate-400 pt-2.5 border-t border-gold/10">Great for outdoor building &amp; solar visibility</div>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 flex flex-col justify-between gap-4 border-ice/30">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-ice text-lg m-0">🌙 Night</h4>
+                <button type="button" onclick="copyText('/tv night', 'Copied /tv night')" class="px-2.5 py-1.5 rounded-lg bg-ice/15 border border-ice/35 font-mono text-xs font-bold text-ice hover:bg-ice/25 transition-colors">/tv night</button>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">Changes the server time to nighttime.</p>
+            </div>
+            <div class="text-xs font-mono text-slate-400 pt-2.5 border-t border-gold/10">Great for stargazing &amp; Nocturne hunting</div>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 flex flex-col justify-between gap-4 border-crimson/30">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-crimson text-lg m-0">⛈️ Storm</h4>
+                <button type="button" onclick="copyText('/tv storm', 'Copied /tv storm')" class="px-2.5 py-1.5 rounded-lg bg-crimson/15 border border-crimson/35 font-mono text-xs font-bold text-crimson hover:bg-crimson/25 transition-colors">/tv storm</button>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">Starts a storm.</p>
+            </div>
+            <div class="text-xs font-mono text-slate-400 pt-2.5 border-t border-gold/10">Great for Riptide tridents &amp; Channeling</div>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 flex flex-col justify-between gap-4 border-pine/30">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-pine text-lg m-0">🌤️ Clear</h4>
+                <button type="button" onclick="copyText('/tv clear', 'Copied /tv clear')" class="px-2.5 py-1.5 rounded-lg bg-pine/15 border border-pine/35 font-mono text-xs font-bold text-pine hover:bg-pine/25 transition-colors">/tv clear</button>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">Clears the current weather.</p>
+            </div>
+            <div class="text-xs font-mono text-slate-400 pt-2.5 border-t border-gold/10">Stops rain &amp; thunder across the world</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: QUICK GUIDE FAQ                                          -->
+      <!-- =================================================================== -->
+      <section id="faq-sec" class="scroll-mt-28 mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="font-display italic text-lg text-gold">Common Questions</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0"><span aria-hidden="true">❓</span> Quick Guide</h2>
+        </div>
+
+        <div class="grid gap-3 max-w-4xl mx-auto">
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🗳️ How do I vote yes or no on an active proposal?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              When another player starts a vote with <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-gold">/tv</code>, run <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-pine">/tv si</code> to vote in favor of the change, or <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-crimson">/tv false</code> to vote against it.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>⛈️ Why would players start a storm with /tv storm?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Stormy weather lets players launch through the sky with <b class="text-white">Riptide</b> tridents, strike mobs with <b class="text-white">Channeling</b> for charged creepers and mob heads, and get faster fishing bites! If builders want sunshine back afterward, anyone can run <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-pine">/tv clear</code>.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🌍 Does Time &amp; Weather Voting affect everyone on the server?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Yes — because changing the time or weather updates the whole server, <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-gold">/tv</code> uses a group vote so players online can agree before the sky changes.
+            </p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../gameplay/limits">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Server Limits</span>
+      </a>
+      <a class="pagenav-card next" href="../rankup">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Rankup Guide</span>
+      </a>
+    </div>
+  </main>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. EXACT TIME & WEATHER VOTING COMMANDS DATA (ALL 6 COMMANDS VERBATIM)
+  // =========================================================================
+  const COMMANDS = [
+    {
+      cmd: "/tv day",
+      effect: "Start a vote to change the time to day",
+      cat: "Start",
+      tone: "gold"
+    },
+    {
+      cmd: "/tv night",
+      effect: "Start a vote to change the time to night",
+      cat: "Start",
+      tone: "ice"
+    },
+    {
+      cmd: "/tv storm",
+      effect: "Start a vote to change the weather to a storm",
+      cat: "Start",
+      tone: "crimson"
+    },
+    {
+      cmd: "/tv clear",
+      effect: "Start a vote to clear the weather",
+      cat: "Start",
+      tone: "pine"
+    },
+    {
+      cmd: "/tv si",
+      effect: "Vote in favor of the current proposal",
+      cat: "Vote",
+      tone: "pine"
+    },
+    {
+      cmd: "/tv false",
+      effect: "Vote against the current proposal",
+      cat: "Vote",
+      tone: "crimson"
+    }
+  ];
+
+  const TONE_BADGES = {
+    pine:    "bg-pine/15 text-pine border-pine/35",
+    ice:     "bg-ice/15 text-ice border-ice/35",
+    gold:    "bg-gold/15 text-gold border-gold/35",
+    crimson: "bg-crimson/15 text-crimson border-crimson/35"
+  };
+
+  let curCmdCat = "All";
+
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      if (document.documentElement.classList.contains("calm")) return;
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  // =========================================================================
+  // 3. HERO SKY PREVIEW (loops through what each /tv option does)
+  // =========================================================================
+  (() => {
+    const scene = $("scene");
+    const STEPS = [
+      { cmd: "/tv day",   set: { time: "day" },       title: "Time set to day" },
+      { cmd: "/tv storm", set: { weather: "storm" }, title: "A storm rolls in" },
+      { cmd: "/tv clear", set: { weather: "clear" }, title: "Weather cleared" },
+      { cmd: "/tv night", set: { time: "night" },     title: "Time set to night" }
+    ];
+    const root = document.documentElement;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let idx = 0;
+    let timer = null;
+
+    function show(i) {
+      idx = i;
+      const s = STEPS[i];
+      Object.keys(s.set).forEach(k => { scene.dataset[k] = s.set[k]; });
+      $("scene-cmd-text").textContent = s.cmd;
+      $("scene-title").textContent = s.title;
+    }
+
+    // Loops only when motion is welcome; Calm Mode and reduced motion keep a still daytime scene.
+    function sync() {
+      const shouldPlay = !root.classList.contains("calm") && !reduced.matches;
+      if (shouldPlay && !timer) {
+        timer = setInterval(() => show((idx + 1) % STEPS.length), 5000);
+      } else if (!shouldPlay && timer) {
+        clearInterval(timer);
+        timer = null;
+        scene.dataset.time = "day";
+        scene.dataset.weather = "clear";
+        show(0);
+      }
+    }
+
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class"] });
+    show(0);
+    sync();
+  })();
+
+  // =========================================================================
+  // 4. COMMANDS TABLE & SEARCH
+  // =========================================================================
+  function updateCounts() {
+    const start = COMMANDS.filter(c => c.cat === "Start").length;
+    const vote = COMMANDS.filter(c => c.cat === "Vote").length;
+    const set = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+    set("#cmd-total-badge", `${COMMANDS.length} Commands`);
+    set("#hero-opt-count", String(start));
+    set('[data-count-label="All"]', `All (${COMMANDS.length})`);
+    set('[data-count-label="Start"]', `Starting a Vote (${start})`);
+    set('[data-count-label="Vote"]', `Voting (${vote})`);
+  }
+
+  function renderCommands() {
+    const rawQ = $("cmd-search").value;
+    const q = rawQ.toLowerCase().trim();
+    $("cmd-clear").hidden = rawQ.length === 0;
+    $("cmd-kbd").hidden = rawQ.length > 0;
+
+    const filtered = COMMANDS.filter(item => {
+      if (curCmdCat !== "All" && item.cat !== curCmdCat) return false;
+      if (!q) return true;
+      return item.cmd.toLowerCase().includes(q) || item.effect.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+    });
+
+    const tbody = $("cmd-tbody");
+    $("cmd-status").textContent = filtered.length
+      ? `${filtered.length} ${filtered.length === 1 ? "command" : "commands"} shown`
+      : "No commands match your search";
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">No voting commands match "${esc(rawQ)}".</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(item => `
+      <tr class="hover:bg-gold/5 transition-colors group">
+        <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap">
+          <code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">${esc(item.cmd)}</code>
+        </td>
+        <td class="py-3.5 px-4 text-slate-200">${esc(item.effect)}</td>
+        <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap">
+          <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border ${TONE_BADGES[item.tone]}">${item.cat === "Start" ? "Starting a vote" : "Voting"}</span>
+        </td>
+        <td class="py-3.5 px-5 text-right whitespace-nowrap">
+          <button
+            type="button"
+            data-copy-cmd="${esc(item.cmd)}"
+            class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-colors"
+          >
+            📋 Copy
+          </button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  $("cmd-tbody").addEventListener("click", e => {
+    const btn = e.target.closest("[data-copy-cmd]");
+    if (!btn) return;
+    const cmd = btn.dataset.copyCmd;
+    copyText(cmd, `📋 Copied: ${cmd}`);
+  });
+
+  $("cmd-cats").addEventListener("click", e => {
+    const btn = e.target.closest("[data-cmd-cat]");
+    if (!btn) return;
+    curCmdCat = btn.dataset.cmdCat;
+    document.querySelectorAll("#cmd-cats button").forEach(b => {
+      const active = b.dataset.cmdCat === curCmdCat;
+      b.setAttribute("aria-pressed", String(active));
+      b.className = active
+        ? "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-gold/20 border-gold text-gold"
+        : "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white";
+    });
+    renderCommands();
+  });
+
+  $("cmd-search").addEventListener("input", renderCommands);
+  $("cmd-clear").addEventListener("click", () => {
+    $("cmd-search").value = "";
+    $("cmd-search").focus();
+    renderCommands();
+  });
+
+  // =========================================================================
+  // 6. SNOWFALL, CALM MODE, SETTINGS POPOVER, KEYBOARD & SCROLL-SPY
+  // =========================================================================
+  const isTouch = matchMedia("(hover: none)").matches;
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+  let lastSnowW = 0;
+  let maxSnowH = 0;
+  let snowResizeTimer = null;
+
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 20 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.hidden || document.documentElement.classList.contains("calm")) {
+      snowAnimId = null;
+      return;
+    }
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function updateSnowUI() {
+    const visible = snowEnabled && !document.documentElement.classList.contains("calm");
+    $("snow-toggle").setAttribute("aria-pressed", String(visible));
+    $("snow-toggle-label").textContent = visible ? "Snow: On" : "Snow: Off";
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    updateSnowUI();
+    if (on && !document.documentElement.classList.contains("calm")) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => {
+    const root = document.documentElement;
+    if (root.classList.contains("calm")) {
+      // Asking for snow while Calm Mode is on turns Calm Mode off
+      root.classList.remove("calm");
+      try { localStorage.setItem("mk-calm", "0"); } catch (e) {}
+      updateCalmUI();
+      setSnow(true);
+    } else {
+      setSnow(!snowEnabled);
+    }
+  };
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
+
+  // Calm Mode
+  const calmBtn = $("calm");
+  function updateCalmUI() {
+    const on = document.documentElement.classList.contains("calm");
+    calmBtn.setAttribute("aria-pressed", String(on));
+    $("calm-ico").textContent = on ? "🌿" : "🍃";
+    $("calm-lab").textContent = on ? "Calm Mode: On" : "Calm Mode: Off";
+    if (on) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (snowEnabled) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      if (!document.hidden && !snowAnimId) animateSnow();
+    }
+    updateSnowUI();
+  }
+  try {
+    const c = localStorage.getItem("mk-calm");
+    if (c === "1" || (c === null && matchMedia("(prefers-reduced-motion:reduce)").matches)) {
+      document.documentElement.classList.add("calm");
+    }
+  } catch (e) {}
+  calmBtn.onclick = () => {
+    document.documentElement.classList.toggle("calm");
+    try { localStorage.setItem("mk-calm", document.documentElement.classList.contains("calm") ? "1" : "0"); } catch (e) {}
+    updateCalmUI();
+  };
+
+  // Settings Popover
+  const setBtn = $("set-btn"), setMenu = $("set-menu");
+  function closeSettingsMenu() {
+    if (!setMenu.hidden) {
+      setMenu.hidden = true;
+      setBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+  setBtn.onclick = e => {
+    e.stopPropagation();
+    const open = setMenu.hidden;
+    setMenu.hidden = !open;
+    setBtn.setAttribute("aria-expanded", String(open));
+  };
+  document.addEventListener("click", e => {
+    if (!setMenu.hidden && !setMenu.contains(e.target) && e.target !== setBtn) closeSettingsMenu();
+  });
+
+  // Search Shortcut & Keyboard Shortcuts
+  $("srch").onclick = () => {
+    $("commands-sec").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("cmd-search").focus({ preventScroll: true }), 260);
+  };
+
+  document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      e.preventDefault();
+      $("commands-sec").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("cmd-search").focus({ preventScroll: true }), 220);
+    }
+    if (e.key === "Escape") {
+      closeSettingsMenu();
+      if (document.activeElement === $("cmd-search")) {
+        $("cmd-search").value = "";
+        $("cmd-search").blur();
+        renderCommands();
+      }
+    }
+  });
+
+  // Back to Top (boolean-gated so DOM is only touched on state flip)
+  const btt = $("btt");
+  let bttShown = false;
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy (IntersectionObserver: 1px band at 175px + footer observer)
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
+    let spyLocked = false;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
+
+    const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const syncActive = () => {
+      if (spyLocked) return;
+      setActiveHref(footerInView ? lastHref : currentSectionHref);
+    };
+
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
+    };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const targetHref = link.getAttribute("href");
+        currentSectionHref = targetHref;
+        setActiveHref(targetHref);
+        spyLocked = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          spyLocked = false;
+          syncActive();
+        }, 900);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
+    }, { passive: true });
+
+    buildSectionObserver();
+    setActiveHref(null);
+  }
+
+  // Strip any inline box styles injected on the sky preview stage/caption during theme switches
+  function clearSceneStageBox() {
+    ["mk-scene-stage", "mk-scene-wrap", "scene-caption"].forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.style.setProperty("background", "transparent", "important");
+      el.style.setProperty("background-color", "transparent", "important");
+      el.style.setProperty("background-image", "none", "important");
+      el.style.setProperty("border", "0 none transparent", "important");
+      el.style.setProperty("outline", "none", "important");
+      el.style.setProperty("box-shadow", "none", "important");
+      el.style.setProperty("backdrop-filter", "none", "important");
+      el.style.setProperty("-webkit-backdrop-filter", "none", "important");
+    });
+  }
+
+  // Boot
+  function initTvPage() {
+    clearSceneStageBox();
+    const themeObs = new MutationObserver(clearSceneStageBox);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    if (document.body) {
+      themeObs.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    }
+    updateCounts();
+    renderCommands();
+    initScrollSpy();
+    resizeSnow(true);
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
+      setSnow(false);
+    }
+    updateCalmUI();
+  }
+
+  if (document.readyState === "complete") {
+    initTvPage();
+  } else {
+    window.addEventListener("load", initTvPage);
+  }
+})();
+</script>
+</body>
+</html>

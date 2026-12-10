@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Joining the Server · Mokoko! Community Wiki</title>
+  <meta name="description" content="Connect to the Mokoko Minecraft server on Java and Bedrock (play.mokoko.org, Bedrock Port 18475, Version 26.3, Asia region) with live server status and step-by-step setup.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Joining the Server · Mokoko! Community Wiki">
+  <meta property="og:description" content="Connect to the Mokoko Minecraft server on Java and Bedrock (play.mokoko.org, Bedrock Port 18475, Version 26.3, Asia region) with live server status and step-by-step setup.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Joining the Server · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Connect to the Mokoko Minecraft server on Java and Bedrock (play.mokoko.org, Bedrock Port 18475, Version 26.3, Asia region) with live server status and step-by-step setup.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO JOINING THE SERVER — PORTAL GATEHOUSE & BOARDING PASS
+       Same Cocoa & Candlelight palette, unique split boarding-pass
+       & obsidian portal architecture scoped under .mk-joining.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 72% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 8% 95%, rgba(179, 158, 235, .13), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(125, 191, 138, .12), transparent 60%);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-joining,
+    .mk-joining *,
+    .mk-joining *::before,
+    .mk-joining *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-joining button,
+    .mk-joining input,
+    .mk-joining select {
+      font-family: inherit;
+    }
+
+    .mk-joining button {
+      cursor: pointer;
+    }
+
+    .mk-joining a,
+    .mk-joining button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mk-joining h1,
+    .mk-joining h2,
+    .mk-joining h3,
+    .mk-joining .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-joining h1,
+    .mk-joining h2,
+    .mk-joining h3,
+    .mk-joining p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-joining .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-joining .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-joining .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-joining .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Portal Gatehouse Hero */
+    .mk-gate-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 55% 60% at 82% 50%, rgba(179, 158, 235, .16), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(242, 184, 87, .15), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #b39eeb 68%, #7dbf8a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .42)) drop-shadow(0 0 28px rgba(179, 158, 235, .24));
+      animation: mkTitlePulse 6s ease-in-out infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .32)) drop-shadow(0 0 24px rgba(179, 158, 235, .18)); }
+      50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .58)) drop-shadow(0 0 36px rgba(179, 158, 235, .34)); }
+    }
+
+    /* Animated Obsidian & Holiday Portal */
+    .mk-portal-swirl {
+      transform-origin: 90px 84px;
+      animation: mkPortalPulse 4s ease-in-out infinite alternate;
+    }
+    .mk-portal-active .mk-portal-swirl {
+      animation-duration: .8s;
+      filter: brightness(1.35);
+    }
+    .mk-portal-mote {
+      animation: mkMoteDrift 2.6s ease-in-out infinite alternate;
+    }
+    .mk-portal-mote:nth-child(2) { animation-delay: -0.9s; }
+    .mk-portal-mote:nth-child(3) { animation-delay: -1.7s; }
+    @keyframes mkPortalPulse {
+      0% { opacity: .78; transform: scale(.98); }
+      100% { opacity: 1; transform: scale(1.02); }
+    }
+    @keyframes mkMoteDrift {
+      from { transform: translate(-4px, 4px); opacity: .45; }
+      to { transform: translate(5px, -6px); opacity: 1; }
+    }
+
+    /* Ticket Notch Divider for Java / Bedrock Boarding Passes */
+    .mk-ticket-divider {
+      position: relative;
+      border-top: 1.5px dashed rgba(242, 184, 87, .26);
+    }
+    .mk-ticket-divider::before,
+    .mk-ticket-divider::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #140d0a;
+      border: 1px solid rgba(242, 184, 87, .22);
+    }
+    .mk-ticket-divider::before { left: -29px; }
+    .mk-ticket-divider::after { right: -29px; }
+
+    /* Live Server Status Styling (synced with ../assets/app.js data-state) */
+    [data-server-status][data-state="online"] {
+      color: #7dbf8a;
+    }
+    [data-server-status][data-state="offline"] {
+      color: #e0636b;
+    }
+    [data-server-status][data-state="loading"] {
+      color: #f2b857;
+    }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    /* FAQ Accordion */
+    .mk-faq-item summary { list-style: none; }
+    .mk-faq-item summary::-webkit-details-marker { display: none; }
+    .mk-faq-item summary::after {
+      content: "▾";
+      font-size: 1.15rem;
+      color: #f2b857;
+      transition: transform .2s ease;
+      flex-shrink: 0;
+    }
+    .mk-faq-item[open] summary::after { transform: rotate(180deg); }
+    .mk-faq-item[open] { border-color: rgba(242, 184, 87, .48); }
+
+    /* Calm Mode */
+    .calm #snow-canvas,
+    .calm .mk-sheen-card::before { display: none !important; }
+    .calm .mk-title-glow,
+    .calm .mk-portal-swirl,
+    .calm .mk-portal-mote { animation: none !important; }
+
+    .mk-joining *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-joining [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-joining .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-joining .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-joining .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-gate-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-ticket-divider::before,
+    [data-theme="light"] .mk-ticket-divider::after {
+      background: #fbf5eb;
+    }
+    [data-theme="light"] .mk-joining .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-joining .text-slate-200,
+    [data-theme="light"] .mk-joining .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-joining .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-joining .bg-night-950,
+    [data-theme="light"] .mk-joining .bg-night-950\/70,
+    [data-theme="light"] .mk-joining .bg-night-950\/75,
+    [data-theme="light"] .mk-joining .bg-night-950\/80,
+    [data-theme="light"] .mk-joining .bg-night-950\/85,
+    [data-theme="light"] .mk-joining .bg-night-950\/90,
+    [data-theme="light"] .mk-joining .bg-night-900,
+    [data-theme="light"] .mk-joining .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #6344a6 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar {
+        background: rgba(251, 245, 235, 0.98);
+      }
+      .mk-title-glow {
+        filter: none;
+        animation: none;
+      }
+      .mk-gate-hero {
+        box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 236, 200, .10);
+      }
+      .mk-joining .mk-glass-card {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-joining .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-joining .mk-glass-hover:hover {
+        transform: none;
+        border-color: rgba(242, 184, 87, .18);
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-brass-plaque {
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55);
+      }
+      [data-theme="light"] .mk-gate-hero,
+      [data-theme="light"] .mk-joining .mk-glass-card,
+      [data-theme="light"] .mk-joining .mk-glass-hover {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, 0.14);
+      }
+      .mk-sheen-card::before {
+        display: none !important;
+      }
+      .mk-portal-swirl,
+      .mk-portal-mote,
+      .mk-joining .animate-pulse {
+        animation: none;
+      }
+      .mk-joining .nav-link.active {
+        box-shadow: none !important;
+      }
+      .mk-joining .nav-link.active::after {
+        box-shadow: none;
+      }
+      .mk-joining .nav-link,
+      .mk-jumpbar button,
+      #portal-ping-btn,
+      #bedrock-platform-tabs button,
+      .mk-ticket-divider button {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-title-glow,
+      .mk-portal-swirl,
+      .mk-portal-mote,
+      .mk-joining .animate-pulse {
+        animation: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <style id="tw-static">*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}@keyframes pulse{50%{opacity:.5}}.border{border-width:1px}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.transition-\[transform\,opacity\]{transition-property:transform,opacity;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.duration-300{transition-duration:300ms}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:0.75rem}.pl-0{padding-left:0px}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.animate-pulse{animation:pulse 2s cubic-bezier(0.4,0,0.6,1) infinite}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.bg-crimson{background-color:rgb(224 99 107 / 1)}.bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color:rgb(242 184 87 / 0.15)}.bg-gold\/20{background-color:rgb(242 184 87 / 0.2)}.bg-ice\/10{background-color:rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color:rgb(165 201 217 / 0.15)}.bg-ice\/20{background-color:rgb(165 201 217 / 0.2)}.bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-950\/70{background-color:rgb(20 13 10 / 0.7)}.bg-night-950\/75{background-color:rgb(20 13 10 / 0.75)}.bg-night-950\/85{background-color:rgb(20 13 10 / 0.85)}.bg-pine{background-color:rgb(125 191 138 / 1)}.bg-pine\/10{background-color:rgb(125 191 138 / 0.1)}.bg-pine\/15{background-color:rgb(125 191 138 / 0.15)}.bg-pine\/20{background-color:rgb(125 191 138 / 0.2)}.block{display:block}.border-dashed{border-style:dashed}.border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/15{border-color:rgb(242 184 87 / 0.15)}.border-gold\/25{border-color:rgb(242 184 87 / 0.25)}.border-gold\/30{border-color:rgb(242 184 87 / 0.3)}.border-gold\/35{border-color:rgb(242 184 87 / 0.35)}.border-gold\/40{border-color:rgb(242 184 87 / 0.4)}.border-ice{border-color:rgb(165 201 217 / 1)}.border-ice\/15{border-color:rgb(165 201 217 / 0.15)}.border-ice\/25{border-color:rgb(165 201 217 / 0.25)}.border-ice\/30{border-color:rgb(165 201 217 / 0.3)}.border-ice\/35{border-color:rgb(165 201 217 / 0.35)}.border-pine\/30{border-color:rgb(125 191 138 / 0.3)}.border-pine\/35{border-color:rgb(125 191 138 / 0.35)}.border-pine\/40{border-color:rgb(125 191 138 / 0.4)}.bottom-6{bottom:1.5rem}.col-span-2{grid-column:span 2 / span 2}.cursor-pointer{cursor:pointer}.fixed{position:fixed}.flex{display:flex}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.font-bold{font-weight:700}.font-display{font-family:"Fraunces",Georgia,serif}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-mono{font-family:"JetBrains Mono",monospace}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-semibold{font-weight:600}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.grid{display:grid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.hidden{display:none}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.invisible{visibility:hidden}.italic{font-style:italic}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.leading-\[1\.06\]{line-height:1.06}.leading-relaxed{line-height:1.625}.left-1\/2{left:50%}.list-none{list-style-type:none}.max-w-4xl{max-width:56rem}.max-w-\[300px\]{max-width:300px}.max-w-xl{max-width:36rem}.mb-0{margin-bottom:0px}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}.no-underline{text-decoration-line:none}.opacity-0{opacity:0}.opacity-75{opacity:0.75}.overflow-x-auto{overflow-x:auto}.pointer-events-none{pointer-events:none}.right-6{right:1.5rem}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shrink-0{flex-shrink:0}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-center{text-align:center}.text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-left{text-align:left}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-pine{color:rgb(125 191 138 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-white{color:rgb(255 244 226 / 1)}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.tracking-wider{letter-spacing:0.05em}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.underline{text-decoration-line:underline}.uppercase{text-transform:uppercase}.w-11{width:2.75rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-full{width:100%}.whitespace-nowrap{white-space:nowrap}.z-40{z-index:40}.z-50{z-index:50}.group:hover .group-hover\:opacity-100{opacity:1}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / 0.25)}.hover\:bg-gold\/30:hover{background-color:rgb(242 184 87 / 0.3)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / 0.2)}.hover\:bg-ice\/30:hover{background-color:rgb(165 201 217 / 0.3)}.hover\:border-gold:hover{border-color:rgb(242 184 87 / 1)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / 0.6)}.hover\:border-ice:hover{border-color:rgb(165 201 217 / 1)}.hover\:border-ice\/40:hover{border-color:rgb(165 201 217 / 0.4)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}.selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / 0.3)}.selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}@media (min-width:640px){.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-9{padding:2.25rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:col-span-1{grid-column:span 1 / span 1}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:inline{display:inline}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:col-span-4{grid-column:span 4 / span 4}.md\:col-span-8{grid-column:span 8 / span 8}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-left{text-align:left}}</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="mk-joining font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🚪 Connect to Mokoko on Java &amp; Bedrock at <strong>play.mokoko.org</strong> (Bedrock Port: <strong>18475</strong>, Version: <strong>26.3</strong>, Location: <strong>Asia</strong>).
+        </p>
+      </noscript>
+
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none invisible transition-[transform,opacity] duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+        tabindex="-1"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#live-status" data-section="live-status" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📡 Server Status</a>
+          <a href="#boarding-passes" data-section="boarding-passes" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🎫 Java &amp; Bedrock</a>
+          <a href="#region-info" data-section="region-info" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🌏 Version &amp; Region</a>
+          <a href="#join-faq" data-section="join-faq" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">❓ Troubleshooting</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PORTAL GATEHOUSE HERO + LIVE SERVER CONNECTION TELEMETRY            -->
+      <!-- =================================================================== -->
+      <section id="live-status" class="scroll-mt-28">
+        <div class="mk-gate-hero rounded-3xl p-6 sm:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column (7 cols): Title & Live Server Connection Panel -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <p class="font-display italic text-lg text-gold mb-1.5">Cross-play ready · Java &amp; Bedrock</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Joining the Server</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+                Mokoko runs on both <strong class="text-white">Java</strong> and <strong class="text-white">Bedrock</strong> — here's everything you need to connect and step into spawn.
+              </p>
+
+              <!-- Live Server Connection Panel (Preserves data-server-status & data-player-count hooks for ../assets/app.js) -->
+              <aside class="mk-glass-card mk-no-stitch rounded-2xl p-4 sm:p-5 border-gold/25 text-left" aria-label="Server connection details">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-gold/15">
+                  <span class="font-display font-bold text-white text-sm sm:text-base">📡 Live Server Connection</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-pine/15 border border-pine/35 text-pine font-mono text-[11px] font-bold">v26.3 · Asia</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+
+                  <a href="https://minecraftservers.org/server/692405" target="_blank" rel="noopener noreferrer" class="mk-brass-plaque rounded-xl p-3 block no-underline hover:border-gold transition-colors group col-span-2 sm:col-span-1" aria-label="Live players, view stats on minecraftservers.org (opens in new tab)">
+                    <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      <span>Players Online</span>
+                      <span class="text-gold opacity-75 group-hover:opacity-100">Stats ↗</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                      <span id="player-dot" class="inline-block w-2 h-2 rounded-full bg-gold animate-pulse" aria-hidden="true"></span>
+                      <span class="font-mono text-sm font-extrabold text-white" data-player-count aria-live="polite">Checking…</span>
+                      <span class="sr-only" data-server-status data-state="loading">Checking…</span>
+                    </div>
+                    <div id="player-sub" class="text-[11px] text-slate-400 mt-0.5 truncate">Checking server…</div>
+                  </a>
+
+                  <button
+                    type="button"
+                    data-copy-value="play.mokoko.org"
+                    onclick="copyText('play.mokoko.org', 'Copied Java server IP: play.mokoko.org')"
+                    class="mk-brass-plaque rounded-xl p-3 text-left hover:border-gold transition-colors group"
+                    aria-label="Copy Java server IP"
+                  >
+                    <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      <span>Java IP</span>
+                      <span class="text-gold opacity-75 group-hover:opacity-100">Copy</span>
+                    </div>
+                    <div class="font-mono text-xs sm:text-sm font-extrabold text-gold mt-0.5 truncate">play.mokoko.org</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-copy-value="18475"
+                    onclick="copyText('18475', 'Copied Bedrock port: 18475')"
+                    class="mk-brass-plaque rounded-xl p-3 text-left hover:border-ice transition-colors group"
+                    aria-label="Copy Bedrock port"
+                  >
+                    <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      <span>Bedrock Port</span>
+                      <span class="text-ice opacity-75 group-hover:opacity-100">Copy</span>
+                    </div>
+                    <div class="font-mono text-sm font-extrabold text-ice mt-0.5">18475</div>
+                  </button>
+                </div>
+                <div class="sr-only" data-copy-feedback aria-live="polite"></div>
+              </aside>
+            </div>
+
+            <!-- Right Column (5 cols): Interactive Obsidian & Holiday Portal Gate -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-gold/25 p-4 text-center shadow-2xl">
+                <svg id="portal-svg" viewBox="0 0 180 168" class="w-full h-44 mx-auto cursor-pointer" role="button" tabindex="0" aria-label="Interactive Mokoko Nether Portal Gate. Click to charge portal">
+                  <!-- Ambient Glow -->
+                  <ellipse cx="90" cy="84" rx="64" ry="68" fill="#b39eeb" opacity=".16"/>
+                  <!-- Portal Interior Energy -->
+                  <rect class="mk-portal-swirl" x="52" y="28" width="76" height="112" rx="4" fill="#6b46c1"/>
+                  <rect class="mk-portal-swirl" x="58" y="34" width="64" height="100" rx="3" fill="#9f7aea" opacity=".65"/>
+                  <rect class="mk-portal-swirl" x="66" y="42" width="48" height="84" rx="2" fill="#d6bcfa" opacity=".35"/>
+                  <!-- Drifting Portal Motes -->
+                  <circle class="mk-portal-mote" cx="74" cy="64" r="2.5" fill="#fff4e2"/>
+                  <circle class="mk-portal-mote" cx="104" cy="96" r="2" fill="#f2b857"/>
+                  <circle class="mk-portal-mote" cx="86" cy="112" r="2.5" fill="#a5c9d9"/>
+
+                  <!-- Obsidian Frame Blocks -->
+                  <g fill="#1b1426" stroke="#37294d" stroke-width="1.5">
+                    <!-- Top & Bottom -->
+                    <rect x="40" y="14" width="20" height="14" rx="2"/>
+                    <rect x="60" y="14" width="20" height="14" rx="2"/>
+                    <rect x="80" y="14" width="20" height="14" rx="2"/>
+                    <rect x="100" y="14" width="20" height="14" rx="2"/>
+                    <rect x="120" y="14" width="20" height="14" rx="2"/>
+
+                    <rect x="40" y="140" width="20" height="14" rx="2"/>
+                    <rect x="60" y="140" width="20" height="14" rx="2"/>
+                    <rect x="80" y="140" width="20" height="14" rx="2"/>
+                    <rect x="100" y="140" width="20" height="14" rx="2"/>
+                    <rect x="120" y="140" width="20" height="14" rx="2"/>
+
+                    <!-- Left & Right Pillars -->
+                    <rect x="40" y="28" width="12" height="28" rx="2"/>
+                    <rect x="40" y="56" width="12" height="28" rx="2"/>
+                    <rect x="40" y="84" width="12" height="28" rx="2"/>
+                    <rect x="40" y="112" width="12" height="28" rx="2"/>
+
+                    <rect x="128" y="28" width="12" height="28" rx="2"/>
+                    <rect x="128" y="56" width="12" height="28" rx="2"/>
+                    <rect x="128" y="84" width="12" height="28" rx="2"/>
+                    <rect x="128" y="112" width="12" height="28" rx="2"/>
+                  </g>
+
+                  <!-- Festive Snow & Gold Lanterns on Frame -->
+                  <path d="M42 14h96" stroke="#fff4e2" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="46" cy="34" r="3.5" fill="#f2b857"/>
+                  <circle cx="134" cy="34" r="3.5" fill="#f2b857"/>
+                  <!-- Snowy Ground Base -->
+                  <rect x="16" y="152" width="148" height="10" rx="5" fill="#fff4e2"/>
+                </svg>
+
+                <button
+                  type="button"
+                  id="portal-ping-btn"
+                  class="mt-2 w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-colors"
+                >
+                  ✨ Copy IP &amp; Charge Portal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: JAVA & BEDROCK EDITION BOARDING PASSES                   -->
+      <!-- =================================================================== -->
+      <section id="boarding-passes" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">2 Editions</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🎫 Choose Your Edition</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- JAVA EDITION BOARDING PASS -->
+          <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-gold/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-2xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-xl">☕</span>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-gold">PC · Mac · Linux</span>
+                    <h3 class="font-display font-bold text-white text-2xl mb-0">Java Edition</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-xs font-bold text-gold">v26.3</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                Open <strong class="text-white">Multiplayer → Add Server</strong> and enter <code class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded">play.mokoko.org</code> as the server address.
+              </p>
+
+              <!-- 3-Step Visual Checklist -->
+              <ol class="space-y-2.5 text-sm text-slate-200 list-none pl-0 mb-6">
+                <li class="flex items-center gap-3 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-gold/20 text-gold font-mono text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                  <span>Launch Minecraft Java Edition (<strong class="text-white">26.3</strong>) and click <strong class="text-white">Multiplayer</strong>.</span>
+                </li>
+                <li class="flex items-center gap-3 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-gold/20 text-gold font-mono text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                  <span>Click <strong class="text-white">Add Server</strong> and paste <code class="font-mono text-gold">play.mokoko.org</code> into <strong class="text-white">Server Address</strong>.</span>
+                </li>
+                <li class="flex items-center gap-3 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-pine/20 text-pine font-mono text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                  <span>Click <strong class="text-white">Done</strong> and double-click Mokoko to join!</span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Perforated Ticket Stub -->
+            <div class="mk-ticket-divider pt-4 mt-2 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Server Address</div>
+                <div class="font-mono text-base font-extrabold text-white">play.mokoko.org</div>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('play.mokoko.org', 'Copied Java IP: play.mokoko.org')"
+                class="px-4 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-colors"
+              >
+                📋 Copy Address
+              </button>
+            </div>
+          </div>
+
+          <!-- BEDROCK EDITION BOARDING PASS -->
+          <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-ice/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-2xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-xl">📱</span>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-ice">Windows · Mobile · Console</span>
+                    <h3 class="font-display font-bold text-white text-2xl mb-0">Bedrock Edition</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-ice/15 border border-ice/35 font-mono text-xs font-bold text-ice">Port 18475</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
+                Add a server using <code class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded">play.mokoko.org</code> as the address and <code class="font-mono text-ice bg-ice/10 px-1.5 py-0.5 rounded">18475</code> as the port.
+              </p>
+
+              <!-- Platform Sub-Tabs (Mobile/Windows vs Console) -->
+              <div class="flex flex-wrap gap-1.5 mb-3" id="bedrock-platform-tabs" role="tablist" aria-label="Bedrock platform">
+                <button type="button" role="tab" aria-selected="true" aria-controls="bedrock-steps-box" data-bplat="mobile" class="px-3 py-1 rounded-lg text-xs font-semibold border transition-colors bg-ice/20 border-ice text-ice">📱 Mobile &amp; Windows</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="bedrock-steps-box" data-bplat="console" class="px-3 py-1 rounded-lg text-xs font-semibold border transition-colors bg-night-950/75 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🎮 Console (Switch/PS/Xbox)</button>
+              </div>
+
+              <div id="bedrock-steps-box" role="tabpanel" class="mb-6">
+                <!-- Default (no-JS) steps; replaced by the tab renderer when JS runs -->
+                <ol class="space-y-2.5 text-sm text-slate-200 list-none pl-0 mb-0">
+                  <li class="flex items-start gap-3 rounded-xl bg-night-950/70 border border-ice/15 px-3.5 py-2.5"><span class="w-6 h-6 rounded-lg bg-ice/20 text-ice font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span>Open Minecraft Bedrock, tap <strong class="text-white">Play → Servers → Add Server</strong>.</span></li>
+                  <li class="flex items-start gap-3 rounded-xl bg-night-950/70 border border-ice/15 px-3.5 py-2.5"><span class="w-6 h-6 rounded-lg bg-ice/20 text-ice font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span>Enter <code class="font-mono text-gold">play.mokoko.org</code> as the <strong class="text-white">Server Address</strong>.</span></li>
+                  <li class="flex items-start gap-3 rounded-xl bg-night-950/70 border border-ice/15 px-3.5 py-2.5"><span class="w-6 h-6 rounded-lg bg-ice/20 text-ice font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span>Enter <code class="font-mono text-ice">18475</code> as the new <strong class="text-white">Bedrock Port</strong> and tap <strong class="text-white">Play</strong>.</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Perforated Ticket Stub -->
+            <div class="mk-ticket-divider pt-4 mt-2 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-4">
+                <div>
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Address</div>
+                  <div class="font-mono text-sm font-extrabold text-white">play.mokoko.org</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Port</div>
+                  <div class="font-mono text-sm font-extrabold text-ice">18475</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  onclick="copyText('play.mokoko.org', 'Copied Bedrock IP: play.mokoko.org')"
+                  class="px-3 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-colors"
+                >
+                  📋 IP
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('18475', 'Copied Bedrock Port: 18475')"
+                  class="px-3 py-2 rounded-xl bg-ice/20 hover:bg-ice/30 border border-ice font-mono text-xs font-bold text-ice transition-colors"
+                >
+                  📋 Port
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: VERSION 26.3 & ASIA REGION CALLOUT                       -->
+      <!-- =================================================================== -->
+      <section id="region-info" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Server Specs</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🌏 Version &amp; Region</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-pine/30" style="background: linear-gradient(95deg, rgba(125,191,138,.12), rgba(34,24,19,.92) 55%);">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-8">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine/15 border border-pine/35 text-pine text-xs font-mono font-bold uppercase tracking-wider mb-3">
+                Low Latency · Asia-Pacific
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-white mb-2">Version 26.3 · Hosted in Asia</h3>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-0">
+                <strong class="text-white">Version:</strong> <span class="font-mono text-gold font-bold">26.3</span> &middot; <strong class="text-white">Location:</strong> <span class="font-mono text-pine font-bold">Asia</span> — expect the best ping from Asia-Pacific regions.
+              </p>
+            </div>
+
+            <div class="md:col-span-4 grid grid-cols-2 gap-3">
+              <div class="mk-brass-plaque rounded-2xl p-4 text-center">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Version</div>
+                <div class="font-mono text-2xl font-extrabold text-gold mt-1">26.3</div>
+              </div>
+              <div class="mk-brass-plaque rounded-2xl p-4 text-center">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Region</div>
+                <div class="font-mono text-2xl font-extrabold text-pine mt-1">Asia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: CONNECTION TROUBLESHOOTING FAQ                           -->
+      <!-- =================================================================== -->
+      <section id="join-faq" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Quick Help</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">❓ Connection Troubleshooting</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid gap-3 max-w-4xl mx-auto">
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🧭 What should I do right after joining for the first time?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Read the <a href="../getting-started/rules" class="text-gold underline">Server Rules</a>, claim your starter items with <button type="button" onclick="copyText('/kit', 'Copied /kit')" class="font-mono text-pine bg-pine/10 px-1.5 py-0.5 rounded">/kit</button>, use <button type="button" onclick="copyText('/rtp', 'Copied /rtp')" class="font-mono text-ice bg-ice/10 px-1.5 py-0.5 rounded">/rtp</button> to explore the wild, and protect your base with a Golden Shovel (<a href="../gameplay/claims" class="text-pine underline">Land Claims</a>).
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🔌 Can't resolve hostname or unable to connect?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Double-check that there are no extra spaces before or after <code class="font-mono text-xs text-gold">play.mokoko.org</code>, verify your game is updated to <b class="text-white">26.3</b>, and try clicking <b class="text-white">Refresh</b> on your server list.
+            </p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="/">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Welcome to Mokoko! Community</span>
+      </a>
+      <a class="pagenav-card next" href="../getting-started/rules">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Server Rules</span>
+      </a>
+    </div>
+  </main>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      if (document.documentElement.classList.contains("calm")) return;
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  // =========================================================================
+  // 2. INTERACTIVE PORTAL CHARGE & BEDROCK PLATFORM STEPS
+  // =========================================================================
+  const portalSvg = $("portal-svg");
+  let portalTimer = null;
+  function triggerPortalCharge() {
+    portalSvg.classList.add("mk-portal-active");
+    clearTimeout(portalTimer);
+    portalTimer = setTimeout(() => portalSvg.classList.remove("mk-portal-active"), 1600);
+    copyText("play.mokoko.org", "✨ Portal charged! Copied play.mokoko.org");
+  }
+  portalSvg.addEventListener("click", triggerPortalCharge);
+  portalSvg.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      triggerPortalCharge();
+    }
+  });
+  $("portal-ping-btn").onclick = triggerPortalCharge;
+
+  // Bedrock Platform Tabs
+  const BEDROCK_STEPS = {
+    mobile: [
+      `Open Minecraft Bedrock, tap <strong class="text-white">Play → Servers → Add Server</strong>.`,
+      `Enter <code class="font-mono text-gold">play.mokoko.org</code> as the <strong class="text-white">Server Address</strong>.`,
+      `Enter <code class="font-mono text-ice">18475</code> as the new <strong class="text-white">Bedrock Port</strong> and tap <strong class="text-white">Play</strong>.`
+    ],
+    console: [
+      `Consoles (Switch, PlayStation, Xbox) have no <strong class="text-white">Add Server</strong> button, so you need a workaround.`,
+      `<strong class="text-white">Option A – BedrockConnect:</strong> set your console's DNS to a public BedrockConnect server, open any featured server, then choose <strong class="text-white">Connect to a Custom Server</strong>.`,
+      `<strong class="text-white">Option B – LAN broadcast:</strong> run a tool such as <strong class="text-white">BedrockTogether</strong> on a phone/PC on the same Wi-Fi; the server then shows in your console's <strong class="text-white">Friends</strong> tab.`,
+      `In either case enter <code class="font-mono text-gold">play.mokoko.org</code> with Port <code class="font-mono text-ice">18475</code>.`
+    ]
+  };
+
+  let bedrockPlatform = "mobile";
+  function renderBedrockSteps() {
+    document.querySelectorAll("#bedrock-platform-tabs button[data-bplat]").forEach(btn => {
+      const active = btn.dataset.bplat === bedrockPlatform;
+      btn.setAttribute("aria-selected", String(active));
+      btn.className = active
+        ? "px-3 py-1 rounded-lg text-xs font-semibold border transition-colors bg-ice/20 border-ice text-ice"
+        : "px-3 py-1 rounded-lg text-xs font-semibold border transition-colors bg-night-950/75 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white";
+    });
+
+    $("bedrock-steps-box").innerHTML = `
+      <ol class="space-y-2.5 text-sm text-slate-200 list-none pl-0 mb-0">
+        ${BEDROCK_STEPS[bedrockPlatform].map((step, i) => `
+          <li class="flex items-start gap-3 rounded-xl bg-night-950/70 border border-ice/15 px-3.5 py-2.5">
+            <span class="w-6 h-6 rounded-lg bg-ice/20 text-ice font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+            <span>${step}</span>
+          </li>
+        `).join("")}
+      </ol>
+    `;
+  }
+
+  $("bedrock-platform-tabs").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-bplat]");
+    if (!btn) return;
+    bedrockPlatform = btn.dataset.bplat;
+    renderBedrockSteps();
+  });
+
+  // =========================================================================
+  // 3. SNOWFALL, CALM MODE, BACK TO TOP & SCROLL-SPY
+  // =========================================================================
+  const isTouch = matchMedia("(hover: none)").matches;
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+  let lastSnowW = 0;
+  let maxSnowH = 0;
+  let snowResizeTimer = null;
+
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 20 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.hidden || document.documentElement.classList.contains("calm")) {
+      snowAnimId = null;
+      return;
+    }
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on && !document.documentElement.classList.contains("calm")) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
+
+
+  // Back to Top (boolean-gated so DOM is only touched on state flip)
+  const btt = $("btt");
+  let bttShown = false;
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+    btt.classList.toggle("invisible", !show);
+    btt.tabIndex = show ? 0 : -1;
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy (IntersectionObserver: 1px band at 175px + footer observer)
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
+    let spyLocked = false;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
+
+    const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const syncActive = () => {
+      if (spyLocked) return;
+      setActiveHref(footerInView ? lastHref : currentSectionHref);
+    };
+
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
+    };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const targetHref = link.getAttribute("href");
+        currentSectionHref = targetHref;
+        setActiveHref(targetHref);
+        spyLocked = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          spyLocked = false;
+          syncActive();
+        }, 900);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
+    }, { passive: true });
+
+    buildSectionObserver();
+    setActiveHref(null);
+  }
+
+  // Boot
+  function initJoiningPage() {
+    renderBedrockSteps();
+    initScrollSpy();
+    resizeSnow(true);
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
+      setSnow(false);
+    } else if (snowEnabled) {
+      cancelAnimationFrame(snowAnimId);
+      snowCanvas.style.display = "block";
+      animateSnow();
+    }
+    initPlayerDot();
+  }
+
+  // Players tile: app.js fills [data-server-status] / [data-player-count];
+  // this only mirrors the state onto the dot and caption.
+  function initPlayerDot() {
+    const st = document.querySelector("[data-server-status]");
+    const dot = $("player-dot");
+    const sub = $("player-sub");
+    if (!st || !dot || !sub) return;
+    const sync = () => {
+      const state = st.dataset.state;
+      const map = {
+        online:  ["bg-pine",    "Server online"],
+        offline: ["bg-crimson", "Server offline"],
+        loading: ["bg-gold animate-pulse", "Checking server…"]
+      };
+      const [cls, text] = map[state] || map.loading;
+      dot.className = "inline-block w-2 h-2 rounded-full " + cls;
+      sub.textContent = text;
+    };
+    new MutationObserver(sync).observe(st, { attributes: true, attributeFilter: ["data-state"] });
+    sync();
+  }
+
+  if (document.readyState === "complete") {
+    initJoiningPage();
+  } else {
+    window.addEventListener("load", initJoiningPage);
+  }
+})();
+</script>
+</body>
+</html>

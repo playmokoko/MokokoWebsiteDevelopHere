@@ -1,0 +1,62 @@
+---
+name: Ryvern
+user: Ryyvern
+avatar: https://cdn.discordapp.com/avatars/674267260394799104/563746512489c9f0da7700d7ca18fce8.png?size=4096
+time: 2026-12-09 12:54
+🎄 CHANGELOG v1.3 (PHASE 1)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This update brings the Christmas season to Mokoko: an advent calendar, new pets and emotes, a new way to get keys, and the Halloween build contest results.
+
+
+🎁 ADVENT CALENDAR
+• Command: Open /calendar to claim a present every day until Dec 31!
+• Rewards: Money, claim blocks, crate keys, emote keys, and three exclusive pets.
+• Catch-up Mechanic: Missed the start? Claim any presents from Day 1 to Day 10 right away—just be sure to claim them before Dec 11!
+• Daily Login: From Day 11 onwards, you must log in every day to claim that day's present. Missed days cannot be claimed later.
+• Requirements: 2 hours of playtime required; limited to one account per IP.
+
+
+🐾 CHRISTMAS PETS
+Three new pets are available as calendar rewards (use /pets to summon them):
+• Day 1 — Blue Gnome
+• Day 10 — Reindeer
+• Day 25 — Santa Claus
+
+
+💃 EMOTES
+• Calendar Rewards: 8 Emote Keys are now included in the advent calendar.
+• How to Open: Use your Emote Keys at /emote.
+• Vote Shop: Purchase additional Emote Keys for 8 vote points.
+
+
+✨ MYSTERY DUST EXCHANGER
+• The Mystery Dust NPC exchanger is now live at /warp crates — trade your dust for keys!
+
+
+🎃 HALLOWEEN BUILD CONTEST WINNERS
+Congratulations to everyone who took part! Winners, please create a ticket to claim your rewards:
+
+🏆 1st Place: anibisa & bbsk
+   └ 3x Radiant Keys
+   └ 1x Chibi Pet
+   └ 5x Emote Keys
+   └ $100k
+
+🥈 2nd Place: BaBaBishTa, DrageAglet, lalalala & nicasia
+   └ 2x Radiant Keys
+   └ 1x Chibi Pet
+   └ 3x Emote Keys
+   └ $50k
+
+
+🛠️ FIXES
+• Fixed an issue where chat colors were not unlocking at Rank XI.
+• Note: If you already reached Rank XI and still lack access to custom colors, please open a ticket and we will sort it out.
+
+
+🚀 UPCOMING: PHASE 2 OF v1.3
+» Mokoko! Crates Rework
+» Fishing Tournament and Market Updates
+» New Dark Auctions
+» Christmas Crate
+» Grappling Hook

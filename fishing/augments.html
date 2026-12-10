@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Augments · Mokoko! Community Wiki</title>
+  <meta name="description" content="Custom PyroFishingPro rod enchantments crafted with entropy on the Mokoko Minecraft server — browse all 12 augments, required levels, craft costs, Hot Spot, and Call of the Storm.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Augments · Mokoko! Community Wiki">
+  <meta property="og:description" content="Custom PyroFishingPro rod enchantments crafted with entropy on the Mokoko Minecraft server — browse all 12 augments, required levels, craft costs, Hot Spot, and Call of the Storm.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Augments · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Custom PyroFishingPro rod enchantments crafted with entropy on the Mokoko Minecraft server — browse all 12 augments, required levels, craft costs, Hot Spot, and Call of the Storm.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO AUGMENTS — WATER CAULDRON & ROD INFUSION FORGE UI
+       Same Cocoa & Candlelight palette, unique Cauldron Brewing
+       & Augment Directory architecture scoped under .mk-augments.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    /* Perf: fixed gradient layer instead of background-attachment: fixed
+       (which repaints the gradients on every scroll frame on mobile) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(165, 201, 217, .16), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 10% 95%, rgba(242, 184, 87, .14), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(179, 158, 235, .13), transparent 60%);
+      transform: translateZ(0);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      /* intrinsic size (set from JS) so the bitmap is never stretched */
+      max-width: 100vw;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-augments,
+    .mk-augments *,
+    .mk-augments *::before,
+    .mk-augments *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-augments button,
+    .mk-augments input,
+    .mk-augments select {
+      font-family: inherit;
+    }
+
+    .mk-augments button {
+      cursor: pointer;
+    }
+
+    .mk-augments h1,
+    .mk-augments h2,
+    .mk-augments h3,
+    .mk-augments .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-augments h1,
+    .mk-augments h2,
+    .mk-augments h3,
+    .mk-augments p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-augments .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-augments .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-augments .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-augments .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Cauldron Forge Hero */
+    .mk-forge-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 58% 60% at 84% 50%, rgba(105, 200, 207, .18), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(242, 184, 87, .16), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #69c8cf 38%, #ffd479 72%, #b39eeb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      display: inline-block;
+      padding-bottom: 0.06em;
+      filter: drop-shadow(0 0 14px rgba(105, 200, 207, .38)) drop-shadow(0 0 28px rgba(242, 184, 87, .24));
+    }
+
+    /* Animated Cauldron Bubbles & Entropy Glow */
+    .mk-cauldron-bubble {
+      animation: mkBubbleRise 2.4s ease-out infinite;
+    }
+    .mk-cauldron-bubble:nth-child(2) { animation-delay: -0.8s; }
+    .mk-cauldron-bubble:nth-child(3) { animation-delay: -1.6s; }
+    .mk-cauldron-brewed .mk-cauldron-bubble {
+      animation-duration: .65s;
+    }
+    @keyframes mkBubbleRise {
+      0% { opacity: 0; transform: translateY(0) scale(.65); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.15); }
+    }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    /* Range & Search Reset */
+    .mk-augments input[type="range"] {
+      accent-color: #69c8cf;
+    }
+    #aug-search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .mk-augments *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-augments [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-augments .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-augments .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-augments .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-forge-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-augments .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-augments .text-slate-200,
+    [data-theme="light"] .mk-augments .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-augments .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-augments .bg-night-950,
+    [data-theme="light"] .mk-augments .bg-night-950\/65,
+    [data-theme="light"] .mk-augments .bg-night-950\/70,
+    [data-theme="light"] .mk-augments .bg-night-950\/75,
+    [data-theme="light"] .mk-augments .bg-night-950\/80,
+    [data-theme="light"] .mk-augments .bg-night-950\/85,
+    [data-theme="light"] .mk-augments .bg-night-950\/90,
+    [data-theme="light"] .mk-augments .bg-night-900,
+    [data-theme="light"] .mk-augments .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #1b5c66 0%, #9c6114 45%, #6344a6 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-augments .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-augments .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-augments .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-augments .text-crimson { color: #a8323e !important; }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    /* Perf: cheaper versions of the same look on phones / touch devices */
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(29, 19, 16, 0.97);
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+      }
+      [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.98); }
+      .mk-title-glow { filter: none; }
+      .mk-glass-card, .mk-forge-hero {
+        box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      /* keep the gold top accent on hover-cards */
+      .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 18px -10px rgba(0, 0, 0, .6);
+      }
+      .mk-glass-hover:hover { transform: none; }
+      .mk-sheen-card::before { display: none; }
+      /* bubbles only animate when the cauldron button is pressed */
+      .mk-cauldron-bubble { animation: none; opacity: .85; }
+      .mk-cauldron-brewed .mk-cauldron-bubble { animation: mkBubbleRise .65s ease-out infinite; }
+      .mk-augments .nav-link.active { box-shadow: none !important; }
+    }
+
+    /* Mobile polish: no tap flash/delay, comfortable touch targets */
+    .mk-augments a, .mk-augments button {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar .nav-link,
+      .mk-jumpbar button {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+      #aug-search { font-size: 16px; }          /* stops iOS zooming in on focus */
+      #fish-lvl-slider { min-height: 32px; }
+      #fish-lvl-reset { padding: 6px 10px; }
+    }
+
+    /* Snow starts off for data-saver users; the button can still enable it. */
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <!-- Tailwind utilities, pre-compiled (replaces the runtime cdn.tailwindcss.com script). Preflight was disabled in the original config. -->
+  <style id="tw-static">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}.pointer-events-none{pointer-events: none}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.bottom-6{bottom: 1.5rem}.left-1\/2{left: 50%}.right-2\.5{right: 0.625rem}.right-3\.5{right: 0.875rem}.right-6{right: 1.5rem}.top-1\/2{top: 50%}.z-40{z-index: 40}.z-50{z-index: 50}.mx-auto{margin-left: auto;margin-right: auto}.mb-0{margin-bottom: 0px}.mb-1\.5{margin-bottom: 0.375rem}.mb-10{margin-bottom: 2.5rem}.mb-3{margin-bottom: 0.75rem}.mb-4{margin-bottom: 1rem}.mb-5{margin-bottom: 1.25rem}.mb-6{margin-bottom: 1.5rem}.mt-2{margin-top: 0.5rem}.mt-4{margin-top: 1rem}.flex{display: flex}.inline-flex{display: inline-flex}.grid{display: grid}.hidden{display: none}.h-10{height: 2.5rem}.h-11{height: 2.75rem}.h-36{height: 9rem}.h-4{height: 1rem}.h-5{height: 1.25rem}.h-7{height: 1.75rem}.h-8{height: 2rem}.w-10{width: 2.5rem}.w-11{width: 2.75rem}.w-4{width: 1rem}.w-5{width: 1.25rem}.w-7{width: 1.75rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-\[300px\]{max-width: 300px}.max-w-xl{max-width: 36rem}.shrink-0{flex-shrink: 0}.border-collapse{border-collapse: collapse}.-translate-x-1\/2{--tw-translate-x: -50%;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y: -50%;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-20{--tw-translate-y: 5rem;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y: 1.5rem;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.select-none{-webkit-user-select: none;user-select: none}.scroll-mt-28{scroll-margin-top: 7rem}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-center{align-items: center}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1{gap: 0.25rem}.gap-1\.5{gap: 0.375rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-8{gap: 2rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-gold\/10 > :not([hidden]) ~ :not([hidden]){border-color: rgb(242 184 87 / 0.1)}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.scroll-smooth{scroll-behavior: smooth}.whitespace-nowrap{white-space: nowrap}.rounded{border-radius: 0.25rem}.rounded-2xl{border-radius: 1rem}.rounded-3xl{border-radius: 1.5rem}.rounded-full{border-radius: 9999px}.rounded-lg{border-radius: 0.5rem}.rounded-xl{border-radius: 0.75rem}.border{border-width: 1px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-crimson\/30{border-color: rgb(224 99 107 / 0.3)}.border-crimson\/35{border-color: rgb(224 99 107 / 0.35)}.border-gold\/10{border-color: rgb(242 184 87 / 0.1)}.border-gold\/15{border-color: rgb(242 184 87 / 0.15)}.border-gold\/20{border-color: rgb(242 184 87 / 0.2)}.border-gold\/25{border-color: rgb(242 184 87 / 0.25)}.border-gold\/30{border-color: rgb(242 184 87 / 0.3)}.border-gold\/35{border-color: rgb(242 184 87 / 0.35)}.border-gold\/40{border-color: rgb(242 184 87 / 0.4)}.border-ice\/20{border-color: rgb(165 201 217 / 0.2)}.border-ice\/25{border-color: rgb(165 201 217 / 0.25)}.border-ice\/30{border-color: rgb(165 201 217 / 0.3)}.border-ice\/35{border-color: rgb(165 201 217 / 0.35)}.border-ice\/40{border-color: rgb(165 201 217 / 0.4)}.border-pine\/20{border-color: rgb(125 191 138 / 0.2)}.border-pine\/30{border-color: rgb(125 191 138 / 0.3)}.border-pine\/35{border-color: rgb(125 191 138 / 0.35)}.border-pine\/40{border-color: rgb(125 191 138 / 0.4)}.bg-crimson\/10{background-color: rgb(224 99 107 / 0.1)}.bg-crimson\/15{background-color: rgb(224 99 107 / 0.15)}.bg-gold\/10{background-color: rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color: rgb(242 184 87 / 0.15)}.bg-ice\/10{background-color: rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color: rgb(165 201 217 / 0.15)}.bg-night-900{--tw-bg-opacity: 1;background-color: rgb(29 19 16 / var(--tw-bg-opacity,1))}.bg-night-900\/90{background-color: rgb(29 19 16 / 0.9)}.bg-night-950\/65{background-color: rgb(20 13 10 / 0.65)}.bg-night-950\/75{background-color: rgb(20 13 10 / 0.75)}.bg-night-950\/80{background-color: rgb(20 13 10 / 0.8)}.bg-night-950\/85{background-color: rgb(20 13 10 / 0.85)}.bg-night-950\/90{background-color: rgb(20 13 10 / 0.9)}.bg-pine\/15{background-color: rgb(125 191 138 / 0.15)}.bg-pine\/20{background-color: rgb(125 191 138 / 0.2)}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1\.5{padding-left: 0.375rem;padding-right: 0.375rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-2\.5{padding-left: 0.625rem;padding-right: 0.625rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-3\.5{padding-left: 0.875rem;padding-right: 0.875rem}.px-4{padding-left: 1rem;padding-right: 1rem}.px-5{padding-left: 1.25rem;padding-right: 1.25rem}.py-0\.5{padding-top: 0.125rem;padding-bottom: 0.125rem}.py-1{padding-top: 0.25rem;padding-bottom: 0.25rem}.py-1\.5{padding-top: 0.375rem;padding-bottom: 0.375rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-2\.5{padding-top: 0.625rem;padding-bottom: 0.625rem}.py-3{padding-top: 0.75rem;padding-bottom: 0.75rem}.py-3\.5{padding-top: 0.875rem;padding-bottom: 0.875rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-8{padding-top: 2rem;padding-bottom: 2rem}.pb-2{padding-bottom: 0.5rem}.pl-4{padding-left: 1rem}.pr-12{padding-right: 3rem}.pt-1{padding-top: 0.25rem}.pt-2\.5{padding-top: 0.625rem}.pt-3{padding-top: 0.75rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.font-display{font-family: "Fraunces",Georgia,serif}.font-mono{font-family: "JetBrains Mono",monospace}.font-sans{font-family: "Nunito",system-ui,sans-serif}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-4xl{font-size: 2.25rem;line-height: 2.5rem}.text-\[10px\]{font-size: 10px}.text-\[11px\]{font-size: 11px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-extrabold{font-weight: 800}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.uppercase{text-transform: uppercase}.italic{font-style: italic}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.06\]{line-height: 1.06}.leading-relaxed{line-height: 1.625}.tracking-wider{letter-spacing: 0.05em}.text-crimson{--tw-text-opacity: 1;color: rgb(224 99 107 / var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity: 1;color: rgb(242 184 87 / var(--tw-text-opacity,1))}.text-ice{--tw-text-opacity: 1;color: rgb(165 201 217 / var(--tw-text-opacity,1))}.text-pine{--tw-text-opacity: 1;color: rgb(125 191 138 / var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity: 1;color: rgb(240 227 208 / var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity: 1;color: rgb(226 210 187 / var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity: 1;color: rgb(191 174 151 / var(--tw-text-opacity,1))}.text-white{--tw-text-opacity: 1;color: rgb(255 244 226 / var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale}.placeholder-slate-400::placeholder{--tw-placeholder-opacity: 1;color: rgb(191 174 151 / var(--tw-placeholder-opacity,1))}.accent-\[\#7dbf8a\]{accent-color: #7dbf8a}.opacity-0{opacity: 0}.shadow-2xl{--tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition-all{transition-property: all;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,fill,stroke,-webkit-text-decoration-color;transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,-webkit-text-decoration-color;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.duration-300{transition-duration: 300ms}.selection\:bg-ice\/30 *::selection{background-color: rgb(165 201 217 / 0.3)}.selection\:text-white *::selection{--tw-text-opacity: 1;color: rgb(255 244 226 / var(--tw-text-opacity,1))}.selection\:bg-ice\/30::selection{background-color: rgb(165 201 217 / 0.3)}.selection\:text-white::selection{--tw-text-opacity: 1;color: rgb(255 244 226 / var(--tw-text-opacity,1))}.hover\:border-gold\/60:hover{border-color: rgb(242 184 87 / 0.6)}.hover\:bg-gold:hover{--tw-bg-opacity: 1;background-color: rgb(242 184 87 / var(--tw-bg-opacity,1))}.hover\:bg-gold\/20:hover{background-color: rgb(242 184 87 / 0.2)}.hover\:bg-gold\/25:hover{background-color: rgb(242 184 87 / 0.25)}.hover\:bg-ice\/20:hover{background-color: rgb(165 201 217 / 0.2)}.hover\:bg-ice\/25:hover{background-color: rgb(165 201 217 / 0.25)}.hover\:bg-pine\/15:hover{background-color: rgb(125 191 138 / 0.15)}.hover\:bg-gold\/5:hover{background-color: rgb(242 184 87 / 0.05)}.hover\:text-gold:hover{--tw-text-opacity: 1;color: rgb(242 184 87 / var(--tw-text-opacity,1))}.hover\:text-night-950:hover{--tw-text-opacity: 1;color: rgb(20 13 10 / var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity: 1;color: rgb(255 244 226 / var(--tw-text-opacity,1))}.hover\:underline:hover{-webkit-text-decoration-line: underline;text-decoration-line: underline}.focus\:border-gold:focus{--tw-border-opacity: 1;border-color: rgb(242 184 87 / var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline: 2px solid transparent;outline-offset: 2px}@media (min-width: 640px){.sm\:inline{display: inline}.sm\:table-cell{display: table-cell}.sm\:items-center{align-items: center}.sm\:p-5{padding: 1.25rem}.sm\:p-9{padding: 2.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:px-4{padding-left: 1rem;padding-right: 1rem}.sm\:text-3xl{font-size: 1.875rem;line-height: 2.25rem}.sm\:text-5xl{font-size: 3rem;line-height: 1}.sm\:text-base{font-size: 1rem;line-height: 1.5rem}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:text-sm{font-size: 0.875rem;line-height: 1.25rem}}@media (min-width: 768px){.md\:inline{display: inline}.md\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-6{grid-column: span 6 / span 6}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:mx-0{margin-left: 0px;margin-right: 0px}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.lg\:justify-start{justify-content: flex-start}.lg\:text-left{text-align: left}.lg\:text-6xl{font-size: 3.75rem;line-height: 1}}</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="mk-augments font-sans antialiased selection:bg-ice/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🪄 Augments are custom rod enchantments crafted with entropy in a cauldron of water — browse them with <strong>/fish augments</strong> and apply with <strong>/fish augment</strong>.
+        </p>
+      </noscript>
+
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#how-augments-work" data-section="how-augments-work" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🪄 How It Works</a>
+          <a href="#augments-table" data-section="augments-table" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 All 12 Augments</a>
+          <a href="#two-to-know" data-section="two-to-know" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⭐ Two to Know Early</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Search Shortcut -->
+          <button
+            id="srch"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-colors"
+            title="Search augments (press /)"
+            aria-label="Search augments"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="kb-hint hidden md:inline px-1.5 py-0.5 text-[10px] font-mono bg-night-950/80 border border-gold/25 rounded text-slate-300">/</kbd>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CAULDRON FORGE HERO + INTERACTIVE WATER CAULDRON SIMULATOR          -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-2">
+        <div class="mk-forge-hero rounded-3xl p-6 sm:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column (7 cols) -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <p class="font-display italic text-lg text-ice mb-1.5">PyroFishingPro · Rod Infusions</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Augments</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+                Custom rod enchantments crafted with entropy — browse them with <button type="button" onclick="copyText('/fish augments', 'Copied /fish augments')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded hover:bg-gold/20 transition-colors">/fish augments</button>, apply with <button type="button" onclick="copyText('/fish augment', 'Copied /fish augment')" class="font-mono text-ice bg-ice/10 px-1.5 py-0.5 rounded hover:bg-ice/20 transition-colors">/fish augment</button>.
+              </p>
+
+              <!-- 3 Action Pills -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <button
+                  type="button"
+                  onclick="copyText('/fish augments', 'Copied /fish augments')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-colors"
+                >
+                  <span>📖</span>
+                  <span class="font-mono font-bold">/fish augments</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish augment', 'Copied /fish augment')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-colors"
+                >
+                  <span>🪄</span>
+                  <span class="font-mono font-bold">/fish augment</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish entropy', 'Copied /fish entropy')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-pine/15 border border-pine/35 text-xs font-semibold text-pine transition-colors"
+                >
+                  <span>✨</span>
+                  <span class="font-mono font-bold">/fish entropy</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column (5 cols): Interactive Enchanter's Water Cauldron -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-ice/30 p-4 text-center shadow-2xl">
+                <svg id="cauldron-svg" viewBox="0 0 180 148" class="w-full h-36 mx-auto" aria-hidden="true">
+                  <!-- Glowing Entropy Water Aura -->
+                  <ellipse cx="90" cy="64" rx="54" ry="18" fill="#69c8cf" opacity=".2"/>
+                  <!-- Rising Entropy Bubbles -->
+                  <g fill="#69c8cf">
+                    <circle class="mk-cauldron-bubble" cx="72" cy="54" r="3.5"/>
+                    <circle class="mk-cauldron-bubble" cx="92" cy="50" r="4.5" fill="#f2b857"/>
+                    <circle class="mk-cauldron-bubble" cx="108" cy="55" r="3"/>
+                  </g>
+                  <!-- Cauldron Rim & Glowing Water -->
+                  <rect x="44" y="54" width="92" height="10" rx="3" fill="#3a3d45" stroke="#1f2126" stroke-width="2"/>
+                  <rect x="52" y="57" width="76" height="5" rx="2" fill="#4fd1c5"/>
+                  <!-- Iron Cauldron Body & Legs -->
+                  <path d="M48 64 H132 V106 C132 114 126 118 118 118 H62 C54 118 48 114 48 106 Z" fill="#2c2f36" stroke="#181a1f" stroke-width="2"/>
+                  <rect x="56" y="118" width="12" height="14" rx="2" fill="#23252b"/>
+                  <rect x="112" y="118" width="12" height="14" rx="2" fill="#23252b"/>
+                  <!-- Cauldron Rivets -->
+                  <circle cx="58" cy="74" r="2.2" fill="#687080"/>
+                  <circle cx="122" cy="74" r="2.2" fill="#687080"/>
+                  <circle cx="58" cy="102" r="2.2" fill="#687080"/>
+                  <circle cx="122" cy="102" r="2.2" fill="#687080"/>
+                  <!-- Snowy Ground -->
+                  <rect x="22" y="130" width="136" height="9" rx="4.5" fill="#fff4e2"/>
+                </svg>
+
+                <button
+                  type="button"
+                  id="brew-cauldron-btn"
+                  class="mt-2 w-full py-2 px-3 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 font-mono text-xs font-bold text-ice transition-colors"
+                >
+                  🧪 Drop Recipe in Water Cauldron
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: HOW AUGMENTS WORK (3-STEP CRAFT & APPLY WORKFLOW)        -->
+      <!-- =================================================================== -->
+      <section id="how-augments-work" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">Crafting &amp; Slotting</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🪄 How Augments Work</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+          Augments are crafted using <strong class="text-ice">entropy</strong> plus a <strong class="text-white">material recipe</strong> (combined in a <strong class="text-ice">cauldron of water</strong>), then applied to your rod through <button type="button" onclick="copyText('/fish augment', 'Copied /fish augment')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded">/fish augment</button> or the main menu. Removing every augment from a rod at once costs entropy too, so plan before you strip a rod down.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-ice font-mono text-xs font-bold flex items-center justify-center">01</span>
+              <span class="text-xs font-mono text-ice bg-ice/10 px-2.5 py-0.5 rounded-lg">Water Cauldron</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Craft in a Cauldron</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Combine the required <strong class="text-ice">entropy</strong> and <strong class="text-white">material recipe</strong> inside a cauldron filled with water to craft the augment tome.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/35 text-gold font-mono text-xs font-bold flex items-center justify-center">02</span>
+              <button type="button" onclick="copyText('/fish augment', 'Copied /fish augment')" class="text-xs font-mono text-gold bg-gold/10 hover:bg-gold/20 px-2.5 py-0.5 rounded-lg transition-colors">Copy /fish augment</button>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Apply to Your Rod</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Open <span class="font-mono text-gold">/fish augment</span> (or use the main fishing menu) to slot the crafted augment onto your fishing rod.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 border-crimson/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-crimson/15 border border-crimson/35 text-crimson font-mono text-xs font-bold flex items-center justify-center">03</span>
+              <span class="text-xs font-mono text-crimson bg-crimson/10 px-2.5 py-0.5 rounded-lg">Costs Entropy</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Plan Before Stripping</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Removing every augment from a rod at once costs <strong class="text-crimson">entropy</strong> too, so plan your build before stripping a rod down.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: ALL 13 ROD AUGMENTS TABLE + LEVEL UNLOCK FILTER          -->
+      <!-- =================================================================== -->
+      <section id="augments-table" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">12 Augments</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">📜 Augment Crafting Reference</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Search & Fishing Level Unlock Filter Bar -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-4 sm:p-5 border-gold/25 shadow-xl mb-4 space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <!-- Search Input -->
+            <div class="relative lg:col-span-6">
+              <input
+                id="aug-search"
+                type="search"
+                placeholder="🔍 Filter augments (e.g. Hot Spot, Storm, Precision Cutting, Snow Globe)…"
+                aria-label="Filter rod augments"
+                class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+              >
+              <kbd id="aug-kbd" class="kb-hint absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-night-900 border border-gold/20 rounded pointer-events-none">/</kbd>
+              <button
+                type="button"
+                id="aug-clear"
+                aria-label="Clear search"
+                title="Clear search"
+                hidden
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-colors"
+              >✕</button>
+            </div>
+
+            <!-- Interactive Fishing Level Slider -->
+            <div class="lg:col-span-6 rounded-xl bg-night-950/75 border border-ice/20 px-4 py-2.5">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="fish-lvl-slider" class="font-mono font-bold uppercase tracking-wider text-ice">Your Fishing Level:</label>
+                <div class="flex items-center gap-2">
+                  <span id="fish-lvl-val" class="font-mono text-sm font-extrabold text-white tabular-nums">Lv 45 (All)</span>
+                  <button type="button" id="fish-lvl-reset" class="px-2 py-0.5 rounded bg-night-900 border border-gold/20 font-mono text-[10px] text-slate-300 hover:text-gold">Max</button>
+                </div>
+              </div>
+              <input id="fish-lvl-slider" type="range" min="1" max="45" value="45" class="w-full cursor-pointer">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-gold/10 text-xs">
+            <span id="aug-count" class="font-mono text-slate-400" aria-live="polite">Showing 12 of 12 augments</span>
+            <label class="inline-flex items-center gap-2 text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" id="only-unlocked" class="w-4 h-4 rounded accent-[#7dbf8a] cursor-pointer">
+              <span>Show only augments unlocked at my level</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Styled Augments Table Card -->
+        <div class="mk-glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-gold/15 bg-night-950/65 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 px-5">Augment</th>
+                  <th class="py-3.5 px-4">Required Level</th>
+                  <th class="py-3.5 px-4">Max Level</th>
+                  <th class="py-3.5 px-4">Cost per Craft</th>
+                  <th class="py-3.5 px-5 text-right hidden sm:table-cell">Status</th>
+                </tr>
+              </thead>
+              <tbody id="aug-tbody" class="divide-y divide-gold/10 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: TWO TO KNOW EARLY + SERVER DEFAULTS CALLOUT              -->
+      <!-- =================================================================== -->
+      <section id="two-to-know" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Starter Picks</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">⭐ Two to Know Early</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+          <!-- Hot Spot -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 border-gold/35 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-xl">☀️</span>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-gold">Lv 10 · 5,000 Entropy · Max Lv 13</span>
+                    <h3 class="font-display font-bold text-white text-2xl mb-0">Hot Spot</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-pine/15 border border-pine/35 font-mono text-xs font-bold text-pine">Best 1st Craft</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-0">
+                Gives a chance to catch a second fish on the same cast — any tier, biome-dependent. Doesn't work in the rain, and won't always trigger even when active (roughly an 80% chance to actually land the bonus fish at default settings). Usually the first augment worth crafting, since more fish means more gutting income.
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gold/10 flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-night-950/80 border border-gold/20 text-gold">Clear weather only</span>
+              <span class="px-2.5 py-1 rounded-lg bg-night-950/80 border border-pine/20 text-pine">~80% trigger rate</span>
+            </div>
+          </div>
+
+          <!-- Call of the Storm -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 border-ice/35 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-xl">⛈️</span>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-ice">Lv 12 · 4,000 Entropy · Max Lv 5</span>
+                    <h3 class="font-display font-bold text-white text-2xl mb-0">Call of the Storm</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-ice/15 border border-ice/35 font-mono text-xs font-bold text-ice">Rain Counterpart</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-0">
+                The rainy-weather counterpart to Hot Spot — same bonus-fish effect, but only while it's raining.
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gold/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-night-950/80 border border-ice/20 text-ice">Active during rain</span>
+              <a href="../gameplay/tv" class="text-gold hover:underline">Tip: Start rain with /tv storm →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Server Defaults Callout (Verbatim Preserved) -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 border-gold/30 flex items-start sm:items-center gap-3 text-sm text-slate-200">
+          <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-base shrink-0">📋</span>
+          <span>
+            Levels, costs and recipes above are plugin defaults and can be changed by server staff — check <button type="button" onclick="copyText('/fish augments', 'Copied /fish augments')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded hover:bg-gold/20 transition-colors">/fish augments</button> in-game to confirm current values.
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../fishing/selling">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">How to Sell Fish</span>
+      </a>
+      <a class="pagenav-card next" href="../fishing/baits">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Baits</span>
+      </a>
+    </div>
+  </main>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. EXACT AUGMENTS DATA (ALL 13 ROWS PRESERVED VERBATIM)
+  // =========================================================================
+  const AUGMENTS = [
+    { name: "Hot Spot",         req: 10,   reqText: "10",  max: 13, cost: 5000,  costText: "5000",               craftable: true,  icon: "☀️" },
+    { name: "Call of the Storm",req: 12,   reqText: "12",  max: 5,  cost: 4000,  costText: "4000",               craftable: true,  icon: "⛈️" },
+    { name: "Saturate",         req: 12,   reqText: "12",  max: 5,  cost: 3500,  costText: "3500",               craftable: true,  icon: "🍖" },
+    { name: "Sage",             req: 12,   reqText: "12",  max: 10, cost: 5750,  costText: "5750",               craftable: true,  icon: "📖" },
+    { name: "Precision Cutting",req: 22,   reqText: "22",  max: 8,  cost: 7000,  costText: "7000",               craftable: true,  icon: "🔪" },
+    { name: "Crab Bait",        req: 25,   reqText: "25",  max: 5,  cost: 4000,  costText: "4000",               craftable: true,  icon: "🦀" },
+    { name: "Intellect",        req: 25,   reqText: "25",  max: 10, cost: 5000,  costText: "5000",               craftable: true,  icon: "✨" },
+    { name: "Perception",       req: 28,   reqText: "28",  max: 7,  cost: 7500,  costText: "7500",               craftable: true,  icon: "👁️" },
+    { name: "Trophy",           req: 35,   reqText: "35",  max: 6,  cost: 6000,  costText: "6000",               craftable: true,  icon: "🏆" },
+    { name: "Solar Rage",       req: 35,   reqText: "35",  max: 5,  cost: 7500,  costText: "7500",               craftable: true,  icon: "🔥" },
+    { name: "Master Fisherman", req: 45,   reqText: "45",  max: 20, cost: 12000, costText: "12000",              craftable: true,  icon: "👑" },
+    { name: "Snow Globe",       req: null, reqText: "n/a", max: 5,  cost: null,  costText: "n/a — not craftable", craftable: false, icon: "❄️" }
+  ];
+
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  document.addEventListener("mousemove", e => {
+    const card = e.target.closest(".mk-sheen-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // Interactive Cauldron Brew Button
+  const cauldronSvg = $("cauldron-svg");
+  let brewTimer = null;
+  $("brew-cauldron-btn").onclick = () => {
+    cauldronSvg.classList.add("mk-cauldron-brewed");
+    clearTimeout(brewTimer);
+    brewTimer = setTimeout(() => cauldronSvg.classList.remove("mk-cauldron-brewed"), 1800);
+    showToast("🧪 Entropy & recipe infused in water cauldron!");
+  };
+
+  // =========================================================================
+  // 3. AUGMENTS TABLE & LEVEL UNLOCK FILTER
+  // =========================================================================
+  const lvlSlider = $("fish-lvl-slider");
+  const onlyUnlocked = $("only-unlocked");
+
+  function renderAugments() {
+    const rawQ = $("aug-search").value;
+    const q = rawQ.toLowerCase().trim();
+    const myLvl = Number(lvlSlider.value) || 45;
+    const filterUnlocked = onlyUnlocked.checked;
+
+    $("aug-clear").hidden = rawQ.length === 0;
+    $("aug-kbd").hidden = rawQ.length > 0;
+    $("fish-lvl-val").textContent = myLvl >= 45 ? "Lv 45 (All)" : `Lv ${myLvl}`;
+
+    const filtered = AUGMENTS.filter(a => {
+      if (filterUnlocked && (a.req === null || a.req > myLvl)) return false;
+      if (!q) return true;
+      return a.name.toLowerCase().includes(q) || a.reqText.toLowerCase().includes(q) || a.costText.toLowerCase().includes(q);
+    });
+
+    $("aug-count").textContent = `Showing ${filtered.length} of ${AUGMENTS.length} augments`;
+
+    const tbody = $("aug-tbody");
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No augments match your filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(a => {
+      const unlocked = a.req !== null && myLvl >= a.req;
+      const statusHtml = !a.craftable
+        ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-crimson/15 text-crimson border-crimson/35">Special / Non-craftable</span>`
+        : unlocked
+          ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-pine/15 text-pine border-pine/35">✓ Unlocked</span>`
+          : `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-night-950/80 text-slate-400 border-gold/20">Needs Lv ${a.req}</span>`;
+
+      return `
+        <tr class="hover:bg-gold/5 transition-colors">
+          <td class="py-3.5 px-5 font-display font-bold text-white whitespace-nowrap">
+            <span class="inline-flex items-center gap-2 text-base">
+              <span>${a.icon}</span>
+              <span>${esc(a.name)}</span>
+            </span>
+          </td>
+          <td class="py-3.5 px-4 font-mono font-bold tabular-nums whitespace-nowrap">
+            ${a.req !== null
+              ? `<span class="px-2.5 py-0.5 rounded-lg bg-night-950/85 border border-ice/25 text-ice">${esc(a.reqText)}</span>`
+              : `<span class="text-slate-400">${esc(a.reqText)}</span>`}
+          </td>
+          <td class="py-3.5 px-4 font-mono font-bold text-gold tabular-nums whitespace-nowrap">${a.max}</td>
+          <td class="py-3.5 px-4 font-mono font-bold tabular-nums whitespace-nowrap">
+            ${a.craftable
+              ? `<span class="text-pine">${esc(a.costText)}</span>`
+              : `<span class="font-sans text-xs font-semibold text-crimson">${esc(a.costText)}</span>`}
+          </td>
+          <td class="py-3.5 px-5 text-right hidden sm:table-cell whitespace-nowrap">${statusHtml}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  let renderRaf = 0;
+  const scheduleRender = () => {
+    if (renderRaf) return;
+    renderRaf = requestAnimationFrame(() => { renderRaf = 0; renderAugments(); });
+  };
+  lvlSlider.addEventListener("input", scheduleRender);
+  onlyUnlocked.addEventListener("change", renderAugments);
+  $("fish-lvl-reset").onclick = () => {
+    lvlSlider.value = 45;
+    onlyUnlocked.checked = false;
+    renderAugments();
+  };
+
+  $("aug-search").addEventListener("input", scheduleRender);
+  $("aug-clear").addEventListener("click", () => {
+    $("aug-search").value = "";
+    $("aug-search").focus();
+    renderAugments();
+  });
+
+  // =========================================================================
+  // 4. SNOWFALL, KEYBOARD SHORTCUTS & SCROLL-SPY
+  // =========================================================================
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+
+  const isTouch = matchMedia("(hover: none)").matches;
+  const lowEnd = (navigator.hardwareConcurrency || 8) <= 4;
+  let lastSnowW = 0;
+
+  function resizeSnow() {
+    // Ignore height-only resizes (mobile address bar hide/show) so flakes
+    // aren't regenerated mid-scroll
+    if (flakes.length && window.innerWidth === lastSnowW) {
+      if (window.innerHeight > snowCanvas.height) snowCanvas.height = window.innerHeight; // only ever grow
+      return;
+    }
+    lastSnowW = window.innerWidth;
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    const count = isTouch
+      ? Math.min(20, Math.floor(window.innerWidth / 20))
+      : Math.min(48, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeSnow, 150);
+  }, { passive: true });
+
+  // Pause the animation entirely when the tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(snowAnimId);
+    else if (snowEnabled) { cancelAnimationFrame(snowAnimId); animateSnow(); }
+  });
+
+  // Search Shortcut & Keyboard Shortcuts
+  $("srch").onclick = () => {
+    $("augments-table").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("aug-search").focus({ preventScroll: true }), 260);
+  };
+
+  document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      e.preventDefault();
+      $("augments-table").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("aug-search").focus({ preventScroll: true }), 220);
+    }
+    if (e.key === "Escape" && document.activeElement === $("aug-search")) {
+      $("aug-search").value = "";
+      $("aug-search").blur();
+      renderAugments();
+    }
+  });
+
+  // Back to Top
+  const btt = $("btt");
+  let bttShown = false;
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    let spyLocked = false;
+    let lockTimer = null;
+    let activeHref = undefined;
+
+    const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    // IntersectionObserver instead of a scroll listener + getBoundingClientRect loop:
+    // the callback only fires when a section crosses the detection line.
+    const heroEl = document.querySelector(".mk-forge-hero");
+    const endEl = document.querySelector(".pagenav");
+    const visible = new Set();
+    let heroVisible = false;
+    let atEnd = false;
+
+    const recompute = () => {
+      if (spyLocked) return;
+      if (atEnd) { setActiveHref("#" + sections[sections.length - 1].id); return; }
+      let current = null;
+      for (const sec of sections) if (visible.has(sec.id)) current = sec.id;
+      if (current) setActiveHref("#" + current);
+      else if (heroVisible) setActiveHref(null);
+    };
+
+    // Detection "line" 175px from the top of the viewport (same threshold the
+    // old scroll handler used): a 1px-tall observer band, rebuilt on width change.
+    let io = null;
+    const buildSpy = () => {
+      if (io) io.disconnect();
+      visible.clear();
+      const bottomInset = Math.max(0, window.innerHeight - 176);
+      io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.target === heroEl) heroVisible = en.isIntersecting;
+          else if (en.isIntersecting) visible.add(en.target.id);
+          else visible.delete(en.target.id);
+        });
+        recompute();
+      }, { rootMargin: "-175px 0px -" + bottomInset + "px 0px" });
+      sections.forEach(sec => io.observe(sec));
+      if (heroEl) io.observe(heroEl);
+    };
+    buildSpy();
+    let spyW = window.innerWidth, spyTimer = null;
+    window.addEventListener("resize", () => {
+      // ignore height-only changes (mobile address bar)
+      if (window.innerWidth === spyW) return;
+      spyW = window.innerWidth;
+      clearTimeout(spyTimer);
+      spyTimer = setTimeout(buildSpy, 200);
+    }, { passive: true });
+
+    // Separate observer for "scrolled to the very bottom"
+    if (endEl) {
+      new IntersectionObserver(entries => {
+        atEnd = entries[0].isIntersecting;
+        recompute();
+      }, { threshold: 0, rootMargin: "0px 0px -20px 0px" }).observe(endEl);
+    }
+
+    // Clicking a pill: highlight it immediately and ignore the observer
+    // until the smooth scroll has finished
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        setActiveHref(link.getAttribute("href"));
+        spyLocked = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => { spyLocked = false; recompute(); }, 900);
+      });
+    });
+  }
+
+  // Boot
+  function initAugmentsPage() {
+    renderAugments();
+    initScrollSpy();
+    resizeSnow();
+
+    // Snow defaults to Off for reduced-motion / data-saver users and low-end phones
+    // (the toggle still lets anyone turn it on)
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        matchMedia("(prefers-reduced-data: reduce)").matches ||
+        (isTouch && lowEnd)) {
+      setSnow(false);
+    } else {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initAugmentsPage();
+  } else {
+    window.addEventListener("load", initAugmentsPage);
+  }
+})();
+</script>
+</body>
+</html>
