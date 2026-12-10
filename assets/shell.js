@@ -29,7 +29,7 @@
     { group: "Community", items: [
       { href: "community/ranks", label: "Ranks & Perks", icon: '<path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/>' },
       { href: "community/staff", label: "Staff Team", icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>' },
-      { href: "community/events", label: "Events", soon: true, icon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>' }
+      { href: "community/events", label: "Events", live: true, icon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>' }
     ]}
   ];
 
@@ -41,13 +41,26 @@
   ];
 
   var DISCORD_URL = "https://discord.gg/2gbfRfr4DE";
+  var VOTE_URL = "https://minecraftservers.org/vote/692405";
   var DISCORD_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.077.077 0 0 0-.078-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.028C.533 9.046-.319 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.501-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>';
 
   var stylesheet = document.querySelector('link[rel="stylesheet"][href*="style.css"]');
   var ROOT = stylesheet ? new URL('../', stylesheet.href).pathname : "../";
   var currentTheme = document.documentElement.dataset.theme === 'frost' ? 'frost' : 'warm';
 
-  // ---- Upgraded Sidebar Glass & Theme-Adaptive Styles ----
+  // Read saved desktop rail state & collapsed category preferences
+  var isRailCollapsed = false;
+  var savedGroups = {};
+  try {
+    isRailCollapsed = window.localStorage.getItem('mokoko-sidebar-rail') === '1';
+    savedGroups = JSON.parse(window.localStorage.getItem('mokoko-sidebar-groups') || '{}') || {};
+  } catch (e) {}
+
+  if (isRailCollapsed && window.innerWidth >= 961) {
+    document.documentElement.classList.add('mk-rail-collapsed');
+  }
+
+  // ---- Upgraded Mobile + PC Sidebar Styles ----
   if (!document.getElementById('mk-sidebar-upgrade-css')) {
     var sbStyle = document.createElement('style');
     sbStyle.id = 'mk-sidebar-upgrade-css';
@@ -56,8 +69,9 @@
       + '  --sb-accent: #f2b857;'
       + '  --sb-accent-rgb: 242, 184, 87;'
       + '  --sb-live: #7dbf8a;'
+      + '  --sb-live-rgb: 125, 191, 138;'
       + '  --sb-bg: linear-gradient(180deg, rgba(26, 17, 13, 0.96) 0%, rgba(16, 11, 9, 0.98) 100%);'
-      + '  --sb-card: rgba(255, 244, 226, 0.04);'
+      + '  --sb-card: rgba(255, 244, 226, 0.045);'
       + '  --sb-text: #e2d2bb;'
       + '  --sb-text-hi: #fff4e2;'
       + '  --sb-muted: #9f8b74;'
@@ -66,13 +80,16 @@
       + '  -webkit-backdrop-filter: blur(18px);'
       + '  border-right: 1px solid rgba(var(--sb-accent-rgb), 0.18) !important;'
       + '  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.48);'
+      + '  padding-bottom: env(safe-area-inset-bottom, 0px);'
+      + '  transition: width .22s ease, transform .26s cubic-bezier(.22,1,.36,1) !important;'
       + '}'
       + '[data-theme="frost"] #sidebar {'
       + '  --sb-accent: #7dd3fc;'
       + '  --sb-accent-rgb: 125, 211, 252;'
       + '  --sb-live: #34d399;'
+      + '  --sb-live-rgb: 52, 211, 153;'
       + '  --sb-bg: linear-gradient(180deg, rgba(11, 24, 37, 0.96) 0%, rgba(7, 16, 26, 0.98) 100%);'
-      + '  --sb-card: rgba(224, 242, 254, 0.045);'
+      + '  --sb-card: rgba(224, 242, 254, 0.05);'
       + '  --sb-text: #cbd5e1;'
       + '  --sb-text-hi: #f8fafc;'
       + '  --sb-muted: #7dd3fc99;'
@@ -81,8 +98,9 @@
       + '  --sb-accent: #b56c12;'
       + '  --sb-accent-rgb: 181, 108, 18;'
       + '  --sb-live: #2b6a3d;'
+      + '  --sb-live-rgb: 43, 106, 61;'
       + '  --sb-bg: linear-gradient(180deg, rgba(252, 246, 236, 0.98) 0%, rgba(244, 234, 218, 0.98) 100%);'
-      + '  --sb-card: rgba(166, 114, 28, 0.07);'
+      + '  --sb-card: rgba(166, 114, 28, 0.08);'
       + '  --sb-text: #4a3525;'
       + '  --sb-text-hi: #1f140d;'
       + '  --sb-muted: #7a5f49;'
@@ -98,7 +116,32 @@
       + '  background: radial-gradient(circle, rgba(var(--sb-accent-rgb), 0.14) 0%, transparent 72%);'
       + '  pointer-events: none;'
       + '}'
-      /* Top tools (Copy IP + Instant Filter) */
+      /* Desktop Rail Collapse Toggle Button */
+      + '#sidebar .mk-rail-toggle {'
+      + '  display: none;'
+      + '  width: 28px;'
+      + '  height: 28px;'
+      + '  border-radius: 8px;'
+      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.22);'
+      + '  background: var(--sb-card);'
+      + '  color: var(--sb-text);'
+      + '  align-items: center;'
+      + '  justify-content: center;'
+      + '  cursor: pointer;'
+      + '  flex-shrink: 0;'
+      + '  transition: background .18s ease, color .18s ease, border-color .18s ease;'
+      + '}'
+      + '#sidebar .mk-rail-toggle:hover {'
+      + '  background: rgba(var(--sb-accent-rgb), 0.14);'
+      + '  border-color: rgba(var(--sb-accent-rgb), 0.45);'
+      + '  color: var(--sb-accent);'
+      + '}'
+      + '#sidebar .mk-rail-toggle svg {'
+      + '  width: 14px;'
+      + '  height: 14px;'
+      + '  transition: transform .22s ease;'
+      + '}'
+      /* Top Server IP + Bedrock Port + Search Tools */
       + '#sidebar .mk-sb-tools {'
       + '  padding: 10px 14px 12px;'
       + '  border-bottom: 1px solid rgba(var(--sb-accent-rgb), 0.12);'
@@ -108,29 +151,42 @@
       + '  position: relative;'
       + '  z-index: 1;'
       + '}'
-      + '#sidebar .mk-sb-ip {'
-      + '  width: 100%;'
+      + '#sidebar .mk-sb-ip-row {'
+      + '  display: flex;'
+      + '  align-items: stretch;'
+      + '  gap: 6px;'
+      + '}'
+      + '#sidebar .mk-sb-ip, #sidebar .mk-sb-port {'
       + '  display: flex;'
       + '  align-items: center;'
       + '  justify-content: space-between;'
-      + '  padding: 7px 11px;'
+      + '  padding: 7px 10px;'
       + '  border-radius: 10px;'
       + '  background: var(--sb-card);'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.2);'
       + '  color: var(--sb-text-hi);'
       + '  font-family: "JetBrains Mono", ui-monospace, monospace;'
-      + '  font-size: 12px;'
+      + '  font-size: 11.5px;'
       + '  cursor: pointer;'
-      + '  transition: background .2s ease, border-color .2s ease, transform .15s ease;'
+      + '  transition: background .2s ease, border-color .2s ease;'
       + '}'
-      + '#sidebar .mk-sb-ip:hover {'
-      + '  background: rgba(var(--sb-accent-rgb), 0.12);'
+      + '#sidebar .mk-sb-ip { flex: 1; min-width: 0; }'
+      + '#sidebar .mk-sb-port { flex-shrink: 0; gap: 4px; padding: 7px 8px; color: var(--sb-accent); font-weight: 700; }'
+      + '#sidebar .mk-sb-ip:hover, #sidebar .mk-sb-port:hover {'
+      + '  background: rgba(var(--sb-accent-rgb), 0.13);'
       + '  border-color: rgba(var(--sb-accent-rgb), 0.45);'
       + '}'
       + '#sidebar .mk-sb-ip-left {'
       + '  display: flex;'
       + '  align-items: center;'
-      + '  gap: 8px;'
+      + '  gap: 7px;'
+      + '  min-width: 0;'
+      + '  overflow: hidden;'
+      + '}'
+      + '#sidebar .mk-sb-ip-host {'
+      + '  white-space: nowrap;'
+      + '  overflow: hidden;'
+      + '  text-overflow: ellipsis;'
       + '}'
       + '#sidebar .mk-sb-dot {'
       + '  width: 7px;'
@@ -140,24 +196,21 @@
       + '  box-shadow: 0 0 8px var(--sb-live);'
       + '  flex-shrink: 0;'
       + '}'
-      + '#sidebar .mk-sb-ip-badge {'
-      + '  font-family: "Nunito", system-ui, sans-serif;'
+      + '#sidebar .mk-sb-players {'
       + '  font-size: 10.5px;'
       + '  font-weight: 700;'
-      + '  text-transform: uppercase;'
-      + '  letter-spacing: 0.04em;'
-      + '  padding: 2px 7px;'
-      + '  border-radius: 6px;'
-      + '  background: rgba(var(--sb-accent-rgb), 0.16);'
-      + '  color: var(--sb-accent);'
+      + '  color: var(--sb-live);'
+      + '  white-space: nowrap;'
+      + '  margin-left: 4px;'
       + '}'
+      + '#sidebar .mk-sb-players:empty { display: none; }'
       + '#sidebar .mk-sb-search {'
       + '  position: relative;'
       + '}'
       + '#sidebar .mk-sb-search input {'
       + '  width: 100%;'
       + '  box-sizing: border-box;'
-      + '  padding: 7px 28px 7px 30px;'
+      + '  padding: 7px 32px 7px 30px;'
       + '  border-radius: 10px;'
       + '  background: rgba(0, 0, 0, 0.28);'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.16);'
@@ -167,11 +220,9 @@
       + '  transition: border-color .2s ease, box-shadow .2s ease;'
       + '}'
       + '[data-theme="light"] #sidebar .mk-sb-search input {'
-      + '  background: rgba(255, 255, 255, 0.75);'
+      + '  background: rgba(255, 255, 255, 0.8);'
       + '}'
-      + '#sidebar .mk-sb-search input::placeholder {'
-      + '  color: var(--sb-muted);'
-      + '}'
+      + '#sidebar .mk-sb-search input::placeholder { color: var(--sb-muted); }'
       + '#sidebar .mk-sb-search input:focus {'
       + '  border-color: var(--sb-accent);'
       + '  box-shadow: 0 0 0 3px rgba(var(--sb-accent-rgb), 0.15);'
@@ -186,6 +237,22 @@
       + '  color: var(--sb-muted);'
       + '  pointer-events: none;'
       + '}'
+      + '#sidebar .mk-sb-kbd {'
+      + '  position: absolute;'
+      + '  right: 8px;'
+      + '  top: 50%;'
+      + '  transform: translateY(-50%);'
+      + '  font-family: "JetBrains Mono", ui-monospace, monospace;'
+      + '  font-size: 10px;'
+      + '  font-weight: 700;'
+      + '  padding: 1px 5px;'
+      + '  border-radius: 5px;'
+      + '  background: var(--sb-card);'
+      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.2);'
+      + '  color: var(--sb-muted);'
+      + '  pointer-events: none;'
+      + '}'
+      + '#sidebar .mk-sb-search input:focus ~ .mk-sb-kbd { display: none; }'
       + '#sidebar .mk-sb-clear {'
       + '  position: absolute;'
       + '  right: 7px;'
@@ -194,16 +261,16 @@
       + '  border: none;'
       + '  background: transparent;'
       + '  color: var(--sb-muted);'
-      + '  font-size: 14px;'
+      + '  font-size: 15px;'
       + '  line-height: 1;'
       + '  cursor: pointer;'
       + '  display: none;'
-      + '  padding: 2px 4px;'
+      + '  padding: 2px 5px;'
       + '}'
       + '#sidebar .mk-sb-clear:hover { color: var(--sb-text-hi); }'
-      /* Ultra-thin 4px scrollbar replacing bulky browser scrollbar */
+      /* Ultra-thin 4px scrollbar */
       + '#sidebar .sidebar-body {'
-      + '  padding: 10px 10px 20px !important;'
+      + '  padding: 10px 10px 18px !important;'
       + '  scrollbar-width: thin;'
       + '  scrollbar-color: rgba(var(--sb-accent-rgb), 0.3) transparent;'
       + '}'
@@ -217,14 +284,14 @@
       + '  background: rgba(var(--sb-accent-rgb), 0.55);'
       + '}'
       /* Collapsible Category Groups */
-      + '#sidebar .navgroup { margin-bottom: 12px !important; }'
+      + '#sidebar .navgroup { margin-bottom: 11px !important; }'
       + '#sidebar .navgroup-toggle {'
       + '  width: 100%;'
       + '  display: flex;'
       + '  align-items: center;'
       + '  justify-content: space-between;'
       + '  padding: 5px 8px;'
-      + '  margin-bottom: 4px;'
+      + '  margin-bottom: 3px;'
       + '  background: transparent;'
       + '  border: none;'
       + '  color: var(--sb-accent);'
@@ -276,8 +343,9 @@
       + '  border: 1px solid transparent;'
       + '  transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease !important;'
       + '}'
-      + '#sidebar .navlink:hover {'
-      + '  background: rgba(var(--sb-accent-rgb), 0.09) !important;'
+      + '#sidebar .navlink:hover, #sidebar .navlink.is-kbd-focus {'
+      + '  background: rgba(var(--sb-accent-rgb), 0.1) !important;'
+      + '  border-color: rgba(var(--sb-accent-rgb), 0.24) !important;'
       + '  color: var(--sb-text-hi) !important;'
       + '  transform: translateX(3px);'
       + '}'
@@ -296,18 +364,18 @@
       + '  width: 14px !important;'
       + '  height: 14px !important;'
       + '}'
-      + '#sidebar .navlink:hover .mk-nav-ico {'
+      + '#sidebar .navlink:hover .mk-nav-ico, #sidebar .navlink.is-kbd-focus .mk-nav-ico {'
       + '  background: rgba(var(--sb-accent-rgb), 0.16);'
       + '  color: var(--sb-accent);'
       + '}'
       /* Active Page Glow Pill */
-      + '#sidebar .navlink.active {'
+      + '#sidebar .navlink.active, #sidebar .navlink[aria-current="page"] {'
       + '  background: linear-gradient(90deg, rgba(var(--sb-accent-rgb), 0.22) 0%, rgba(var(--sb-accent-rgb), 0.05) 100%) !important;'
-      + '  border-color: rgba(var(--sb-accent-rgb), 0.34) !important;'
+      + '  border-color: rgba(var(--sb-accent-rgb), 0.36) !important;'
       + '  color: var(--sb-text-hi) !important;'
       + '  font-weight: 700;'
       + '}'
-      + '#sidebar .navlink.active::before {'
+      + '#sidebar .navlink.active::before, #sidebar .navlink[aria-current="page"]::before {'
       + '  content: "";'
       + '  position: absolute;'
       + '  left: 0;'
@@ -318,10 +386,34 @@
       + '  background: var(--sb-accent);'
       + '  box-shadow: 0 0 10px var(--sb-accent);'
       + '}'
-      + '#sidebar .navlink.active .mk-nav-ico {'
+      + '#sidebar .navlink.active .mk-nav-ico, #sidebar .navlink[aria-current="page"] .mk-nav-ico {'
       + '  background: var(--sb-accent);'
       + '  color: #140d0a;'
       + '  box-shadow: 0 0 12px rgba(var(--sb-accent-rgb), 0.45);'
+      + '}'
+      /* LIVE & Soon Badges */
+      + '#sidebar .live-badge {'
+      + '  margin-left: auto;'
+      + '  display: inline-flex;'
+      + '  align-items: center;'
+      + '  gap: 4px;'
+      + '  font-size: 9.5px;'
+      + '  font-weight: 800;'
+      + '  letter-spacing: 0.06em;'
+      + '  text-transform: uppercase;'
+      + '  padding: 2px 6px;'
+      + '  border-radius: 6px;'
+      + '  background: rgba(var(--sb-live-rgb), 0.16);'
+      + '  color: var(--sb-live);'
+      + '  border: 1px solid rgba(var(--sb-live-rgb), 0.35);'
+      + '}'
+      + '#sidebar .live-badge::before {'
+      + '  content: "";'
+      + '  width: 5px;'
+      + '  height: 5px;'
+      + '  border-radius: 50%;'
+      + '  background: var(--sb-live);'
+      + '  box-shadow: 0 0 6px var(--sb-live);'
       + '}'
       + '#sidebar .soon-badge {'
       + '  margin-left: auto;'
@@ -342,21 +434,130 @@
       + '  color: var(--sb-muted);'
       + '  padding: 18px 8px;'
       + '}'
-      /* Upgraded Discord Footer Card */
+      /* Thumb-Friendly Footer Row (Discord + Vote) */
       + '#sidebar .sidebar-foot {'
-      + '  margin: 10px !important;'
-      + '  padding: 12px !important;'
+      + '  margin: 8px 10px 10px !important;'
+      + '  padding: 11px !important;'
       + '  border-radius: 14px;'
       + '  background: linear-gradient(145deg, rgba(88, 101, 242, 0.14), rgba(var(--sb-accent-rgb), 0.06)) !important;'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.18) !important;'
       + '}'
+      + '#sidebar .mk-foot-actions {'
+      + '  display: flex;'
+      + '  align-items: center;'
+      + '  gap: 7px;'
+      + '}'
       + '#sidebar .sidebar-discord-link {'
+      + '  flex: 1;'
+      + '  justify-content: center;'
       + '  border-radius: 10px !important;'
+      + '  padding: 8px 10px !important;'
+      + '  font-size: 12.5px !important;'
       + '  transition: transform .18s ease, box-shadow .18s ease !important;'
       + '}'
       + '#sidebar .sidebar-discord-link:hover {'
       + '  transform: translateY(-1px);'
       + '  box-shadow: 0 6px 16px rgba(88, 101, 242, 0.32);'
+      + '}'
+      + '#sidebar .mk-vote-link {'
+      + '  display: inline-flex;'
+      + '  align-items: center;'
+      + '  justify-content: center;'
+      + '  gap: 5px;'
+      + '  padding: 8px 11px;'
+      + '  border-radius: 10px;'
+      + '  background: rgba(var(--sb-accent-rgb), 0.16);'
+      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.34);'
+      + '  color: var(--sb-accent);'
+      + '  font-size: 12.5px;'
+      + '  font-weight: 700;'
+      + '  text-decoration: none;'
+      + '  white-space: nowrap;'
+      + '  transition: background .18s ease, transform .18s ease;'
+      + '}'
+      + '#sidebar .mk-vote-link:hover {'
+      + '  background: rgba(var(--sb-accent-rgb), 0.25);'
+      + '  transform: translateY(-1px);'
+      + '}'
+      /* Mobile Touch Target Sizing (44px rows) */
+      + '@media (max-width: 960px), (hover: none) {'
+      + '  #sidebar .mk-sb-kbd { display: none !important; }'
+      + '  #sidebar .navlink { min-height: 44px; padding-top: 9px !important; padding-bottom: 9px !important; }'
+      + '  #sidebar .navgroup-toggle { min-height: 36px; }'
+      + '  #sidebar .mk-sb-ip, #sidebar .mk-sb-port { min-height: 38px; }'
+      + '}'
+      /* Desktop Collapsible Icon-Rail Mode */
+      + '@media (min-width: 961px) {'
+      + '  #sidebar .mk-rail-toggle { display: inline-flex; }'
+      + '  html.mk-rail-collapsed .shell {'
+      + '    --sidebar-w: 68px;'
+      + '    grid-template-columns: 68px minmax(0, 1fr) !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar {'
+      + '    width: 68px !important;'
+      + '    min-width: 68px !important;'
+      + '    flex-basis: 68px !important;'
+      + '    overflow: visible;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-head {'
+      + '    justify-content: center !important;'
+      + '    padding-left: 8px !important;'
+      + '    padding-right: 8px !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-brand,'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-ip-host,'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-players,'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-port,'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-search input,'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-kbd,'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-clear,'
+      + '  html.mk-rail-collapsed #sidebar .navgroup-toggle,'
+      + '  html.mk-rail-collapsed #sidebar .navlink > span:not(.mk-nav-ico),'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-foot .navgroup-title,'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-foot p,'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link span,'
+      + '  html.mk-rail-collapsed #sidebar .mk-vote-link { display: none !important; }'
+      + '  html.mk-rail-collapsed #sidebar .mk-rail-toggle svg { transform: rotate(180deg); }'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-tools { padding: 8px; align-items: center; }'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-ip {'
+      + '    width: 38px; height: 36px; padding: 0; justify-content: center;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-ip-left { gap: 0; }'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-search {'
+      + '    width: 38px; height: 36px; border-radius: 10px;'
+      + '    background: var(--sb-card); border: 1px solid rgba(var(--sb-accent-rgb), 0.2);'
+      + '    display: grid; place-items: center; cursor: pointer;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-search svg {'
+      + '    position: static; transform: none; width: 15px; height: 15px; color: var(--sb-text);'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .navgroup { margin-bottom: 6px !important; }'
+      + '  html.mk-rail-collapsed #sidebar .navgroup.is-collapsed .navgroup-items { display: flex !important; }'
+      + '  html.mk-rail-collapsed #sidebar .navlink {'
+      + '    justify-content: center; padding: 6px !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .navlink:hover { transform: none; }'
+      + '  html.mk-rail-collapsed #sidebar .mk-nav-ico { width: 34px; height: 34px; }'
+      + '  html.mk-rail-collapsed #sidebar .navlink:hover::after {'
+      + '    content: attr(data-tooltip);'
+      + '    position: absolute;'
+      + '    left: calc(100% + 10px);'
+      + '    top: 50%;'
+      + '    transform: translateY(-50%);'
+      + '    padding: 5px 10px;'
+      + '    border-radius: 8px;'
+      + '    background: #1a110d;'
+      + '    color: #fff4e2;'
+      + '    border: 1px solid rgba(var(--sb-accent-rgb), 0.35);'
+      + '    font-size: 12px;'
+      + '    font-weight: 700;'
+      + '    white-space: nowrap;'
+      + '    box-shadow: 0 8px 20px rgba(0,0,0,0.45);'
+      + '    z-index: 1000;'
+      + '    pointer-events: none;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-foot { margin: 6px 8px !important; padding: 6px !important; }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link { padding: 8px 0 !important; }'
       + '}';
     document.head.appendChild(sbStyle);
   }
@@ -404,13 +605,20 @@
 
   function sidebarTools(){
     return '<div class="mk-sb-tools">'
-      + '  <button type="button" class="mk-sb-ip" id="mkSbCopyIp" title="Click to copy server IP">'
-      + '    <span class="mk-sb-ip-left"><span class="mk-sb-dot" aria-hidden="true"></span><span>play.mokoko.org</span></span>'
-      + '    <span class="mk-sb-ip-badge" id="mkSbIpBadge">Copy IP</span>'
-      + '  </button>'
-      + '  <div class="mk-sb-search">'
+      + '  <div class="mk-sb-ip-row">'
+      + '    <button type="button" class="mk-sb-ip" id="mkSbCopyIp" title="Copy Java & Bedrock IP: play.mokoko.org">'
+      + '      <span class="mk-sb-ip-left">'
+      + '        <span class="mk-sb-dot" aria-hidden="true"></span>'
+      + '        <span class="mk-sb-ip-host" id="mkSbIpHost">play.mokoko.org</span>'
+      + '      </span>'
+      + '      <span class="mk-sb-players" id="mkSbPlayers" data-player-count="ratio"></span>'
+      + '    </button>'
+      + '    <button type="button" class="mk-sb-port" id="mkSbCopyPort" title="Copy Bedrock Port: 18475">:18475</button>'
+      + '  </div>'
+      + '  <div class="mk-sb-search" id="mkSbSearchWrap">'
       + '    ' + icon('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>')
       + '    <input type="text" id="mkSbSearchInput" placeholder="Filter wiki pages..." aria-label="Filter wiki pages" autocomplete="off">'
+      + '    <span class="mk-sb-kbd" aria-hidden="true">/</span>'
       + '    <button type="button" class="mk-sb-clear" id="mkSbClearBtn" aria-label="Clear filter">×</button>'
       + '  </div>'
       + '</div>';
@@ -418,14 +626,27 @@
 
   function sidebarInner(){
     var chev = '<svg class="navgroup-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var currentPath = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
     return NAV.map(function(g){
+      var hasActiveItem = false;
       var items = g.items.map(function(it){
-        var href = ROOT + it.href.replace(/^\//, '');
-        var badge = it.soon ? '<span class="soon-badge">Soon</span>' : '';
-        return '<a class="navlink" href="'+href+'"><span class="mk-nav-ico">'+icon(it.icon)+'</span><span>'+it.label+'</span>'+badge+'</a>';
+        var clean = it.href.replace(/^\//, '');
+        var href = ROOT + clean;
+        var itemPath = new URL(href, window.location.origin).pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
+        var isCurrent = itemPath === currentPath;
+        if (isCurrent) hasActiveItem = true;
+        var badge = it.live
+          ? '<span class="live-badge">Live</span>'
+          : (it.soon ? '<span class="soon-badge">Soon</span>' : '');
+        return '<a class="navlink' + (isCurrent ? ' active' : '') + '" href="'+href+'" data-tooltip="'+it.label+'"' + (isCurrent ? ' aria-current="page"' : '') + '>'
+          + '<span class="mk-nav-ico">'+icon(it.icon)+'</span>'
+          + '<span>'+it.label+'</span>'
+          + badge
+          + '</a>';
       }).join('');
-      return '<div class="navgroup">'
-        + '<button type="button" class="navgroup-toggle" aria-expanded="true">'
+      var collapsed = !hasActiveItem && !!savedGroups[g.group];
+      return '<div class="navgroup' + (collapsed ? ' is-collapsed' : '') + '" data-group="'+g.group+'">'
+        + '<button type="button" class="navgroup-toggle" aria-expanded="' + (collapsed ? 'false' : 'true') + '">'
         + '  <span class="navgroup-label">'+g.group+'</span>' + chev
         + '</button>'
         + '<div class="navgroup-items">'+items+'</div>'
@@ -438,7 +659,10 @@
     return '<div class="sidebar-foot">'
       + '  <div class="navgroup-title">Need a hand?</div>'
       + '  <p>Ask the community, share builds and hear about updates.</p>'
-      + '  <a class="sidebar-discord-link" href="' + DISCORD_URL + '" target="_blank" rel="noopener">' + DISCORD_ICON + '<span>Join the Discord</span></a>'
+      + '  <div class="mk-foot-actions">'
+      + '    <a class="sidebar-discord-link" href="' + DISCORD_URL + '" target="_blank" rel="noopener">' + DISCORD_ICON + '<span>Discord</span></a>'
+      + '    <a class="mk-vote-link" href="' + VOTE_URL + '" target="_blank" rel="noopener">Vote ↗</a>'
+      + '  </div>'
       + '</div>';
   }
 
@@ -451,12 +675,15 @@
     + '        <span class="sidebar-brand-sub">A quieter kind of Minecraft</span>'
     + '      </span>'
     + '    </a>'
+    + '    <button class="mk-rail-toggle" id="mkRailToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">'
+    + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
+    + '    </button>'
     + '    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">'
     + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
     + '    </button>'
     + '  </div>'
     +      sidebarTools()
-    + '  <div class="sidebar-body">' + sidebarInner() + '</div>'
+    + '  <div class="sidebar-body" id="mkSidebarBody">' + sidebarInner() + '</div>'
     +      sidebarFooter()
     + '</nav>';
   var BACKDROP_HTML = '<div class="sidebar-backdrop" id="sidebarBackdrop"></div>';
@@ -469,43 +696,108 @@
   if(sidebarSlot) sidebarSlot.outerHTML = SIDEBAR_HTML;
   if(backdropSlot) backdropSlot.remove();
 
-  // ---- Interactive Sidebar Controls (Copy IP, Filter, Collapsible Groups) ----
+  // ---- Copy IP & Bedrock Port Helpers ----
+  function copyToClipboard(text, onDone){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onDone);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); onDone(); } catch (e) {}
+      ta.remove();
+    }
+  }
+
   var copyIpBtn = document.getElementById('mkSbCopyIp');
-  var copyIpBadge = document.getElementById('mkSbIpBadge');
-  if (copyIpBtn && copyIpBadge) {
+  var copyIpHost = document.getElementById('mkSbIpHost');
+  if (copyIpBtn && copyIpHost) {
     copyIpBtn.addEventListener('click', function(){
-      var done = function(){
-        copyIpBadge.textContent = 'Copied!';
-        setTimeout(function(){ copyIpBadge.textContent = 'Copy IP'; }, 1800);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText('play.mokoko.org').then(done);
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = 'play.mokoko.org';
-        ta.style.cssText = 'position:fixed;opacity:0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        ta.remove();
-      }
+      copyToClipboard('play.mokoko.org', function(){
+        copyIpHost.textContent = 'Copied IP!';
+        setTimeout(function(){ copyIpHost.textContent = 'play.mokoko.org'; }, 1600);
+      });
     });
   }
 
+  var copyPortBtn = document.getElementById('mkSbCopyPort');
+  if (copyPortBtn) {
+    copyPortBtn.addEventListener('click', function(){
+      copyToClipboard('18475', function(){
+        copyPortBtn.textContent = 'Copied!';
+        setTimeout(function(){ copyPortBtn.textContent = ':18475'; }, 1600);
+      });
+    });
+  }
+
+  // Hide placeholder "--/--" until assets/app.js fills live player counts
+  var sbPlayers = document.getElementById('mkSbPlayers');
+  if (sbPlayers) {
+    new MutationObserver(function(){
+      if (sbPlayers.textContent.indexOf('--') !== -1) sbPlayers.textContent = '';
+    }).observe(sbPlayers, { childList: true, characterData: true, subtree: true });
+  }
+
+  // ---- Desktop Icon-Rail Collapse Toggle ----
+  var railToggle = document.getElementById('mkRailToggle');
+  function setRailCollapsed(collapsed){
+    document.documentElement.classList.toggle('mk-rail-collapsed', collapsed);
+    if (railToggle) {
+      railToggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+      railToggle.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+    }
+    try { window.localStorage.setItem('mokoko-sidebar-rail', collapsed ? '1' : '0'); } catch (e) {}
+  }
+  if (railToggle) {
+    railToggle.addEventListener('click', function(){
+      setRailCollapsed(!document.documentElement.classList.contains('mk-rail-collapsed'));
+    });
+  }
+
+  // ---- Persistent Collapsible Category Headers ----
   var toggles = document.querySelectorAll('#sidebar .navgroup-toggle');
   Array.prototype.forEach.call(toggles, function(btn){
     btn.addEventListener('click', function(){
       var group = btn.parentElement;
+      var groupName = group.getAttribute('data-group');
       var closed = group.classList.toggle('is-collapsed');
       btn.setAttribute('aria-expanded', closed ? 'false' : 'true');
+      if (groupName) {
+        savedGroups[groupName] = closed;
+        try { window.localStorage.setItem('mokoko-sidebar-groups', JSON.stringify(savedGroups)); } catch (e) {}
+      }
     });
   });
 
+  // ---- Instant Search Filter + Keyboard Shortcuts (/, Ctrl+K, Arrows, Enter, Esc) ----
+  var searchWrap = document.getElementById('mkSbSearchWrap');
   var searchInput = document.getElementById('mkSbSearchInput');
   var clearBtn = document.getElementById('mkSbClearBtn');
   var emptyNotice = document.getElementById('mkSbEmpty');
+  var kbdIndex = -1;
+
+  function getVisibleLinks(){
+    return Array.prototype.slice.call(document.querySelectorAll('#sidebar .navlink')).filter(function(a){
+      return a.style.display !== 'none';
+    });
+  }
+
+  function updateKbdHighlight(links){
+    Array.prototype.forEach.call(document.querySelectorAll('#sidebar .navlink.is-kbd-focus'), function(el){
+      el.classList.remove('is-kbd-focus');
+    });
+    if (kbdIndex >= 0 && links[kbdIndex]) {
+      links[kbdIndex].classList.add('is-kbd-focus');
+      links[kbdIndex].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
   function filterSidebar(rawQuery){
     var q = (rawQuery || '').toLowerCase().trim();
+    kbdIndex = -1;
+    updateKbdHighlight([]);
     if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
     var anyVisible = false;
     var groups = document.querySelectorAll('#sidebar .navgroup');
@@ -527,15 +819,118 @@
     });
     if (emptyNotice) emptyNotice.style.display = anyVisible ? 'none' : 'block';
   }
-  if (searchInput) {
+
+  if (searchWrap && searchInput) {
+    searchWrap.addEventListener('click', function(){
+      if (document.documentElement.classList.contains('mk-rail-collapsed') && window.innerWidth >= 961) {
+        setRailCollapsed(false);
+      }
+      searchInput.focus();
+    });
     searchInput.addEventListener('input', function(e){ filterSidebar(e.target.value); });
+    searchInput.addEventListener('keydown', function(e){
+      var links = getVisibleLinks();
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!links.length) return;
+        kbdIndex = (kbdIndex + 1) % links.length;
+        updateKbdHighlight(links);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!links.length) return;
+        kbdIndex = (kbdIndex - 1 + links.length) % links.length;
+        updateKbdHighlight(links);
+      } else if (e.key === 'Enter') {
+        var target = (kbdIndex >= 0 && links[kbdIndex]) ? links[kbdIndex] : links[0];
+        if (target) {
+          e.preventDefault();
+          window.location.href = target.href;
+        }
+      } else if (e.key === 'Escape') {
+        if (searchInput.value) {
+          searchInput.value = '';
+          filterSidebar('');
+        } else {
+          searchInput.blur();
+        }
+      }
+    });
   }
+
   if (clearBtn && searchInput) {
-    clearBtn.addEventListener('click', function(){
+    clearBtn.addEventListener('click', function(e){
+      e.stopPropagation();
       searchInput.value = '';
       filterSidebar('');
       searchInput.focus();
     });
+  }
+
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) || '';
+    var isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+    if ((e.key === '/' && !isTyping) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (window.innerWidth >= 961 && document.documentElement.classList.contains('mk-rail-collapsed')) {
+        setRailCollapsed(false);
+      } else if (window.innerWidth < 961) {
+        var menuBtn = document.getElementById('menuBtn');
+        var sb = document.getElementById('sidebar');
+        if (menuBtn && sb && sb.getAttribute('aria-hidden') === 'true') menuBtn.click();
+      }
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.select();
+      }
+    }
+  });
+
+  // ---- Mobile Swipe-to-Close, Scroll Lock & Auto-Center Active Page ----
+  var sidebarEl = document.getElementById('sidebar');
+  var sidebarBody = document.getElementById('mkSidebarBody');
+
+  function centerActiveLink(){
+    if (!sidebarBody) return;
+    var active = sidebarBody.querySelector('.navlink.active, .navlink[aria-current="page"]');
+    if (!active) return;
+    var offset = active.offsetTop - (sidebarBody.clientHeight / 2) + (active.offsetHeight / 2);
+    sidebarBody.scrollTop = Math.max(0, offset);
+  }
+  setTimeout(centerActiveLink, 80);
+
+  if (sidebarEl) {
+    var touchStartX = 0;
+    var touchStartY = 0;
+    sidebarEl.addEventListener('touchstart', function(e){
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    sidebarEl.addEventListener('touchend', function(e){
+      if (window.innerWidth >= 961 || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (dx < -55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        var closeBtn = document.getElementById('sidebarClose');
+        if (closeBtn) closeBtn.click();
+      }
+    }, { passive: true });
+
+    // Lock background scroll & center active item when mobile drawer opens
+    var syncMobileDrawerState = function(){
+      if (window.innerWidth >= 961) {
+        document.documentElement.style.overflow = '';
+        return;
+      }
+      var isOpen = sidebarEl.classList.contains('open') ||
+        document.body.classList.contains('sidebar-open') ||
+        sidebarEl.getAttribute('aria-hidden') === 'false';
+      document.documentElement.style.overflow = isOpen ? 'hidden' : '';
+      if (isOpen) setTimeout(centerActiveLink, 40);
+    };
+    new MutationObserver(syncMobileDrawerState).observe(sidebarEl, { attributes: true, attributeFilter: ['class', 'aria-hidden'] });
+    new MutationObserver(syncMobileDrawerState).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
   var topbar = document.querySelector('.topbar');
