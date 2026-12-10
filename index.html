@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <style>html{background:#140d0a}</style>
+  <style>
+    html { background: #140d0a; }
+    html[data-theme="frost"] { background: #08131d; }
+    html[data-theme="light"] { background: #fbf4e9; }
+  </style>
   <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
   <title>Mokoko! Community Wiki</title>
   <meta name="description" content="Welcome to Mokoko Community — chill survival, built at your own pace. Find guides, meet the community and join at play.mokoko.org.">
@@ -50,9 +54,7 @@
 
   <style>
     /* =========================================================
-       MOKOKO HOME — COCOA & CANDLELIGHT THEME
-       Matches the time_tv_weather editorial layout, glass cards,
-       string lights, frost dividers, and sticky jump-bar.
+       MOKOKO HOME — WARM COCOA & GLACIAL FROST BLUE THEMES
        ========================================================= */
     html {
       scroll-padding-top: 136px;
@@ -70,6 +72,13 @@
         radial-gradient(ellipse 50% 40% at 0% 100%, rgba(224, 99, 107, .13), transparent 60%),
         radial-gradient(ellipse 50% 40% at 100% 100%, rgba(242, 140, 60, .12), transparent 60%),
         radial-gradient(ellipse 60% 30% at 15% 20%, rgba(60, 120, 80, .14), transparent 60%);
+    }
+    [data-theme="frost"] body::before {
+      background-image:
+        radial-gradient(ellipse 75% 44% at 50% -6%, rgba(56, 189, 248, .18), transparent 64%),
+        radial-gradient(ellipse 55% 42% at 0% 100%, rgba(99, 102, 241, .15), transparent 62%),
+        radial-gradient(ellipse 55% 42% at 100% 100%, rgba(45, 212, 191, .13), transparent 62%),
+        radial-gradient(ellipse 60% 32% at 18% 22%, rgba(14, 165, 233, .14), transparent 60%);
     }
     [data-theme="light"] body::before {
       display: none;
@@ -173,7 +182,7 @@
       box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
     }
 
-    /* Stitched Espresso Glass Surfaces */
+    /* Stitched Espresso Glass Surfaces (Warm Theme Default) */
     .mk-glass-card {
       background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
       border: 1px solid rgba(242, 184, 87, .18);
@@ -194,7 +203,15 @@
       box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 26px rgba(242, 184, 87, .14);
     }
 
-    /* Candlelight Cursor Hover Sheen */
+    /* Feature Banners (Theme-Adaptive Discord & Vote Cards) */
+    .mk-discord-banner {
+      background: linear-gradient(105deg, rgba(179, 158, 235, .14), rgba(34, 24, 19, .92) 55%);
+    }
+    .mk-vote-banner {
+      background: linear-gradient(95deg, rgba(125, 191, 138, .13), rgba(34, 24, 19, .92) 55%);
+    }
+
+    /* Candlelight / Glacial Cursor Hover Sheen */
     .mk-sheen-card {
       position: relative;
       overflow: hidden;
@@ -213,14 +230,14 @@
     .mk-sheen-card:hover::before { opacity: 1; }
     .mk-sheen-card > * { position: relative; z-index: 1; }
 
-    /* Illuminated Brass Plaque */
+    /* Illuminated Plaque */
     .mk-brass-plaque {
       background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
       border: 1px solid rgba(242, 184, 87, .32);
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
     }
 
-    /* Minimalist Frost Divider (matches time_tv_weather) */
+    /* Minimalist Frost Divider */
     .mk-frost-divider {
       display: flex;
       align-items: center;
@@ -237,7 +254,7 @@
       background: linear-gradient(90deg, transparent, rgba(242, 184, 87, .42), transparent);
     }
 
-    /* String Lights Garland (matches time_tv_weather) */
+    /* String Lights Garland */
     .mk-garland { width: 100%; height: auto; display: block; pointer-events: none; }
     .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
     .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
@@ -261,7 +278,7 @@
       50% { transform: rotate(-15deg); }
     }
 
-    /* Hero Title Glow — Warm Cocoa, Candlelight Gold, Ember & Sage Pine */
+    /* Hero Title Glow */
     .mk-title-glow {
       background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
       -webkit-background-clip: text;
@@ -271,7 +288,7 @@
       filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 32px rgba(224, 99, 107, .25));
     }
 
-    /* Live Server Status Styling (synced with assets/app.js data-state) */
+    /* Live Server Status Styling */
     [data-server-status][data-state="online"] { color: #7dbf8a; }
     [data-server-status][data-state="offline"] { color: #e0636b; }
     [data-server-status][data-state="loading"] { color: #f2b857; }
@@ -286,6 +303,105 @@
     .calm .mk-penguin-wave { animation: none !important; }
     .mk-home *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
     .mk-home [hidden] { display: none !important; }
+
+    /* =========================================================
+       GLACIAL BLUE THEME ([data-theme="frost"]) COMPLETE OVERRIDES
+       ========================================================= */
+    [data-theme="frost"] .mk-jumpbar {
+      background: rgba(10, 23, 36, 0.90);
+      border-color: rgba(125, 211, 252, 0.25);
+      box-shadow: 0 12px 28px -12px rgba(2, 8, 18, 0.78);
+    }
+    [data-theme="frost"] .mk-home .nav-link { color: #cbd5e1; }
+    [data-theme="frost"] .mk-home .nav-link:hover {
+      background: rgba(125, 211, 252, 0.09);
+      color: #f8fafc;
+    }
+    [data-theme="frost"] .mk-home .nav-link.active {
+      background: rgba(56, 189, 248, 0.22) !important;
+      border-color: rgba(125, 211, 252, 0.65) !important;
+      color: #7dd3fc !important;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28) !important;
+    }
+    [data-theme="frost"] .mk-home .nav-link.active::after {
+      background: #7dd3fc;
+      box-shadow: 0 0 8px rgba(125, 211, 252, 0.85);
+    }
+    [data-theme="frost"] .mk-glass-card {
+      background: linear-gradient(180deg, rgba(16, 37, 58, .86), rgba(9, 22, 36, .92)) !important;
+      border-color: rgba(125, 211, 252, .22) !important;
+      outline-color: rgba(125, 211, 252, .16) !important;
+      box-shadow: 0 18px 40px -18px rgba(2, 8, 18, .82), inset 0 1px 0 rgba(186, 230, 253, .09) !important;
+    }
+    [data-theme="frost"] .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(21, 47, 74, .88), rgba(10, 24, 39, .93)) !important;
+      box-shadow: inset 0 3px 0 rgba(56, 189, 248, .55), inset 0 1px 0 rgba(186, 230, 253, .09), 0 16px 32px -18px rgba(2, 8, 18, .8) !important;
+    }
+    [data-theme="frost"] .mk-glass-hover:hover {
+      border-color: rgba(125, 211, 252, .52) !important;
+      box-shadow: inset 0 3px 0 rgba(125, 211, 252, .92), 0 22px 40px -16px rgba(2, 8, 18, .88), 0 0 28px rgba(56, 189, 248, .18) !important;
+    }
+    [data-theme="frost"] .mk-discord-banner {
+      background: linear-gradient(105deg, rgba(129, 140, 248, .18), rgba(10, 24, 39, .94) 55%) !important;
+      border-color: rgba(165, 180, 252, .35) !important;
+    }
+    [data-theme="frost"] .mk-vote-banner {
+      background: linear-gradient(95deg, rgba(52, 211, 153, .15), rgba(10, 24, 39, .94) 55%) !important;
+      border-color: rgba(52, 211, 153, .34) !important;
+    }
+    [data-theme="frost"] .mk-sheen-card::before {
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(125, 211, 252, .13), transparent 70%);
+    }
+    [data-theme="frost"] .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(7, 17, 28, .94), rgba(12, 27, 43, .92)) !important;
+      border-color: rgba(125, 211, 252, .28) !important;
+      box-shadow: inset 0 2px 6px rgba(2, 8, 18, .72), 0 0 14px -4px rgba(56, 189, 248, .22) !important;
+    }
+    [data-theme="frost"] .mk-frost-divider-line {
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, .45), transparent);
+    }
+    [data-theme="frost"] .mk-title-glow {
+      background: linear-gradient(100deg, #f8fafc 0%, #bae6fd 36%, #7dd3fc 68%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, .45)) drop-shadow(0 0 32px rgba(99, 102, 241, .28));
+    }
+    [data-theme="frost"] .mk-home .text-white { color: #f8fafc !important; }
+    [data-theme="frost"] .mk-home .text-slate-200 { color: #e2e8f0 !important; }
+    [data-theme="frost"] .mk-home .text-slate-300 { color: #cbd5e1 !important; }
+    [data-theme="frost"] .mk-home .text-slate-400 { color: #94a3b8 !important; }
+    [data-theme="frost"] .mk-home .text-gold { color: #7dd3fc !important; }
+    [data-theme="frost"] .mk-home .text-ice { color: #bae6fd !important; }
+    [data-theme="frost"] .mk-home .text-pine { color: #34d399 !important; }
+    [data-theme="frost"] .mk-home .text-lavender { color: #a5b4fc !important; }
+    [data-theme="frost"] .mk-home .bg-gold { background-color: #38bdf8 !important; }
+    [data-theme="frost"] .mk-home .bg-gold\/10 { background-color: rgba(56, 189, 248, .12) !important; }
+    [data-theme="frost"] .mk-home .bg-gold\/15 { background-color: rgba(56, 189, 248, .16) !important; }
+    [data-theme="frost"] .mk-home .bg-gold\/20 { background-color: rgba(56, 189, 248, .22) !important; }
+    [data-theme="frost"] .mk-home .hover\:bg-gold\/15:hover { background-color: rgba(56, 189, 248, .18) !important; }
+    [data-theme="frost"] .mk-home .hover\:bg-gold\/25:hover { background-color: rgba(56, 189, 248, .26) !important; }
+    [data-theme="frost"] .mk-home .hover\:bg-gold\/30:hover { background-color: rgba(56, 189, 248, .32) !important; }
+    [data-theme="frost"] .mk-home .border-gold { border-color: #38bdf8 !important; }
+    [data-theme="frost"] .mk-home .border-gold\/15 { border-color: rgba(125, 211, 252, .16) !important; }
+    [data-theme="frost"] .mk-home .border-gold\/25 { border-color: rgba(125, 211, 252, .25) !important; }
+    [data-theme="frost"] .mk-home .border-gold\/30 { border-color: rgba(125, 211, 252, .30) !important; }
+    [data-theme="frost"] .mk-home .border-gold\/35 { border-color: rgba(125, 211, 252, .36) !important; }
+    [data-theme="frost"] .mk-home .border-gold\/40 { border-color: rgba(125, 211, 252, .42) !important; }
+    [data-theme="frost"] .mk-home .hover\:border-gold:hover { border-color: #7dd3fc !important; }
+    [data-theme="frost"] .mk-home .hover\:border-gold\/60:hover { border-color: rgba(125, 211, 252, .65) !important; }
+    [data-theme="frost"] .mk-home .bg-night-900,
+    [data-theme="frost"] .mk-home .bg-night-900\/90 {
+      background-color: rgba(11, 26, 42, .92) !important;
+    }
+    [data-theme="frost"] .mk-home .bg-night-950\/70,
+    [data-theme="frost"] .mk-home .bg-night-950\/85 {
+      background-color: rgba(7, 17, 28, .82) !important;
+    }
+    [data-theme="frost"] [data-server-status][data-state="online"] { color: #34d399; }
+    [data-theme="frost"] [data-server-status][data-state="loading"] { color: #7dd3fc; }
+    [data-theme="frost"] .mk-home *:focus-visible { outline-color: #7dd3fc; }
 
     /* Light Theme Compatibility */
     [data-theme="light"] .mk-jumpbar {
@@ -309,6 +425,12 @@
       outline-color: rgba(166, 114, 28, 0.22);
       box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
       color: #2b1c14;
+    }
+    [data-theme="light"] .mk-discord-banner {
+      background: linear-gradient(105deg, rgba(99, 68, 166, .10), rgba(255, 250, 242, .97) 55%) !important;
+    }
+    [data-theme="light"] .mk-vote-banner {
+      background: linear-gradient(95deg, rgba(43, 106, 61, .10), rgba(255, 250, 242, .97) 55%) !important;
     }
     [data-theme="light"] .mk-brass-plaque {
       background: #f5ead8;
@@ -351,6 +473,7 @@
         -webkit-backdrop-filter: none;
         box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
       }
+      [data-theme="frost"] .mk-jumpbar { background: rgba(10, 23, 36, 0.98); }
       [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.98); }
       .mk-title-glow { filter: none; }
       .mk-home .mk-glass-card { box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07); }
@@ -467,7 +590,7 @@
         </p>
       </noscript>
 
-      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <!-- Depth-Layered Snowfall Canvas -->
       <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
       <!-- Centered Floating Glass Toast -->
@@ -923,7 +1046,7 @@
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">💬 Join the Discord</h2>
         </div>
 
-        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-lavender/35" style="background: linear-gradient(105deg, rgba(179,158,235,.13), rgba(34,24,19,.92) 55%);">
+        <div class="mk-glass-card mk-sheen-card mk-discord-banner rounded-3xl p-6 sm:p-7 border-lavender/35">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-5">
               <p class="font-display italic text-base text-gold mb-1">The fire is always warm</p>
@@ -1044,7 +1167,7 @@
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">🗳️ Vote for Mokoko</h2>
         </div>
 
-        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-pine/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5" style="background: linear-gradient(95deg, rgba(125,191,138,.12), rgba(34,24,19,.92) 55%);">
+        <div class="mk-glass-card mk-sheen-card mk-vote-banner rounded-3xl p-6 sm:p-7 border-pine/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
             <h3 class="font-display text-2xl font-extrabold text-white mb-1">Keep the fire burning</h3>
             <p class="text-sm sm:text-base text-slate-300 mb-0">Help the server grow and welcome more kind players.</p>
@@ -1081,7 +1204,7 @@
   const $ = id => document.getElementById(id);
 
   // =========================================================================
-  // 1. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // 1. TOAST, CLIPBOARD & CURSOR SHEEN
   // =========================================================================
   let toastTimer = null;
   function showToast(msg) {
@@ -1168,11 +1291,14 @@
     }
     if (isTouch && (snowSkip = !snowSkip)) { snowAnimId = requestAnimationFrame(animateSnow); return; }
     snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    const isFrost = document.documentElement.dataset.theme === "frost";
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       snowCtx.beginPath();
       snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fillStyle = isFrost
+        ? `rgba(224, 242, 254, ${f.opacity})`
+        : `rgba(255, 244, 226, ${f.opacity})`;
       snowCtx.fill();
       f.y += f.speedY;
       f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
