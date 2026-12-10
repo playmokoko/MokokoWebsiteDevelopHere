@@ -60,7 +60,7 @@
     document.documentElement.classList.add('mk-rail-collapsed');
   }
 
-  // ---- Rounded / Pill Sidebar & Top Bar Styles (PC + Mobile Scroll Fixed) ----
+  // ---- Rounded / Pill Sidebar & Top Bar Styles (PC + Mobile Fixed) ----
   if (!document.getElementById('mk-sidebar-upgrade-css')) {
     var sbStyle = document.createElement('style');
     sbStyle.id = 'mk-sidebar-upgrade-css';
@@ -76,7 +76,7 @@
       + '  --sb-text: #e2d2bb;'
       + '  --sb-text-hi: #fff6e8;'
       + '  --sb-muted: #a69078;'
-      + '  --tb-bg: rgba(28, 18, 14, 0.92);'
+      + '  --tb-bg: rgba(28, 18, 14, 0.94);'
       + '}'
       + '[data-theme="frost"] {'
       + '  --sb-accent: #7dd3fc;'
@@ -89,7 +89,7 @@
       + '  --sb-text: #cbd5e1;'
       + '  --sb-text-hi: #f8fafc;'
       + '  --sb-muted: #84adc9;'
-      + '  --tb-bg: rgba(10, 23, 36, 0.92);'
+      + '  --tb-bg: rgba(10, 23, 36, 0.94);'
       + '}'
       + '[data-theme="light"] {'
       + '  --sb-accent: #b56c12;'
@@ -102,7 +102,7 @@
       + '  --sb-text: #4a3525;'
       + '  --sb-text-hi: #1f140d;'
       + '  --sb-muted: #7a5f49;'
-      + '  --tb-bg: rgba(251, 244, 233, 0.95);'
+      + '  --tb-bg: rgba(251, 244, 233, 0.96);'
       + '}'
 
       /* ================= TOP MAIN BAR ================= */
@@ -188,6 +188,7 @@
       + '  min-width: 0;'
       + '  background: transparent !important;'
       + '  border: none !important;'
+      + '  outline: none !important;'
       + '  box-shadow: none !important;'
       + '  backdrop-filter: none !important;'
       + '  -webkit-backdrop-filter: none !important;'
@@ -199,34 +200,48 @@
       + '  display: flex !important;'
       + '  align-items: center;'
       + '  gap: 4px;'
+      + '  width: 100%;'
       + '  max-width: 100%;'
+      + '  justify-content: flex-end;'
       + '  overflow-x: auto;'
       + '  scrollbar-width: none;'
       + '  -ms-overflow-style: none;'
-      + '  padding: 2px 2px;'
+      + '  padding: 0 !important;'
+      + '  margin: 0 !important;'
+      + '  border: none !important;'
+      + '  background: transparent !important;'
       + '}'
       + 'header.topbar .section-nav-slot nav::-webkit-scrollbar {'
       + '  display: none;'
       + '}'
+      /* Clean Single-Border Section Pills (Fixes Overlapping Crescent Ring on Mobile) */
       + 'header.topbar .section-nav-slot a {'
+      + '  position: relative;'
       + '  display: inline-flex !important;'
       + '  align-items: center;'
+      + '  justify-content: center;'
       + '  gap: 5px;'
-      + '  padding: 5px 11px !important;'
+      + '  height: 30px !important;'
+      + '  min-height: 30px !important;'
+      + '  padding: 0 12px !important;'
+      + '  margin: 0 !important;'
       + '  border-radius: 9999px !important;'
       + '  font-size: 12.5px !important;'
       + '  font-weight: 700 !important;'
-      + '  line-height: 1.2 !important;'
+      + '  line-height: 1 !important;'
       + '  white-space: nowrap !important;'
       + '  text-decoration: none !important;'
       + '  color: var(--sb-text) !important;'
       + '  border: 1px solid transparent !important;'
+      + '  outline: none !important;'
       + '  background: transparent !important;'
       + '  box-shadow: none !important;'
       + '  flex-shrink: 0;'
       + '  transition: background .16s ease, color .16s ease, border-color .16s ease !important;'
       + '}'
+      + 'header.topbar .section-nav-slot a::before,'
       + 'header.topbar .section-nav-slot a::after {'
+      + '  content: none !important;'
       + '  display: none !important;'
       + '}'
       + 'header.topbar .section-nav-slot a:hover {'
@@ -238,9 +253,11 @@
       + 'header.topbar .section-nav-slot a[aria-current="location"],'
       + 'header.topbar .section-nav-slot a[aria-current="page"],'
       + 'header.topbar .section-nav-slot a[aria-current="true"] {'
-      + '  background: linear-gradient(90deg, rgba(var(--sb-accent-rgb), 0.24) 0%, rgba(var(--sb-accent-rgb), 0.08) 100%) !important;'
-      + '  border-color: rgba(var(--sb-accent-rgb), 0.48) !important;'
+      + '  background: rgba(var(--sb-accent-rgb), 0.2) !important;'
+      + '  border-color: rgba(var(--sb-accent-rgb), 0.52) !important;'
       + '  color: var(--sb-accent) !important;'
+      + '  box-shadow: none !important;'
+      + '  outline: none !important;'
       + '}'
       + 'header.topbar .topbar-right {'
       + '  display: flex;'
@@ -345,7 +362,7 @@
       + '  color: var(--sb-muted);'
       + '}'
       + '@media (max-width: 960px) {'
-      + '  html.has-section-nav, body.has-section-nav { scroll-padding-top: 112px; }'
+      + '  html.has-section-nav, body.has-section-nav { scroll-padding-top: 114px; }'
       + '  header.topbar {'
       + '    padding-left: 8px !important;'
       + '    padding-right: 8px !important;'
@@ -370,15 +387,16 @@
       + '    top: 64px;'
       + '    left: 12px;'
       + '    right: 12px;'
-      + '    height: 36px;'
-      + '    padding: 0 6px;'
+      + '    height: 40px;'
+      + '    padding: 4px;'
       + '    border-radius: 9999px;'
       + '    background: var(--tb-bg);'
-      + '    border: 1px solid rgba(var(--sb-accent-rgb), 0.22);'
+      + '    border: 1px solid rgba(var(--sb-accent-rgb), 0.24);'
       + '    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);'
       + '    justify-content: flex-start;'
       + '    z-index: 24;'
       + '  }'
+      + '  body.has-section-nav header.topbar .section-nav-slot nav,'
       + '  body.has-section-nav header.topbar .section-nav-slot .mk-jumpbar {'
       + '    justify-content: flex-start;'
       + '  }'
@@ -391,7 +409,7 @@
       + '  flex-direction: column !important;'
       + '  background: var(--sb-bg) !important;'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.24) !important;'
-      + '  border-radius: 32px !important;'
+      + '  border-radius: 30px !important;'
       + '  overflow: hidden !important;'
       + '  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65) !important;'
       + '  padding-bottom: env(safe-area-inset-bottom, 0px);'
@@ -439,6 +457,9 @@
       + '  text-transform: uppercase;'
       + '  color: var(--sb-muted);'
       + '  padding-left: 6px;'
+      + '  white-space: nowrap;'
+      + '  overflow: hidden;'
+      + '  transition: opacity .18s ease;'
       + '}'
       + '#sidebar .mk-rail-toggle, #sidebar .sidebar-close {'
       + '  width: 30px !important;'
@@ -461,13 +482,13 @@
       + '  border-color: rgba(var(--sb-accent-rgb), 0.5) !important;'
       + '  color: var(--sb-accent) !important;'
       + '}'
-      + '#sidebar .mk-rail-toggle svg, #sidebar .sidebar-close svg { width: 14px; height: 14px; transition: transform .18s ease; }'
-      /* Scrollable Navigation Area (flex: 1 1 0% + min-height: 0 enables mouse wheel scroll) */
+      + '#sidebar .mk-rail-toggle svg, #sidebar .sidebar-close svg { width: 14px; height: 14px; transition: transform .24s cubic-bezier(.22, 1, .36, 1); }'
+      /* Scrollable Navigation Area (Need a Hand card sits inside at the bottom) */
       + '#sidebar .sidebar-body {'
       + '  flex: 1 1 0% !important;'
       + '  min-height: 0 !important;'
       + '  max-height: none !important;'
-      + '  padding: 6px 10px 16px !important;'
+      + '  padding: 6px 8px 14px !important;'
       + '  display: flex !important;'
       + '  flex-direction: column !important;'
       + '  gap: 10px;'
@@ -502,7 +523,9 @@
       + '  font-weight: 800;'
       + '  letter-spacing: 0.09em;'
       + '  text-transform: uppercase;'
+      + '  white-space: nowrap;'
       + '  cursor: pointer;'
+      + '  transition: opacity .18s ease;'
       + '}'
       + '#sidebar .navgroup-left {'
       + '  display: flex;'
@@ -514,11 +537,13 @@
       + '  height: 6px;'
       + '  border-radius: 50% !important;'
       + '  background: var(--sb-accent);'
+      + '  flex-shrink: 0;'
       + '}'
       + '#sidebar .navgroup-chev {'
       + '  width: 12px;'
       + '  height: 12px;'
       + '  opacity: 0.75;'
+      + '  flex-shrink: 0;'
       + '  transition: transform .18s ease;'
       + '}'
       + '#sidebar .navgroup.is-collapsed .navgroup-chev { transform: rotate(-90deg); }'
@@ -534,13 +559,17 @@
       + '  display: flex !important;'
       + '  align-items: center;'
       + '  gap: 10px;'
-      + '  padding: 6px 12px 6px 7px !important;'
+      + '  padding: 5px 12px 5px 5px !important;'
       + '  border-radius: 9999px !important;'
       + '  color: var(--sb-text) !important;'
       + '  font-size: 13.5px;'
       + '  font-weight: 600;'
+      + '  white-space: nowrap;'
       + '  border: 1px solid transparent;'
       + '  transition: background .16s ease, color .16s ease, border-color .16s ease !important;'
+      + '}'
+      + '#sidebar .navlink > span:not(.mk-nav-ico) {'
+      + '  transition: opacity .18s ease;'
       + '}'
       + '#sidebar .navlink:hover {'
       + '  background: rgba(var(--sb-accent-rgb), 0.1) !important;'
@@ -548,8 +577,8 @@
       + '  color: var(--sb-text-hi) !important;'
       + '}'
       + '#sidebar .mk-nav-ico {'
-      + '  width: 30px !important;'
-      + '  height: 30px !important;'
+      + '  width: 34px !important;'
+      + '  height: 34px !important;'
       + '  border-radius: 50% !important;'
       + '  display: grid !important;'
       + '  place-items: center !important;'
@@ -557,11 +586,11 @@
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.18) !important;'
       + '  color: var(--sb-muted) !important;'
       + '  flex-shrink: 0;'
-      + '  transition: background .16s ease, color .16s ease, border-color .16s ease;'
+      + '  transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;'
       + '}'
       + '#sidebar .mk-nav-ico svg {'
-      + '  width: 14px !important;'
-      + '  height: 14px !important;'
+      + '  width: 15px !important;'
+      + '  height: 15px !important;'
       + '  stroke: currentColor;'
       + '}'
       + '#sidebar .navlink:hover .mk-nav-ico {'
@@ -569,7 +598,7 @@
       + '  border-color: rgba(var(--sb-accent-rgb), 0.38) !important;'
       + '  color: var(--sb-accent) !important;'
       + '}'
-      /* Active Pill — Clean Outline Without Solid Yellow Icon Fill */
+      /* Active Pill */
       + '#sidebar .navlink.active, #sidebar .navlink[aria-current="page"] {'
       + '  background: linear-gradient(90deg, rgba(var(--sb-accent-rgb), 0.2) 0%, rgba(var(--sb-accent-rgb), 0.05) 100%) !important;'
       + '  border-color: rgba(var(--sb-accent-rgb), 0.42) !important;'
@@ -621,14 +650,14 @@
       + '  color: var(--sb-accent);'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.3);'
       + '}'
-      /* Footer Pill Row */
+      /* Need A Hand Card — Scrolls Naturally at the Bottom (Not Sticky) */
       + '#sidebar .sidebar-foot {'
       + '  flex-shrink: 0 !important;'
-      + '  margin: 4px 12px 12px !important;'
-      + '  padding: 10px !important;'
+      + '  margin: 6px 2px 2px !important;'
+      + '  padding: 12px !important;'
       + '  border-radius: 22px !important;'
       + '  background: linear-gradient(145deg, rgba(88, 101, 242, 0.15), rgba(var(--sb-accent-rgb), 0.07)) !important;'
-      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.2) !important;'
+      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.22) !important;'
       + '}'
       + '#sidebar .mk-foot-row {'
       + '  display: flex;'
@@ -691,62 +720,124 @@
       + '  #sidebar .navgroup-toggle { min-height: 36px; }'
       + '}'
 
-      /* PC Floating Rounded Container + Full Pill Rail Collapse */
+      /* PC Smooth Animated Container & Clean Collapsed Pill Rail */
       + '@media (min-width: 961px) {'
       + '  #sidebar .sidebar-close { display: none !important; }'
       + '  #sidebar .mk-rail-toggle { display: inline-flex !important; }'
       + '  .shell {'
+      + '    display: grid !important;'
+      + '    grid-template-columns: 252px minmax(0, 1fr) !important;'
       + '    padding-left: 14px;'
       + '    gap: 14px;'
-      + '    transition: grid-template-columns .2s cubic-bezier(.22, 1, .36, 1);'
+      + '    transition: grid-template-columns .28s cubic-bezier(.22, 1, .36, 1) !important;'
       + '  }'
       + '  #sidebar {'
       + '    position: sticky !important;'
       + '    top: 76px !important;'
+      + '    width: 252px !important;'
+      + '    min-width: 0 !important;'
       + '    height: calc(100vh - 90px) !important;'
       + '    max-height: calc(100vh - 90px) !important;'
       + '    margin: 0 !important;'
-      + '    border-radius: 32px !important;'
+      + '    border-radius: 30px !important;'
       + '    will-change: width;'
-      + '    transition: width .2s cubic-bezier(.22, 1, .36, 1), min-width .2s cubic-bezier(.22, 1, .36, 1), border-radius .2s ease !important;'
-      + '  }'
-      + '  html.mk-rail-animating #sidebar * {'
-      + '    transition: none !important;'
+      + '    transition: width .28s cubic-bezier(.22, 1, .36, 1), border-radius .28s cubic-bezier(.22, 1, .36, 1) !important;'
       + '  }'
       + '  html.mk-rail-collapsed .shell {'
-      + '    --sidebar-w: 64px;'
-      + '    grid-template-columns: 64px minmax(0, 1fr) !important;'
+      + '    grid-template-columns: 62px minmax(0, 1fr) !important;'
       + '  }'
       + '  html.mk-rail-collapsed #sidebar {'
-      + '    width: 64px !important;'
-      + '    min-width: 64px !important;'
-      + '    flex-basis: 64px !important;'
-      + '    border-radius: 9999px !important;'
+      + '    width: 62px !important;'
+      + '    border-radius: 31px !important;'
       + '  }'
       + '  html.mk-rail-collapsed #sidebar .sidebar-head {'
       + '    justify-content: center !important;'
-      + '    padding: 12px 6px 6px !important;'
+      + '    padding: 13px 0 7px !important;'
+      + '    gap: 0;'
       + '  }'
-      + '  html.mk-rail-collapsed #sidebar .mk-sb-caption,'
-      + '  html.mk-rail-collapsed #sidebar .navgroup-toggle,'
-      + '  html.mk-rail-collapsed #sidebar .navlink > span:not(.mk-nav-ico),'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-foot .navgroup-title,'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-foot p,'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link span,'
-      + '  html.mk-rail-collapsed #sidebar .mk-store-link { display: none !important; }'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-caption {'
+      + '    opacity: 0;'
+      + '    width: 0;'
+      + '    padding: 0;'
+      + '    pointer-events: none;'
+      + '  }'
       + '  html.mk-rail-collapsed #sidebar .mk-rail-toggle svg { transform: rotate(180deg); }'
       + '  html.mk-rail-collapsed #sidebar .sidebar-body {'
-      + '    padding: 4px 6px 10px !important;'
-      + '    gap: 4px;'
+      + '    padding: 4px 0 12px !important;'
+      + '    gap: 6px;'
+      + '    align-items: center;'
       + '    scrollbar-width: none;'
       + '  }'
       + '  html.mk-rail-collapsed #sidebar .sidebar-body::-webkit-scrollbar { display: none; }'
-      + '  html.mk-rail-collapsed #sidebar .navgroup.is-collapsed .navgroup-items { display: flex !important; }'
-      + '  html.mk-rail-collapsed #sidebar .navlink { justify-content: center; padding: 4px !important; }'
-      + '  html.mk-rail-collapsed #sidebar .mk-nav-ico { width: 36px !important; height: 36px !important; }'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-foot { margin: 4px 6px 12px !important; padding: 5px !important; border-radius: 9999px !important; }'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link { padding: 8px 0 !important; justify-content: center; }'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link svg { margin: 0 auto; }'
+      + '  html.mk-rail-collapsed #sidebar .navgroup {'
+      + '    width: 100%;'
+      + '    display: flex;'
+      + '    flex-direction: column;'
+      + '    align-items: center;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .navgroup-toggle {'
+      + '    display: none !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .navgroup.is-collapsed .navgroup-items {'
+      + '    display: flex !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .navgroup-items {'
+      + '    align-items: center;'
+      + '    gap: 6px;'
+      + '  }'
+      /* Single Clean Circle in Collapsed Mode (No Double Overlapping Rings) */
+      + '  html.mk-rail-collapsed #sidebar .navlink,'
+      + '  html.mk-rail-collapsed #sidebar .navlink:hover,'
+      + '  html.mk-rail-collapsed #sidebar .navlink.active,'
+      + '  html.mk-rail-collapsed #sidebar .navlink[aria-current="page"] {'
+      + '    width: 38px !important;'
+      + '    height: 38px !important;'
+      + '    padding: 0 !important;'
+      + '    gap: 0 !important;'
+      + '    justify-content: center !important;'
+      + '    background: transparent !important;'
+      + '    border: none !important;'
+      + '    box-shadow: none !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .navlink > span:not(.mk-nav-ico) {'
+      + '    display: none !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .mk-nav-ico {'
+      + '    width: 38px !important;'
+      + '    height: 38px !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .navlink.active .mk-nav-ico,'
+      + '  html.mk-rail-collapsed #sidebar .navlink[aria-current="page"] .mk-nav-ico {'
+      + '    background: rgba(var(--sb-accent-rgb), 0.2) !important;'
+      + '    border-color: rgba(var(--sb-accent-rgb), 0.6) !important;'
+      + '    box-shadow: 0 0 12px rgba(var(--sb-accent-rgb), 0.22) !important;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-foot {'
+      + '    display: none !important;'
+      + '  }'
+      + '}'
+
+      /* Floating Pill Tooltip for Collapsed PC Rail */
+      + '#mkRailTooltip {'
+      + '  position: fixed;'
+      + '  z-index: 1200;'
+      + '  padding: 6px 13px;'
+      + '  border-radius: 9999px;'
+      + '  background: var(--tb-bg);'
+      + '  color: var(--sb-text-hi);'
+      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.42);'
+      + '  font-size: 12px;'
+      + '  font-weight: 700;'
+      + '  white-space: nowrap;'
+      + '  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);'
+      + '  pointer-events: none;'
+      + '  opacity: 0;'
+      + '  transform: translateY(-50%) translateX(-4px);'
+      + '  transition: opacity .14s ease, transform .14s ease;'
+      + '}'
+      + '#mkRailTooltip.is-visible {'
+      + '  opacity: 1;'
+      + '  transform: translateY(-50%) translateX(0);'
       + '}';
     document.head.appendChild(sbStyle);
   }
@@ -812,7 +903,7 @@
         var badge = it.live
           ? '<span class="live-badge">Live</span>'
           : (it.soon ? '<span class="soon-badge">Soon</span>' : '');
-        return '<a class="navlink' + (isCurrent ? ' active' : '') + '" href="'+href+'" title="'+it.label+'"' + (isCurrent ? ' aria-current="page"' : '') + '>'
+        return '<a class="navlink' + (isCurrent ? ' active' : '') + '" href="'+href+'" data-label="'+it.label+'"' + (isCurrent ? ' aria-current="page"' : '') + '>'
           + '<span class="mk-nav-ico">'+icon(it.icon)+'</span>'
           + '<span>'+it.label+'</span>'
           + badge
@@ -840,6 +931,7 @@
       + '</div>';
   }
 
+  /* Need A Hand card is placed inside sidebar-body so it scrolls naturally at the bottom */
   var SIDEBAR_HTML = ''
     + '<nav class="sidebar" id="sidebar" aria-label="Wiki navigation">'
     + '  <div class="sidebar-head">'
@@ -851,8 +943,10 @@
     + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
     + '    </button>'
     + '  </div>'
-    + '  <div class="sidebar-body" id="mkSidebarBody">' + sidebarInner() + '</div>'
+    + '  <div class="sidebar-body" id="mkSidebarBody">'
+    +      sidebarInner()
     +      sidebarFooter()
+    + '  </div>'
     + '</nav>';
   var BACKDROP_HTML = '<div class="sidebar-backdrop" id="sidebarBackdrop"></div>';
 
@@ -864,18 +958,36 @@
   if(sidebarSlot) sidebarSlot.outerHTML = SIDEBAR_HTML;
   if(backdropSlot) backdropSlot.remove();
 
+  // ---- Floating Tooltip for Collapsed PC Pill Rail ----
+  var railTip = document.createElement('div');
+  railTip.id = 'mkRailTooltip';
+  document.body.appendChild(railTip);
+
+  function hideRailTooltip(){
+    railTip.classList.remove('is-visible');
+  }
+
+  var sidebarLinks = document.querySelectorAll('#sidebar .navlink');
+  Array.prototype.forEach.call(sidebarLinks, function(link){
+    link.addEventListener('mouseenter', function(){
+      if (window.innerWidth < 961 || !document.documentElement.classList.contains('mk-rail-collapsed')) return;
+      var label = link.getAttribute('data-label');
+      if (!label) return;
+      var rect = link.getBoundingClientRect();
+      railTip.textContent = label;
+      railTip.style.left = (rect.right + 12) + 'px';
+      railTip.style.top = (rect.top + rect.height / 2) + 'px';
+      railTip.classList.add('is-visible');
+    });
+    link.addEventListener('mouseleave', hideRailTooltip);
+  });
+
   // ---- Desktop Smooth Pill-Rail Collapse Toggle ----
   var railToggle = document.getElementById('mkRailToggle');
-  var railAnimTimer = null;
   if (railToggle) {
     railToggle.addEventListener('click', function(){
+      hideRailTooltip();
       var rootEl = document.documentElement;
-      rootEl.classList.add('mk-rail-animating');
-      clearTimeout(railAnimTimer);
-      railAnimTimer = setTimeout(function(){
-        rootEl.classList.remove('mk-rail-animating');
-      }, 220);
-
       var collapsed = !rootEl.classList.contains('mk-rail-collapsed');
       rootEl.classList.toggle('mk-rail-collapsed', collapsed);
       railToggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
@@ -903,6 +1015,10 @@
   var sidebarEl = document.getElementById('sidebar');
   var sidebarBody = document.getElementById('mkSidebarBody');
   var slideTimer = null;
+
+  if (sidebarBody) {
+    sidebarBody.addEventListener('scroll', hideRailTooltip, { passive: true });
+  }
 
   function boostMobileSlide(){
     if (window.innerWidth >= 961) return;
