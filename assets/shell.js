@@ -60,7 +60,7 @@
     document.documentElement.classList.add('mk-rail-collapsed');
   }
 
-  // ---- Top Bar (Scroll-Synced Section Pills) + Circle & Pill Sidebar UI ----
+  // ---- Rounded / Pill Sidebar & Top Bar Styles (PC + Mobile) ----
   if (!document.getElementById('mk-sidebar-upgrade-css')) {
     var sbStyle = document.createElement('style');
     sbStyle.id = 'mk-sidebar-upgrade-css';
@@ -105,7 +105,7 @@
       + '  --tb-bg: rgba(251, 244, 233, 0.95);'
       + '}'
 
-      /* ================= TOP MAIN BAR UPGRADE ================= */
+      /* ================= TOP MAIN BAR ================= */
       + 'header.topbar {'
       + '  background: var(--tb-bg) !important;'
       + '  backdrop-filter: blur(12px);'
@@ -145,7 +145,6 @@
       + '  -webkit-text-fill-color: transparent;'
       + '  color: var(--sb-accent) !important;'
       + '}'
-      /* Fallback links (only shown if a page has no section headings) */
       + 'header.topbar .home-nav {'
       + '  display: flex;'
       + '  align-items: center;'
@@ -170,7 +169,6 @@
       + '  border-color: rgba(var(--sb-accent-rgb), 0.25) !important;'
       + '  color: var(--sb-text-hi) !important;'
       + '}'
-      /* Scroll-Synced Section Topic Pills in Top Bar */
       + 'header.topbar .section-nav-slot {'
       + '  display: none !important;'
       + '  flex: 1;'
@@ -244,7 +242,6 @@
       + '  border-color: rgba(var(--sb-accent-rgb), 0.48) !important;'
       + '  color: var(--sb-accent) !important;'
       + '}'
-      /* Right Control Capsules & Circles */
       + 'header.topbar .topbar-right {'
       + '  display: flex;'
       + '  align-items: center;'
@@ -308,7 +305,6 @@
       + '@media (min-width: 961px) {'
       + '  header.topbar #menuBtn { display: none !important; }'
       + '}'
-      /* Polished Glass Dropdown Menu */
       + 'header.topbar .dropdown {'
       + '  top: calc(100% + 10px) !important;'
       + '  right: 0 !important;'
@@ -348,7 +344,6 @@
       + '  font-size: 11px;'
       + '  color: var(--sb-muted);'
       + '}'
-      /* Mobile Top Bar + Synced Section Strip Under Top Bar */
       + '@media (max-width: 960px) {'
       + '  header.topbar {'
       + '    padding-left: 8px !important;'
@@ -388,12 +383,14 @@
       + '  }'
       + '}'
 
-      /* ================= SIDEBAR UI ================= */
+      /* ================= FLOATING ROUNDED / PILL SIDEBAR (PC & MOBILE) ================= */
       + '#sidebar {'
       + '  --sb-bg: linear-gradient(180deg, #1b110d 0%, #120b09 100%);'
       + '  background: var(--sb-bg) !important;'
-      + '  border-right: 1px solid rgba(var(--sb-accent-rgb), 0.22) !important;'
-      + '  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.42) !important;'
+      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.24) !important;'
+      + '  border-radius: 32px !important;'
+      + '  overflow: hidden !important;'
+      + '  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65) !important;'
       + '  padding-bottom: env(safe-area-inset-bottom, 0px);'
       + '  contain: layout paint;'
       + '  backface-visibility: hidden;'
@@ -404,7 +401,7 @@
       + '}'
       + '[data-theme="light"] #sidebar {'
       + '  --sb-bg: linear-gradient(180deg, #fcf6ec 0%, #f3e8d6 100%);'
-      + '  box-shadow: 4px 0 16px rgba(60, 40, 20, 0.09) !important;'
+      + '  box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.14) !important;'
       + '}'
       + '#sidebarBackdrop {'
       + '  backdrop-filter: none !important;'
@@ -423,78 +420,22 @@
       + 'html.mk-sb-sliding #sidebar * {'
       + '  transition: none !important;'
       + '}'
-      + '#sidebar .mk-brand-circle, #sidebar .mk-brand-lockup::before, #sidebar .mk-brand-lockup::after {'
-      + '  display: none !important;'
-      + '  content: none !important;'
-      + '}'
+      /* Minimal Top Control Strip */
       + '#sidebar .sidebar-head {'
-      + '  padding: 13px 12px 10px !important;'
+      + '  padding: 12px 14px 6px !important;'
       + '  border-bottom: none !important;'
       + '  display: flex !important;'
       + '  align-items: center !important;'
       + '  justify-content: space-between !important;'
       + '  gap: 8px;'
       + '}'
-      + '#sidebar .mk-brand-lockup {'
-      + '  flex: 1;'
-      + '  display: flex;'
-      + '  align-items: center;'
-      + '  text-decoration: none;'
-      + '  min-width: 0;'
-      + '  padding: 7px 11px;'
-      + '  border-radius: 16px;'
-      + '  background: linear-gradient(135deg, rgba(var(--sb-accent-rgb), 0.11) 0%, rgba(var(--sb-accent-rgb), 0.025) 100%);'
-      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.2);'
-      + '  transition: border-color .16s ease, background .16s ease;'
-      + '}'
-      + '#sidebar .mk-brand-lockup:hover {'
-      + '  border-color: rgba(var(--sb-accent-rgb), 0.42);'
-      + '  background: linear-gradient(135deg, rgba(var(--sb-accent-rgb), 0.16) 0%, rgba(var(--sb-accent-rgb), 0.04) 100%);'
-      + '}'
-      + '#sidebar .mk-brand-meta {'
-      + '  display: flex;'
-      + '  flex-direction: column;'
-      + '  min-width: 0;'
-      + '  width: 100%;'
-      + '  gap: 3px;'
-      + '}'
-      + '#sidebar .mk-brand-title {'
-      + '  font-family: "Fraunces", Georgia, serif;'
-      + '  font-size: 15px;'
-      + '  font-weight: 800;'
-      + '  letter-spacing: -0.01em;'
-      + '  color: var(--sb-text-hi);'
-      + '  line-height: 1.15;'
-      + '  white-space: nowrap;'
-      + '  overflow: hidden;'
-      + '  text-overflow: ellipsis;'
-      + '}'
-      + '#sidebar .mk-brand-title span {'
-      + '  background: linear-gradient(115deg, var(--sb-accent) 0%, var(--sb-accent-2) 100%);'
-      + '  -webkit-background-clip: text;'
-      + '  background-clip: text;'
-      + '  -webkit-text-fill-color: transparent;'
-      + '  color: var(--sb-accent);'
-      + '}'
-      + '#sidebar .mk-brand-sub {'
-      + '  display: inline-flex;'
-      + '  align-items: center;'
-      + '  gap: 5px;'
+      + '#sidebar .mk-sb-caption {'
       + '  font-size: 10.5px;'
-      + '  font-weight: 700;'
-      + '  letter-spacing: 0.015em;'
+      + '  font-weight: 800;'
+      + '  letter-spacing: 0.1em;'
+      + '  text-transform: uppercase;'
       + '  color: var(--sb-muted);'
-      + '  white-space: nowrap;'
-      + '  overflow: hidden;'
-      + '  text-overflow: ellipsis;'
-      + '}'
-      + '#sidebar .mk-brand-sub::before {'
-      + '  content: "";'
-      + '  width: 5px;'
-      + '  height: 5px;'
-      + '  border-radius: 50% !important;'
-      + '  background: var(--sb-accent);'
-      + '  flex-shrink: 0;'
+      + '  padding-left: 6px;'
       + '}'
       + '#sidebar .mk-rail-toggle, #sidebar .sidebar-close {'
       + '  width: 30px !important;'
@@ -518,83 +459,14 @@
       + '  color: var(--sb-accent) !important;'
       + '}'
       + '#sidebar .mk-rail-toggle svg, #sidebar .sidebar-close svg { width: 14px; height: 14px; transition: transform .18s ease; }'
-      + '#sidebar .mk-sb-hub {'
-      + '  padding: 0 12px 12px;'
-      + '  display: flex;'
-      + '  flex-direction: column;'
-      + '  gap: 8px;'
-      + '  border-bottom: 1px solid rgba(var(--sb-accent-rgb), 0.14);'
-      + '}'
-      + '#sidebar .mk-ip-pill {'
-      + '  width: 100%;'
-      + '  display: flex;'
-      + '  align-items: center;'
-      + '  justify-content: center;'
-      + '  gap: 8px;'
-      + '  padding: 8px 14px;'
-      + '  border-radius: 9999px !important;'
-      + '  background: var(--sb-surface);'
-      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.24);'
-      + '  color: var(--sb-text-hi);'
-      + '  font-family: "JetBrains Mono", ui-monospace, monospace;'
-      + '  font-size: 12.5px;'
-      + '  font-weight: 700;'
-      + '  cursor: pointer;'
-      + '  transition: background .16s ease, border-color .16s ease;'
-      + '}'
-      + '#sidebar .mk-ip-pill:hover {'
-      + '  background: rgba(var(--sb-accent-rgb), 0.14);'
-      + '  border-color: rgba(var(--sb-accent-rgb), 0.5);'
-      + '}'
-      + '#sidebar .mk-live-dot {'
-      + '  width: 8px;'
-      + '  height: 8px;'
-      + '  border-radius: 50% !important;'
-      + '  background: var(--sb-live);'
-      + '  flex-shrink: 0;'
-      + '}'
-      + '#sidebar .mk-bedrock-note {'
-      + '  text-align: center;'
-      + '  font-family: "JetBrains Mono", ui-monospace, monospace;'
-      + '  font-size: 11px;'
-      + '  color: var(--sb-muted);'
-      + '  cursor: pointer;'
-      + '  padding: 1px 6px;'
-      + '  border-radius: 9999px !important;'
-      + '  transition: color .16s ease;'
-      + '}'
-      + '#sidebar .mk-bedrock-note:hover { color: var(--sb-accent); }'
-      + '#sidebar .mk-quick-dock {'
-      + '  display: grid !important;'
-      + '  grid-template-columns: repeat(2, 1fr) !important;'
-      + '  gap: 7px;'
-      + '}'
-      + '#sidebar .mk-dock-pill {'
-      + '  display: flex;'
-      + '  align-items: center;'
-      + '  justify-content: center;'
-      + '  gap: 6px;'
-      + '  padding: 7px 10px;'
-      + '  border-radius: 9999px !important;'
-      + '  background: var(--sb-surface);'
-      + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.18);'
-      + '  color: var(--sb-text);'
-      + '  text-decoration: none;'
-      + '  font-size: 12px;'
-      + '  font-weight: 700;'
-      + '  transition: background .16s ease, border-color .16s ease, color .16s ease;'
-      + '}'
-      + '#sidebar .mk-dock-pill svg { width: 13px; height: 13px; color: var(--sb-accent); flex-shrink: 0; }'
-      + '#sidebar .mk-dock-pill:hover {'
-      + '  background: var(--sb-surface-hi);'
-      + '  border-color: rgba(var(--sb-accent-rgb), 0.45);'
-      + '  color: var(--sb-text-hi);'
-      + '}'
+      /* Scrollable Navigation Area */
       + '#sidebar .sidebar-body {'
-      + '  padding: 10px 10px 16px !important;'
+      + '  padding: 6px 10px 16px !important;'
       + '  display: flex;'
       + '  flex-direction: column;'
       + '  gap: 10px;'
+      + '  overflow-y: auto !important;'
+      + '  overflow-x: hidden !important;'
       + '  touch-action: pan-y;'
       + '  overscroll-behavior: contain;'
       + '  scrollbar-width: thin;'
@@ -649,6 +521,7 @@
       + '  flex-direction: column;'
       + '  gap: 3px;'
       + '}'
+      /* Pill Links + True Circle Icon Badges */
       + '#sidebar .navlink {'
       + '  position: relative;'
       + '  display: flex !important;'
@@ -689,6 +562,7 @@
       + '  border-color: rgba(var(--sb-accent-rgb), 0.38) !important;'
       + '  color: var(--sb-accent) !important;'
       + '}'
+      /* Active Pill — Clean Outline Without Solid Yellow Icon Fill */
       + '#sidebar .navlink.active, #sidebar .navlink[aria-current="page"] {'
       + '  background: linear-gradient(90deg, rgba(var(--sb-accent-rgb), 0.2) 0%, rgba(var(--sb-accent-rgb), 0.05) 100%) !important;'
       + '  border-color: rgba(var(--sb-accent-rgb), 0.42) !important;'
@@ -705,6 +579,7 @@
       + '  color: var(--sb-accent) !important;'
       + '  stroke: var(--sb-accent) !important;'
       + '}'
+      /* LIVE & Soon Pills */
       + '#sidebar .live-badge {'
       + '  margin-left: auto;'
       + '  display: inline-flex;'
@@ -739,10 +614,11 @@
       + '  color: var(--sb-accent);'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.3);'
       + '}'
+      /* Footer Pill Row */
       + '#sidebar .sidebar-foot {'
       + '  margin: 4px 12px 12px !important;'
       + '  padding: 10px !important;'
-      + '  border-radius: 20px !important;'
+      + '  border-radius: 22px !important;'
       + '  background: linear-gradient(145deg, rgba(88, 101, 242, 0.15), rgba(var(--sb-accent-rgb), 0.07)) !important;'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.2) !important;'
       + '}'
@@ -777,54 +653,70 @@
       + '#sidebar .mk-store-link:hover {'
       + '  background: rgba(var(--sb-accent-rgb), 0.26);'
       + '}'
+
+      /* Mobile Floating Rounded Drawer */
       + '@media (max-width: 960px) {'
       + '  #sidebar .mk-rail-toggle { display: none !important; }'
       + '  #sidebar .sidebar-close { display: inline-flex !important; }'
       + '  #sidebar {'
-      + '    width: min(85vw, 312px) !important;'
-      + '    max-width: 312px !important;'
-      + '    border-radius: 0 24px 24px 0 !important;'
+      + '    top: 10px !important;'
+      + '    bottom: 10px !important;'
+      + '    left: 0 !important;'
+      + '    margin-left: 10px !important;'
+      + '    height: calc(100dvh - 20px) !important;'
+      + '    max-height: calc(100dvh - 20px) !important;'
+      + '    width: min(82vw, 296px) !important;'
+      + '    max-width: 296px !important;'
+      + '    border-radius: 30px !important;'
       + '    box-shadow: none !important;'
       + '    will-change: transform;'
       + '    transition: transform .26s cubic-bezier(.22, 1, .36, 1) !important;'
       + '  }'
-      + '  #sidebar .sidebar-head { padding: 15px 14px 11px !important; }'
-      + '  #sidebar .mk-brand-lockup { padding: 8px 12px; }'
-      + '  #sidebar .mk-brand-title { font-size: 16px; }'
-      + '  #sidebar .mk-brand-sub { font-size: 11px; }'
+      + '  #sidebar:not(.open) {'
+      + '    transform: translateX(-110%);'
+      + '  }'
+      + '  #sidebar .sidebar-head { padding: 14px 14px 8px !important; }'
       + '  #sidebar .navlink { min-height: 44px; }'
       + '  #sidebar .navgroup-toggle { min-height: 36px; }'
-      + '  #sidebar .mk-ip-pill { min-height: 40px; }'
       + '}'
+
+      /* PC Floating Rounded Container + Full Pill Rail Collapse */
       + '@media (min-width: 961px) {'
       + '  #sidebar .sidebar-close { display: none !important; }'
       + '  #sidebar .mk-rail-toggle { display: inline-flex !important; }'
-      + '  #sidebar {'
-      + '    will-change: width;'
-      + '    transition: width .2s cubic-bezier(.22, 1, .36, 1), min-width .2s cubic-bezier(.22, 1, .36, 1) !important;'
-      + '  }'
       + '  .shell {'
+      + '    padding-left: 14px;'
+      + '    gap: 14px;'
       + '    transition: grid-template-columns .2s cubic-bezier(.22, 1, .36, 1);'
+      + '  }'
+      + '  #sidebar {'
+      + '    position: sticky !important;'
+      + '    top: 76px !important;'
+      + '    height: calc(100vh - 90px) !important;'
+      + '    max-height: calc(100vh - 90px) !important;'
+      + '    margin: 0 !important;'
+      + '    border-radius: 30px !important;'
+      + '    will-change: width;'
+      + '    transition: width .2s cubic-bezier(.22, 1, .36, 1), min-width .2s cubic-bezier(.22, 1, .36, 1), border-radius .2s ease !important;'
       + '  }'
       + '  html.mk-rail-animating #sidebar * {'
       + '    transition: none !important;'
       + '  }'
       + '  html.mk-rail-collapsed .shell {'
-      + '    --sidebar-w: 68px;'
-      + '    grid-template-columns: 68px minmax(0, 1fr) !important;'
+      + '    --sidebar-w: 64px;'
+      + '    grid-template-columns: 64px minmax(0, 1fr) !important;'
       + '  }'
       + '  html.mk-rail-collapsed #sidebar {'
-      + '    width: 68px !important;'
-      + '    min-width: 68px !important;'
-      + '    flex-basis: 68px !important;'
-      + '    overflow: visible;'
+      + '    width: 64px !important;'
+      + '    min-width: 64px !important;'
+      + '    flex-basis: 64px !important;'
+      + '    border-radius: 9999px !important;'
       + '  }'
       + '  html.mk-rail-collapsed #sidebar .sidebar-head {'
       + '    justify-content: center !important;'
-      + '    padding: 12px 8px !important;'
+      + '    padding: 12px 6px 6px !important;'
       + '  }'
-      + '  html.mk-rail-collapsed #sidebar .mk-brand-lockup,'
-      + '  html.mk-rail-collapsed #sidebar .mk-sb-hub,'
+      + '  html.mk-rail-collapsed #sidebar .mk-sb-caption,'
       + '  html.mk-rail-collapsed #sidebar .navgroup-toggle,'
       + '  html.mk-rail-collapsed #sidebar .navlink > span:not(.mk-nav-ico),'
       + '  html.mk-rail-collapsed #sidebar .sidebar-foot .navgroup-title,'
@@ -832,29 +724,11 @@
       + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link span,'
       + '  html.mk-rail-collapsed #sidebar .mk-store-link { display: none !important; }'
       + '  html.mk-rail-collapsed #sidebar .mk-rail-toggle svg { transform: rotate(180deg); }'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-body { padding: 6px 8px 12px !important; gap: 4px; }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-body { padding: 4px 6px 10px !important; gap: 4px; }'
       + '  html.mk-rail-collapsed #sidebar .navgroup.is-collapsed .navgroup-items { display: flex !important; }'
       + '  html.mk-rail-collapsed #sidebar .navlink { justify-content: center; padding: 4px !important; }'
       + '  html.mk-rail-collapsed #sidebar .mk-nav-ico { width: 36px !important; height: 36px !important; }'
-      + '  html.mk-rail-collapsed #sidebar .navlink:hover::after {'
-      + '    content: attr(data-tooltip);'
-      + '    position: absolute;'
-      + '    left: calc(100% + 10px);'
-      + '    top: 50%;'
-      + '    transform: translateY(-50%);'
-      + '    padding: 5px 11px;'
-      + '    border-radius: 9999px !important;'
-      + '    background: #1b110d;'
-      + '    color: #fff6e8;'
-      + '    border: 1px solid rgba(var(--sb-accent-rgb), 0.4);'
-      + '    font-size: 12px;'
-      + '    font-weight: 700;'
-      + '    white-space: nowrap;'
-      + '    box-shadow: 0 6px 16px rgba(0,0,0,0.45);'
-      + '    z-index: 1000;'
-      + '    pointer-events: none;'
-      + '  }'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-foot { margin: 4px 8px 10px !important; padding: 6px !important; border-radius: 9999px !important; }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-foot { margin: 4px 6px 12px !important; padding: 5px !important; border-radius: 9999px !important; }'
       + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link { padding: 8px 0 !important; }'
       + '}';
     document.head.appendChild(sbStyle);
@@ -908,20 +782,6 @@
     + '  </div>'
     + '</header>';
 
-  function sidebarHub(){
-    return '<div class="mk-sb-hub">'
-      + '  <button type="button" class="mk-ip-pill" id="mkSbCopyIp" title="Click to copy play.mokoko.org">'
-      + '    <span class="mk-live-dot" aria-hidden="true"></span>'
-      + '    <span id="mkSbIpText">play.mokoko.org</span>'
-      + '  </button>'
-      + '  <div class="mk-bedrock-note" id="mkSbCopyPort" title="Click to copy Bedrock port">Bedrock Port: 18475</div>'
-      + '  <div class="mk-quick-dock">'
-      + '    <a class="mk-dock-pill" href="' + ROOT + 'getting-started/joining">' + icon('<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>') + '<span>Join</span></a>'
-      + '    <a class="mk-dock-pill" href="' + ROOT + 'community/ranks">' + icon('<path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/>') + '<span>Ranks</span></a>'
-      + '  </div>'
-      + '</div>';
-  }
-
   function sidebarInner(){
     var chev = '<svg class="navgroup-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     return NAV.map(function(g){
@@ -935,7 +795,7 @@
         var badge = it.live
           ? '<span class="live-badge">Live</span>'
           : (it.soon ? '<span class="soon-badge">Soon</span>' : '');
-        return '<a class="navlink' + (isCurrent ? ' active' : '') + '" href="'+href+'" data-tooltip="'+it.label+'"' + (isCurrent ? ' aria-current="page"' : '') + '>'
+        return '<a class="navlink' + (isCurrent ? ' active' : '') + '" href="'+href+'" title="'+it.label+'"' + (isCurrent ? ' aria-current="page"' : '') + '>'
           + '<span class="mk-nav-ico">'+icon(it.icon)+'</span>'
           + '<span>'+it.label+'</span>'
           + badge
@@ -966,12 +826,7 @@
   var SIDEBAR_HTML = ''
     + '<nav class="sidebar" id="sidebar" aria-label="Wiki navigation">'
     + '  <div class="sidebar-head">'
-    + '    <a class="mk-brand-lockup" href="' + ROOT + '">'
-    + '      <span class="mk-brand-meta">'
-    + '        <span class="mk-brand-title"><span>Mokoko!</span> Community</span>'
-    + '        <span class="mk-brand-sub">Chill Survival · Server Wiki</span>'
-    + '      </span>'
-    + '    </a>'
+    + '    <span class="mk-sb-caption">Navigation</span>'
     + '    <button class="mk-rail-toggle" id="mkRailToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">'
     + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
     + '    </button>'
@@ -979,7 +834,6 @@
     + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
     + '    </button>'
     + '  </div>'
-    +      sidebarHub()
     + '  <div class="sidebar-body" id="mkSidebarBody">' + sidebarInner() + '</div>'
     +      sidebarFooter()
     + '</nav>';
@@ -993,43 +847,7 @@
   if(sidebarSlot) sidebarSlot.outerHTML = SIDEBAR_HTML;
   if(backdropSlot) backdropSlot.remove();
 
-  // ---- Copy IP & Bedrock Port Helpers ----
-  function copyToClipboard(text, onDone){
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(onDone);
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); onDone(); } catch (e) {}
-      ta.remove();
-    }
-  }
-
-  var copyIpBtn = document.getElementById('mkSbCopyIp');
-  var copyIpText = document.getElementById('mkSbIpText');
-  if (copyIpBtn && copyIpText) {
-    copyIpBtn.addEventListener('click', function(){
-      copyToClipboard('play.mokoko.org', function(){
-        copyIpText.textContent = 'Copied IP!';
-        setTimeout(function(){ copyIpText.textContent = 'play.mokoko.org'; }, 1600);
-      });
-    });
-  }
-
-  var copyPortBtn = document.getElementById('mkSbCopyPort');
-  if (copyPortBtn) {
-    copyPortBtn.addEventListener('click', function(){
-      copyToClipboard('18475', function(){
-        copyPortBtn.textContent = 'Copied Port: 18475!';
-        setTimeout(function(){ copyPortBtn.textContent = 'Bedrock Port: 18475'; }, 1600);
-      });
-    });
-  }
-
-  // ---- Desktop Smooth Circular Icon-Rail Collapse Toggle ----
+  // ---- Desktop Smooth Pill-Rail Collapse Toggle ----
   var railToggle = document.getElementById('mkRailToggle');
   var railAnimTimer = null;
   if (railToggle) {
@@ -1165,7 +983,6 @@
     sectionNavSlot.appendChild(jumpbar);
     document.body.classList.add('has-section-nav');
   } else if (topbar && sectionNavSlot) {
-    // Auto-build scroll-synced topic pills for pages without a .mk-jumpbar
     var mainEl = document.querySelector('main');
     if (mainEl) {
       var rawHeadings = Array.prototype.slice.call(mainEl.querySelectorAll('section[id] > h2, section[id] > h3, h2'));
@@ -1220,7 +1037,6 @@
     }
   }
 
-  // Keep active section pill centered in the top bar & highlight first section at page top
   if (sectionNavSlot && document.body.classList.contains('has-section-nav')) {
     var slotNav = sectionNavSlot.querySelector('nav');
     var slotLinks = slotNav ? Array.prototype.slice.call(slotNav.querySelectorAll('a')) : [];
