@@ -59,14 +59,13 @@
     document.documentElement.classList.add('mk-rail-collapsed');
   }
 
-  // ---- Circle & Pill Sidebar UI (Smooth 60fps Sliding + Clean Header) ----
+  // ---- Circle & Pill Sidebar UI (No Logo, No Vote Button, Smooth 60fps Slide) ----
   if (!document.getElementById('mk-sidebar-upgrade-css')) {
     var sbStyle = document.createElement('style');
     sbStyle.id = 'mk-sidebar-upgrade-css';
     sbStyle.textContent = ''
       + '#sidebar {'
       + '  --sb-accent: #f2b857;'
-      + '  --sb-accent-2: #e0636b;'
       + '  --sb-accent-rgb: 242, 184, 87;'
       + '  --sb-live: #7dbf8a;'
       + '  --sb-live-rgb: 125, 191, 138;'
@@ -86,7 +85,6 @@
       + '}'
       + '[data-theme="frost"] #sidebar {'
       + '  --sb-accent: #7dd3fc;'
-      + '  --sb-accent-2: #38bdf8;'
       + '  --sb-accent-rgb: 125, 211, 252;'
       + '  --sb-live: #34d399;'
       + '  --sb-live-rgb: 52, 211, 153;'
@@ -99,7 +97,6 @@
       + '}'
       + '[data-theme="light"] #sidebar {'
       + '  --sb-accent: #b56c12;'
-      + '  --sb-accent-2: #a8323e;'
       + '  --sb-accent-rgb: 181, 108, 18;'
       + '  --sb-live: #2b6a3d;'
       + '  --sb-live-rgb: 43, 106, 61;'
@@ -117,7 +114,12 @@
       + '  transition: opacity .2s ease !important;'
       + '  will-change: opacity;'
       + '}'
-      /* Clean Brand Header (No M Logo, Zero Overlap) */
+      /* Ensure no logo circle ever renders */
+      + '#sidebar .mk-brand-circle, #sidebar .mk-brand-lockup::before, #sidebar .mk-brand-lockup::after {'
+      + '  display: none !important;'
+      + '  content: none !important;'
+      + '}'
+      /* Clean Brand Header */
       + '#sidebar .sidebar-head {'
       + '  padding: 14px 14px 10px !important;'
       + '  border-bottom: none !important;'
@@ -183,7 +185,7 @@
       + '  color: var(--sb-accent) !important;'
       + '}'
       + '#sidebar .mk-rail-toggle svg, #sidebar .sidebar-close svg { width: 14px; height: 14px; transition: transform .18s ease; }'
-      /* Server IP Pill + Bedrock Port Caption + 2-Pill Quick Dock (Join & Ranks) */
+      /* Server IP Pill + Bedrock Port Caption + 2-Pill Quick Dock (Join & Ranks Only) */
       + '#sidebar .mk-sb-hub {'
       + '  padding: 2px 12px 12px;'
       + '  display: flex;'
@@ -248,8 +250,8 @@
       + '}'
       + '#sidebar .mk-bedrock-note:hover { color: var(--sb-accent); }'
       + '#sidebar .mk-quick-dock {'
-      + '  display: grid;'
-      + '  grid-template-columns: repeat(2, 1fr);'
+      + '  display: grid !important;'
+      + '  grid-template-columns: repeat(2, 1fr) !important;'
       + '  gap: 7px;'
       + '}'
       + '#sidebar .mk-dock-pill {'
@@ -374,7 +376,7 @@
       + '  border-color: rgba(var(--sb-accent-rgb), 0.38) !important;'
       + '  color: var(--sb-accent) !important;'
       + '}'
-      /* Active Pill — Subtle Accent Border & Text Without Solid Yellow Icon Fill */
+      /* Active Pill — Clean Outline Without Solid Yellow Icon Fill */
       + '#sidebar .navlink.active, #sidebar .navlink[aria-current="page"] {'
       + '  background: linear-gradient(90deg, rgba(var(--sb-accent-rgb), 0.2) 0%, rgba(var(--sb-accent-rgb), 0.05) 100%) !important;'
       + '  border-color: rgba(var(--sb-accent-rgb), 0.42) !important;'
