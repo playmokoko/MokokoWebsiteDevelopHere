@@ -59,7 +59,7 @@
     document.documentElement.classList.add('mk-rail-collapsed');
   }
 
-  // ---- Circle & Pill Sidebar UI (No Logo, No Vote Button, Smooth 60fps Slide) ----
+  // ---- Circle & Pill Sidebar UI (Ultra-Smooth GPU Slide on Mobile & PC) ----
   if (!document.getElementById('mk-sidebar-upgrade-css')) {
     var sbStyle = document.createElement('style');
     sbStyle.id = 'mk-sidebar-upgrade-css';
@@ -76,10 +76,10 @@
       + '  --sb-text-hi: #fff6e8;'
       + '  --sb-muted: #9b8670;'
       + '  background: var(--sb-bg) !important;'
-      + '  border-right: 1px solid rgba(var(--sb-accent-rgb), 0.2) !important;'
+      + '  border-right: 1px solid rgba(var(--sb-accent-rgb), 0.22) !important;'
       + '  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.42) !important;'
       + '  padding-bottom: env(safe-area-inset-bottom, 0px);'
-      + '  contain: layout style;'
+      + '  contain: layout paint;'
       + '  backface-visibility: hidden;'
       + '  -webkit-backface-visibility: hidden;'
       + '}'
@@ -111,8 +111,20 @@
       + '#sidebarBackdrop {'
       + '  backdrop-filter: none !important;'
       + '  -webkit-backdrop-filter: none !important;'
-      + '  transition: opacity .2s ease !important;'
+      + '  transition: opacity .22s ease !important;'
       + '  will-change: opacity;'
+      + '}'
+      /* Pause heavy background effects during slide so phone GPU runs at full 60/120fps */
+      + 'html.mk-sb-sliding #snow-canvas {'
+      + '  visibility: hidden !important;'
+      + '}'
+      + 'html.mk-sb-sliding .topbar, html.mk-sb-sliding .mk-jumpbar,'
+      + 'body.sidebar-open .topbar, body.sidebar-open .mk-jumpbar {'
+      + '  backdrop-filter: none !important;'
+      + '  -webkit-backdrop-filter: none !important;'
+      + '}'
+      + 'html.mk-sb-sliding #sidebar * {'
+      + '  transition: none !important;'
       + '}'
       /* Ensure no logo circle ever renders */
       + '#sidebar .mk-brand-circle, #sidebar .mk-brand-lockup::before, #sidebar .mk-brand-lockup::after {'
@@ -225,7 +237,6 @@
       + '  height: 8px;'
       + '  border-radius: 50% !important;'
       + '  background: var(--sb-live);'
-      + '  box-shadow: 0 0 8px var(--sb-live);'
       + '  flex-shrink: 0;'
       + '}'
       + '#sidebar .mk-ip-players {'
@@ -447,10 +458,7 @@
       + '  border-radius: 9999px !important;'
       + '  padding: 8px 12px !important;'
       + '  font-size: 12.5px !important;'
-      + '  transition: background .16s ease, box-shadow .16s ease !important;'
-      + '}'
-      + '#sidebar .sidebar-discord-link:hover {'
-      + '  box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);'
+      + '  transition: background .16s ease !important;'
       + '}'
       + '#sidebar .mk-store-link {'
       + '  display: inline-flex;'
@@ -470,7 +478,7 @@
       + '#sidebar .mk-store-link:hover {'
       + '  background: rgba(var(--sb-accent-rgb), 0.26);'
       + '}'
-      /* Mobile Drawer Styling (Smooth 60fps GPU Slide) */
+      /* Mobile Drawer Styling (120fps Hardware-Composited Transform Only) */
       + '@media (max-width: 960px) {'
       + '  #sidebar .mk-rail-toggle { display: none !important; }'
       + '  #sidebar .sidebar-close { display: inline-flex !important; }'
@@ -478,8 +486,9 @@
       + '    width: min(85vw, 312px) !important;'
       + '    max-width: 312px !important;'
       + '    border-radius: 0 24px 24px 0 !important;'
+      + '    box-shadow: none !important;'
       + '    will-change: transform;'
-      + '    transition: transform .24s cubic-bezier(.22, 1, .36, 1) !important;'
+      + '    transition: transform .26s cubic-bezier(.22, 1, .36, 1) !important;'
       + '  }'
       + '  #sidebar .sidebar-head { padding: 16px 14px 12px !important; }'
       + '  #sidebar .navlink { min-height: 44px; }'
@@ -759,9 +768,25 @@
     });
   });
 
-  // ---- Mobile Swipe-to-Close & Auto-Center Active Page ----
+  // ---- Mobile GPU-Boosted Slide & Swipe-to-Close ----
   var sidebarEl = document.getElementById('sidebar');
   var sidebarBody = document.getElementById('mkSidebarBody');
+  var slideTimer = null;
+
+  function boostMobileSlide(){
+    if (window.innerWidth >= 961) return;
+    var rootEl = document.documentElement;
+    rootEl.classList.add('mk-sb-sliding');
+    clearTimeout(slideTimer);
+    slideTimer = setTimeout(function(){
+      rootEl.classList.remove('mk-sb-sliding');
+    }, 300);
+  }
+
+  var menuBtn = document.getElementById('menuBtn');
+  var closeBtnEl = document.getElementById('sidebarClose');
+  if (menuBtn) menuBtn.addEventListener('click', boostMobileSlide, { passive: true });
+  if (closeBtnEl) closeBtnEl.addEventListener('click', boostMobileSlide, { passive: true });
 
   function centerActiveLink(){
     if (!sidebarBody) return;
@@ -786,6 +811,7 @@
       var dx = e.changedTouches[0].clientX - touchStartX;
       var dy = e.changedTouches[0].clientY - touchStartY;
       if (dx < -55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        boostMobileSlide();
         var closeBtn = document.getElementById('sidebarClose');
         if (closeBtn) closeBtn.click();
       }
