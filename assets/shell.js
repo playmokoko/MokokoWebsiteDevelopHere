@@ -60,7 +60,7 @@
     document.documentElement.classList.add('mk-rail-collapsed');
   }
 
-  // ---- Rounded / Pill Sidebar & Top Bar Styles (PC + Mobile) ----
+  // ---- Rounded / Pill Sidebar & Top Bar Styles (PC + Mobile Scroll Fixed) ----
   if (!document.getElementById('mk-sidebar-upgrade-css')) {
     var sbStyle = document.createElement('style');
     sbStyle.id = 'mk-sidebar-upgrade-css';
@@ -345,6 +345,7 @@
       + '  color: var(--sb-muted);'
       + '}'
       + '@media (max-width: 960px) {'
+      + '  html.has-section-nav, body.has-section-nav { scroll-padding-top: 112px; }'
       + '  header.topbar {'
       + '    padding-left: 8px !important;'
       + '    padding-right: 8px !important;'
@@ -386,13 +387,14 @@
       /* ================= FLOATING ROUNDED / PILL SIDEBAR (PC & MOBILE) ================= */
       + '#sidebar {'
       + '  --sb-bg: linear-gradient(180deg, #1b110d 0%, #120b09 100%);'
+      + '  display: flex !important;'
+      + '  flex-direction: column !important;'
       + '  background: var(--sb-bg) !important;'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.24) !important;'
       + '  border-radius: 32px !important;'
       + '  overflow: hidden !important;'
       + '  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65) !important;'
       + '  padding-bottom: env(safe-area-inset-bottom, 0px);'
-      + '  contain: layout paint;'
       + '  backface-visibility: hidden;'
       + '  -webkit-backface-visibility: hidden;'
       + '}'
@@ -422,6 +424,7 @@
       + '}'
       /* Minimal Top Control Strip */
       + '#sidebar .sidebar-head {'
+      + '  flex-shrink: 0 !important;'
       + '  padding: 12px 14px 6px !important;'
       + '  border-bottom: none !important;'
       + '  display: flex !important;'
@@ -459,29 +462,33 @@
       + '  color: var(--sb-accent) !important;'
       + '}'
       + '#sidebar .mk-rail-toggle svg, #sidebar .sidebar-close svg { width: 14px; height: 14px; transition: transform .18s ease; }'
-      /* Scrollable Navigation Area */
+      /* Scrollable Navigation Area (flex: 1 1 0% + min-height: 0 enables mouse wheel scroll) */
       + '#sidebar .sidebar-body {'
+      + '  flex: 1 1 0% !important;'
+      + '  min-height: 0 !important;'
+      + '  max-height: none !important;'
       + '  padding: 6px 10px 16px !important;'
-      + '  display: flex;'
-      + '  flex-direction: column;'
+      + '  display: flex !important;'
+      + '  flex-direction: column !important;'
       + '  gap: 10px;'
       + '  overflow-y: auto !important;'
       + '  overflow-x: hidden !important;'
       + '  touch-action: pan-y;'
       + '  overscroll-behavior: contain;'
+      + '  -webkit-overflow-scrolling: touch;'
       + '  scrollbar-width: thin;'
-      + '  scrollbar-color: rgba(var(--sb-accent-rgb), 0.3) transparent;'
+      + '  scrollbar-color: rgba(var(--sb-accent-rgb), 0.32) transparent;'
       + '}'
       + '#sidebar .sidebar-body::-webkit-scrollbar { width: 4px; }'
       + '#sidebar .sidebar-body::-webkit-scrollbar-track { background: transparent; }'
       + '#sidebar .sidebar-body::-webkit-scrollbar-thumb {'
-      + '  background: rgba(var(--sb-accent-rgb), 0.28);'
+      + '  background: rgba(var(--sb-accent-rgb), 0.3);'
       + '  border-radius: 9999px;'
       + '}'
       + '#sidebar .sidebar-body::-webkit-scrollbar-thumb:hover {'
       + '  background: rgba(var(--sb-accent-rgb), 0.55);'
       + '}'
-      + '#sidebar .navgroup { margin: 0 !important; }'
+      + '#sidebar .navgroup { margin: 0 !important; flex-shrink: 0; }'
       + '#sidebar .navgroup-toggle {'
       + '  width: 100%;'
       + '  display: flex;'
@@ -616,6 +623,7 @@
       + '}'
       /* Footer Pill Row */
       + '#sidebar .sidebar-foot {'
+      + '  flex-shrink: 0 !important;'
       + '  margin: 4px 12px 12px !important;'
       + '  padding: 10px !important;'
       + '  border-radius: 22px !important;'
@@ -669,11 +677,14 @@
       + '    max-width: 296px !important;'
       + '    border-radius: 30px !important;'
       + '    box-shadow: none !important;'
+      + '    transform: translateX(calc(-100% - 24px));'
       + '    will-change: transform;'
       + '    transition: transform .26s cubic-bezier(.22, 1, .36, 1) !important;'
       + '  }'
-      + '  #sidebar:not(.open) {'
-      + '    transform: translateX(-110%);'
+      + '  #sidebar.open,'
+      + '  body.sidebar-open #sidebar,'
+      + '  #sidebar[aria-hidden="false"] {'
+      + '    transform: translateX(0) !important;'
       + '  }'
       + '  #sidebar .sidebar-head { padding: 14px 14px 8px !important; }'
       + '  #sidebar .navlink { min-height: 44px; }'
@@ -695,7 +706,7 @@
       + '    height: calc(100vh - 90px) !important;'
       + '    max-height: calc(100vh - 90px) !important;'
       + '    margin: 0 !important;'
-      + '    border-radius: 30px !important;'
+      + '    border-radius: 32px !important;'
       + '    will-change: width;'
       + '    transition: width .2s cubic-bezier(.22, 1, .36, 1), min-width .2s cubic-bezier(.22, 1, .36, 1), border-radius .2s ease !important;'
       + '  }'
@@ -724,12 +735,18 @@
       + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link span,'
       + '  html.mk-rail-collapsed #sidebar .mk-store-link { display: none !important; }'
       + '  html.mk-rail-collapsed #sidebar .mk-rail-toggle svg { transform: rotate(180deg); }'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-body { padding: 4px 6px 10px !important; gap: 4px; }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-body {'
+      + '    padding: 4px 6px 10px !important;'
+      + '    gap: 4px;'
+      + '    scrollbar-width: none;'
+      + '  }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-body::-webkit-scrollbar { display: none; }'
       + '  html.mk-rail-collapsed #sidebar .navgroup.is-collapsed .navgroup-items { display: flex !important; }'
       + '  html.mk-rail-collapsed #sidebar .navlink { justify-content: center; padding: 4px !important; }'
       + '  html.mk-rail-collapsed #sidebar .mk-nav-ico { width: 36px !important; height: 36px !important; }'
       + '  html.mk-rail-collapsed #sidebar .sidebar-foot { margin: 4px 6px 12px !important; padding: 5px !important; border-radius: 9999px !important; }'
-      + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link { padding: 8px 0 !important; }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link { padding: 8px 0 !important; justify-content: center; }'
+      + '  html.mk-rail-collapsed #sidebar .sidebar-discord-link svg { margin: 0 auto; }'
       + '}';
     document.head.appendChild(sbStyle);
   }
@@ -758,7 +775,7 @@
     + '    <span class="brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
     + '  </a>'
     + '  <nav class="home-nav" aria-label="Main sections">'
-    + '    <a href="#explore">Explore</a>'
+    + '    <a href="' + ROOT + '#explore">Explore</a>'
     + '    <a href="' + ROOT + 'getting-started/joining">Join</a>'
     + '    <a href="' + ROOT + 'gameplay/survival">Gameplay</a>'
     + '    <a href="' + ROOT + 'fishing">Fishing</a>'
@@ -982,12 +999,13 @@
     }
     sectionNavSlot.appendChild(jumpbar);
     document.body.classList.add('has-section-nav');
+    document.documentElement.classList.add('has-section-nav');
   } else if (topbar && sectionNavSlot) {
     var mainEl = document.querySelector('main');
     if (mainEl) {
       var rawHeadings = Array.prototype.slice.call(mainEl.querySelectorAll('section[id] > h2, section[id] > h3, h2'));
       var headings = rawHeadings.filter(function(h){
-        if (h.closest('.mk-jumpbar') || h.classList.contains('sr-only')) return false;
+        if (h.closest('.mk-jumpbar, aside, .pagenav, .doc-footer') || h.classList.contains('sr-only')) return false;
         var txt = (h.textContent || '').trim();
         return txt.length >= 2 && txt.length <= 42;
       });
@@ -1013,6 +1031,7 @@
         autoJump.appendChild(autoNav);
         sectionNavSlot.appendChild(autoJump);
         document.body.classList.add('has-section-nav');
+        document.documentElement.classList.add('has-section-nav');
 
         var syncAutoNav = function(){
           var offset = (topbar ? topbar.getBoundingClientRect().bottom : 70) + 28;
