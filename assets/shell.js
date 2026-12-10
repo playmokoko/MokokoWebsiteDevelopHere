@@ -60,7 +60,7 @@
     document.documentElement.classList.add('mk-rail-collapsed');
   }
 
-  // ---- Upgraded Top Bar + Circle & Pill Sidebar UI ----
+  // ---- Top Bar (Scroll-Synced Section Pills) + Circle & Pill Sidebar UI ----
   if (!document.getElementById('mk-sidebar-upgrade-css')) {
     var sbStyle = document.createElement('style');
     sbStyle.id = 'mk-sidebar-upgrade-css';
@@ -76,7 +76,7 @@
       + '  --sb-text: #e2d2bb;'
       + '  --sb-text-hi: #fff6e8;'
       + '  --sb-muted: #a69078;'
-      + '  --tb-bg: rgba(28, 18, 14, 0.88);'
+      + '  --tb-bg: rgba(28, 18, 14, 0.92);'
       + '}'
       + '[data-theme="frost"] {'
       + '  --sb-accent: #7dd3fc;'
@@ -89,7 +89,7 @@
       + '  --sb-text: #cbd5e1;'
       + '  --sb-text-hi: #f8fafc;'
       + '  --sb-muted: #84adc9;'
-      + '  --tb-bg: rgba(10, 23, 36, 0.88);'
+      + '  --tb-bg: rgba(10, 23, 36, 0.92);'
       + '}'
       + '[data-theme="light"] {'
       + '  --sb-accent: #b56c12;'
@@ -102,7 +102,7 @@
       + '  --sb-text: #4a3525;'
       + '  --sb-text-hi: #1f140d;'
       + '  --sb-muted: #7a5f49;'
-      + '  --tb-bg: rgba(251, 244, 233, 0.92);'
+      + '  --tb-bg: rgba(251, 244, 233, 0.95);'
       + '}'
 
       /* ================= TOP MAIN BAR UPGRADE ================= */
@@ -115,7 +115,7 @@
       + '  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 244, 226, 0.08) !important;'
       + '  padding-left: 16px !important;'
       + '  padding-right: 10px !important;'
-      + '  gap: 8px !important;'
+      + '  gap: 10px !important;'
       + '  contain: layout style;'
       + '}'
       + '[data-theme="light"] header.topbar {'
@@ -127,6 +127,7 @@
       + '  text-decoration: none;'
       + '  padding: 4px 6px;'
       + '  border-radius: 9999px;'
+      + '  flex-shrink: 0;'
       + '  transition: opacity .16s ease;'
       + '}'
       + 'header.topbar .brand:hover { opacity: 0.92; }'
@@ -135,6 +136,7 @@
       + '  font-weight: 800;'
       + '  letter-spacing: -0.01em;'
       + '  color: var(--sb-text-hi) !important;'
+      + '  white-space: nowrap;'
       + '}'
       + 'header.topbar .brand-hl {'
       + '  background: linear-gradient(115deg, var(--sb-accent) 0%, var(--sb-accent-2) 100%);'
@@ -143,11 +145,15 @@
       + '  -webkit-text-fill-color: transparent;'
       + '  color: var(--sb-accent) !important;'
       + '}'
-      /* Pill Quick Links in Top Bar */
+      /* Fallback links (only shown if a page has no section headings) */
       + 'header.topbar .home-nav {'
       + '  display: flex;'
       + '  align-items: center;'
       + '  gap: 4px !important;'
+      + '  margin-left: auto;'
+      + '}'
+      + 'body.has-section-nav header.topbar .home-nav {'
+      + '  display: none !important;'
       + '}'
       + 'header.topbar .home-nav a {'
       + '  padding: 6px 12px !important;'
@@ -164,13 +170,24 @@
       + '  border-color: rgba(var(--sb-accent-rgb), 0.25) !important;'
       + '  color: var(--sb-text-hi) !important;'
       + '}'
-      + 'header.topbar .home-nav a.is-active {'
-      + '  background: linear-gradient(90deg, rgba(var(--sb-accent-rgb), 0.22) 0%, rgba(var(--sb-accent-rgb), 0.08) 100%) !important;'
-      + '  border-color: rgba(var(--sb-accent-rgb), 0.42) !important;'
-      + '  color: var(--sb-accent) !important;'
+      /* Scroll-Synced Section Topic Pills in Top Bar */
+      + 'header.topbar .section-nav-slot {'
+      + '  display: none !important;'
+      + '  flex: 1;'
+      + '  min-width: 0;'
+      + '  align-items: center;'
+      + '  justify-content: flex-end;'
+      + '  overflow: hidden;'
       + '}'
-      /* Docked Inner-Page Jumpbar Seamless Integration */
+      + 'body.has-section-nav header.topbar .section-nav-slot {'
+      + '  display: flex !important;'
+      + '}'
       + 'header.topbar .section-nav-slot .mk-jumpbar {'
+      + '  display: flex !important;'
+      + '  align-items: center;'
+      + '  justify-content: flex-end;'
+      + '  width: 100%;'
+      + '  min-width: 0;'
       + '  background: transparent !important;'
       + '  border: none !important;'
       + '  box-shadow: none !important;'
@@ -178,15 +195,61 @@
       + '  -webkit-backdrop-filter: none !important;'
       + '  margin: 0 !important;'
       + '  padding: 0 !important;'
+      + '  position: static !important;'
       + '}'
-      + 'header.topbar .section-nav-slot .nav-link {'
+      + 'header.topbar .section-nav-slot nav {'
+      + '  display: flex !important;'
+      + '  align-items: center;'
+      + '  gap: 4px;'
+      + '  max-width: 100%;'
+      + '  overflow-x: auto;'
+      + '  scrollbar-width: none;'
+      + '  -ms-overflow-style: none;'
+      + '  padding: 2px 2px;'
+      + '}'
+      + 'header.topbar .section-nav-slot nav::-webkit-scrollbar {'
+      + '  display: none;'
+      + '}'
+      + 'header.topbar .section-nav-slot a {'
+      + '  display: inline-flex !important;'
+      + '  align-items: center;'
+      + '  gap: 5px;'
+      + '  padding: 5px 11px !important;'
       + '  border-radius: 9999px !important;'
+      + '  font-size: 12.5px !important;'
+      + '  font-weight: 700 !important;'
+      + '  line-height: 1.2 !important;'
+      + '  white-space: nowrap !important;'
+      + '  text-decoration: none !important;'
+      + '  color: var(--sb-text) !important;'
+      + '  border: 1px solid transparent !important;'
+      + '  background: transparent !important;'
+      + '  box-shadow: none !important;'
+      + '  flex-shrink: 0;'
+      + '  transition: background .16s ease, color .16s ease, border-color .16s ease !important;'
+      + '}'
+      + 'header.topbar .section-nav-slot a::after {'
+      + '  display: none !important;'
+      + '}'
+      + 'header.topbar .section-nav-slot a:hover {'
+      + '  background: rgba(var(--sb-accent-rgb), 0.12) !important;'
+      + '  border-color: rgba(var(--sb-accent-rgb), 0.25) !important;'
+      + '  color: var(--sb-text-hi) !important;'
+      + '}'
+      + 'header.topbar .section-nav-slot a.active,'
+      + 'header.topbar .section-nav-slot a[aria-current="location"],'
+      + 'header.topbar .section-nav-slot a[aria-current="page"],'
+      + 'header.topbar .section-nav-slot a[aria-current="true"] {'
+      + '  background: linear-gradient(90deg, rgba(var(--sb-accent-rgb), 0.24) 0%, rgba(var(--sb-accent-rgb), 0.08) 100%) !important;'
+      + '  border-color: rgba(var(--sb-accent-rgb), 0.48) !important;'
+      + '  color: var(--sb-accent) !important;'
       + '}'
       /* Right Control Capsules & Circles */
       + 'header.topbar .topbar-right {'
       + '  display: flex;'
       + '  align-items: center;'
       + '  gap: 6px !important;'
+      + '  flex-shrink: 0;'
       + '}'
       + 'header.topbar #snow-toggle,'
       + 'header.topbar #globalSnowToggle {'
@@ -285,14 +348,15 @@
       + '  font-size: 11px;'
       + '  color: var(--sb-muted);'
       + '}'
-      /* Compact Mobile Top Bar */
+      /* Mobile Top Bar + Synced Section Strip Under Top Bar */
       + '@media (max-width: 960px) {'
       + '  header.topbar {'
       + '    padding-left: 8px !important;'
       + '    padding-right: 8px !important;'
       + '    gap: 6px !important;'
+      + '    justify-content: space-between !important;'
       + '  }'
-      + '  header.topbar .brand { padding: 2px 4px; }'
+      + '  header.topbar .brand { padding: 2px 4px; margin-right: auto; }'
       + '  header.topbar .brand-name { font-size: 14.5px !important; }'
       + '  header.topbar #snow-toggle,'
       + '  header.topbar #globalSnowToggle {'
@@ -304,6 +368,23 @@
       + '  header.topbar #snow-toggle-label,'
       + '  header.topbar .global-snow-label {'
       + '    display: none !important;'
+      + '  }'
+      + '  body.has-section-nav header.topbar .section-nav-slot {'
+      + '    position: fixed;'
+      + '    top: 64px;'
+      + '    left: 12px;'
+      + '    right: 12px;'
+      + '    height: 36px;'
+      + '    padding: 0 6px;'
+      + '    border-radius: 9999px;'
+      + '    background: var(--tb-bg);'
+      + '    border: 1px solid rgba(var(--sb-accent-rgb), 0.22);'
+      + '    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);'
+      + '    justify-content: flex-start;'
+      + '    z-index: 24;'
+      + '  }'
+      + '  body.has-section-nav header.topbar .section-nav-slot .mk-jumpbar {'
+      + '    justify-content: flex-start;'
       + '  }'
       + '}'
 
@@ -783,20 +864,6 @@
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   }
 
-  function homeNavHtml(){
-    var topItems = [
-      { href: '#explore', label: 'Explore', match: null },
-      { href: ROOT + 'getting-started/joining', label: 'Join', match: '/getting-started' },
-      { href: ROOT + 'gameplay/survival', label: 'Gameplay', match: '/gameplay' },
-      { href: ROOT + 'fishing', label: 'Fishing', match: '/fishing' },
-      { href: ROOT + 'community/ranks', label: 'Ranks', match: '/community' }
-    ];
-    return topItems.map(function(item){
-      var active = item.match && (currentPath.indexOf(item.match) !== -1 || (item.match === '/gameplay' && currentPath.indexOf('/rankup') !== -1));
-      return '<a href="' + item.href + '"' + (active ? ' class="is-active"' : '') + '>' + item.label + '</a>';
-    }).join('');
-  }
-
   function dropdownLinksHtml(){
     return DROPDOWN_LINKS.map(function(l){
       var ico = l.icon ? icon(l.icon) : '';
@@ -816,7 +883,13 @@
     + '  <a class="brand" href="' + ROOT + '">'
     + '    <span class="brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
     + '  </a>'
-    + '  <nav class="home-nav" aria-label="Main sections">' + homeNavHtml() + '</nav>'
+    + '  <nav class="home-nav" aria-label="Main sections">'
+    + '    <a href="#explore">Explore</a>'
+    + '    <a href="' + ROOT + 'getting-started/joining">Join</a>'
+    + '    <a href="' + ROOT + 'gameplay/survival">Gameplay</a>'
+    + '    <a href="' + ROOT + 'fishing">Fishing</a>'
+    + '    <a href="' + ROOT + 'community/ranks">Ranks</a>'
+    + '  </nav>'
     + '  <div class="section-nav-slot" id="sectionNavSlot"></div>'
     + '  <div class="topbar-right">'
     + '    <button class="icon-btn global-snow-toggle" id="globalSnowToggle" type="button" aria-pressed="false" aria-label="Turn snowfall on" title="Snowfall: off" hidden>'
@@ -1041,6 +1114,7 @@
     }, { passive: true });
   }
 
+  // ---- Dock & Sync Page Sections in Top Main Bar ----
   var topbar = document.querySelector('.topbar');
   var sectionNavSlot = document.getElementById('sectionNavSlot');
   var jumpbar = document.querySelector('main .mk-jumpbar');
@@ -1090,7 +1164,88 @@
     }
     sectionNavSlot.appendChild(jumpbar);
     document.body.classList.add('has-section-nav');
+  } else if (topbar && sectionNavSlot) {
+    // Auto-build scroll-synced topic pills for pages without a .mk-jumpbar
+    var mainEl = document.querySelector('main');
+    if (mainEl) {
+      var rawHeadings = Array.prototype.slice.call(mainEl.querySelectorAll('section[id] > h2, section[id] > h3, h2'));
+      var headings = rawHeadings.filter(function(h){
+        if (h.closest('.mk-jumpbar') || h.classList.contains('sr-only')) return false;
+        var txt = (h.textContent || '').trim();
+        return txt.length >= 2 && txt.length <= 42;
+      });
+      if (headings.length >= 2) {
+        var autoJump = document.createElement('div');
+        autoJump.className = 'mk-jumpbar';
+        var autoNav = document.createElement('nav');
+        autoNav.setAttribute('aria-label', 'Page sections');
+        var pairs = [];
+        headings.forEach(function(h, idx){
+          var sec = h.closest('section[id]');
+          var targetEl = sec || h;
+          if (!targetEl.id) {
+            var slug = (h.textContent || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            targetEl.id = (slug || 'section') + '-' + idx;
+          }
+          var a = document.createElement('a');
+          a.href = '#' + targetEl.id;
+          a.textContent = (h.textContent || '').trim();
+          autoNav.appendChild(a);
+          pairs.push({ link: a, target: targetEl });
+        });
+        autoJump.appendChild(autoNav);
+        sectionNavSlot.appendChild(autoJump);
+        document.body.classList.add('has-section-nav');
+
+        var syncAutoNav = function(){
+          var offset = (topbar ? topbar.getBoundingClientRect().bottom : 70) + 28;
+          var activeIdx = 0;
+          for (var i = 0; i < pairs.length; i++) {
+            if (pairs[i].target.getBoundingClientRect().top <= offset) activeIdx = i;
+          }
+          if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24)) {
+            activeIdx = pairs.length - 1;
+          }
+          pairs.forEach(function(p, idx){
+            var on = idx === activeIdx;
+            p.link.classList.toggle('active', on);
+            if (on) p.link.setAttribute('aria-current', 'location');
+            else p.link.removeAttribute('aria-current');
+          });
+        };
+        window.addEventListener('scroll', syncAutoNav, { passive: true });
+        window.addEventListener('resize', syncAutoNav, { passive: true });
+        syncAutoNav();
+      }
+    }
   }
+
+  // Keep active section pill centered in the top bar & highlight first section at page top
+  if (sectionNavSlot && document.body.classList.contains('has-section-nav')) {
+    var slotNav = sectionNavSlot.querySelector('nav');
+    var slotLinks = slotNav ? Array.prototype.slice.call(slotNav.querySelectorAll('a')) : [];
+    var centerActiveSlotPill = function(){
+      if (!slotNav) return;
+      var activeLink = slotNav.querySelector('a.active, a[aria-current="location"], a[aria-current="page"]');
+      if (!activeLink && slotLinks.length && window.scrollY < 100) {
+        slotLinks[0].classList.add('active');
+        activeLink = slotLinks[0];
+      }
+      if (activeLink && slotNav.scrollWidth > slotNav.clientWidth) {
+        var left = activeLink.offsetLeft - (slotNav.clientWidth - activeLink.offsetWidth) / 2;
+        slotNav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+    };
+    if (slotNav) {
+      new MutationObserver(centerActiveSlotPill).observe(slotNav, {
+        attributes: true,
+        attributeFilter: ['class', 'aria-current'],
+        subtree: true
+      });
+      setTimeout(centerActiveSlotPill, 150);
+    }
+  }
+
   var globalSnowToggle = document.getElementById('globalSnowToggle');
   if(globalSnowToggle){
     globalSnowToggle.hidden = !!document.getElementById('snow-toggle') &&
