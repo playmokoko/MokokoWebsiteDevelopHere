@@ -42,7 +42,6 @@
 
   var DISCORD_URL = "https://discord.gg/2gbfRfr4DE";
   var STORE_URL = "http://store.mokoko.org/";
-  var VOTE_URL = "https://minecraftservers.org/vote/692405";
   var DISCORD_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.077.077 0 0 0-.078-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.028C.533 9.046-.319 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.501-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>';
 
   var stylesheet = document.querySelector('link[rel="stylesheet"][href*="style.css"]');
@@ -60,7 +59,7 @@
     document.documentElement.classList.add('mk-rail-collapsed');
   }
 
-  // ---- Circle & Pill Sidebar UI (Desktop + Mobile Fixed) ----
+  // ---- Circle & Pill Sidebar UI (Smooth 60fps Sliding + Clean Header) ----
   if (!document.getElementById('mk-sidebar-upgrade-css')) {
     var sbStyle = document.createElement('style');
     sbStyle.id = 'mk-sidebar-upgrade-css';
@@ -71,18 +70,19 @@
       + '  --sb-accent-rgb: 242, 184, 87;'
       + '  --sb-live: #7dbf8a;'
       + '  --sb-live-rgb: 125, 191, 138;'
-      + '  --sb-bg: radial-gradient(130% 45% at 0% 0%, rgba(242, 184, 87, 0.14) 0%, transparent 58%),'
-      + '           linear-gradient(180deg, #1b110d 0%, #120b09 100%);'
-      + '  --sb-surface: rgba(45, 31, 24, 0.58);'
+      + '  --sb-bg: linear-gradient(180deg, #1b110d 0%, #120b09 100%);'
+      + '  --sb-surface: rgba(45, 31, 24, 0.62);'
       + '  --sb-surface-hi: rgba(62, 43, 33, 0.88);'
       + '  --sb-text: #e2d2bb;'
       + '  --sb-text-hi: #fff6e8;'
       + '  --sb-muted: #9b8670;'
       + '  background: var(--sb-bg) !important;'
       + '  border-right: 1px solid rgba(var(--sb-accent-rgb), 0.2) !important;'
-      + '  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.52) !important;'
+      + '  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.42) !important;'
       + '  padding-bottom: env(safe-area-inset-bottom, 0px);'
-      + '  transition: width .22s ease, transform .24s cubic-bezier(.22,1,.36,1) !important;'
+      + '  contain: layout style;'
+      + '  backface-visibility: hidden;'
+      + '  -webkit-backface-visibility: hidden;'
       + '}'
       + '[data-theme="frost"] #sidebar {'
       + '  --sb-accent: #7dd3fc;'
@@ -90,9 +90,8 @@
       + '  --sb-accent-rgb: 125, 211, 252;'
       + '  --sb-live: #34d399;'
       + '  --sb-live-rgb: 52, 211, 153;'
-      + '  --sb-bg: radial-gradient(130% 45% at 0% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 58%),'
-      + '           linear-gradient(180deg, #0b1826 0%, #071019 100%);'
-      + '  --sb-surface: rgba(17, 36, 56, 0.6);'
+      + '  --sb-bg: linear-gradient(180deg, #0b1826 0%, #071019 100%);'
+      + '  --sb-surface: rgba(17, 36, 56, 0.64);'
       + '  --sb-surface-hi: rgba(24, 49, 75, 0.88);'
       + '  --sb-text: #cbd5e1;'
       + '  --sb-text-hi: #f8fafc;'
@@ -110,50 +109,46 @@
       + '  --sb-text: #4a3525;'
       + '  --sb-text-hi: #1f140d;'
       + '  --sb-muted: #7a5f49;'
-      + '  box-shadow: 6px 0 24px rgba(60, 40, 20, 0.1) !important;'
+      + '  box-shadow: 4px 0 16px rgba(60, 40, 20, 0.09) !important;'
       + '}'
-      /* Header Lockup */
+      + '#sidebarBackdrop {'
+      + '  backdrop-filter: none !important;'
+      + '  -webkit-backdrop-filter: none !important;'
+      + '  transition: opacity .2s ease !important;'
+      + '  will-change: opacity;'
+      + '}'
+      /* Clean Brand Header (No M Logo, Zero Overlap) */
       + '#sidebar .sidebar-head {'
       + '  padding: 14px 14px 10px !important;'
       + '  border-bottom: none !important;'
       + '  display: flex !important;'
       + '  align-items: center !important;'
       + '  justify-content: space-between !important;'
-      + '  gap: 8px;'
+      + '  gap: 10px;'
       + '}'
       + '#sidebar .mk-brand-lockup {'
+      + '  flex: 1;'
       + '  display: flex;'
       + '  align-items: center;'
-      + '  gap: 10px;'
       + '  text-decoration: none;'
       + '  min-width: 0;'
-      + '}'
-      + '#sidebar .mk-brand-circle {'
-      + '  width: 36px;'
-      + '  height: 36px;'
-      + '  border-radius: 50% !important;'
-      + '  background: linear-gradient(135deg, var(--sb-accent) 0%, var(--sb-accent-2) 100%);'
-      + '  color: #140d0a;'
-      + '  display: grid;'
-      + '  place-items: center;'
-      + '  font-family: "Fraunces", Georgia, serif;'
-      + '  font-weight: 800;'
-      + '  font-size: 17px;'
-      + '  flex-shrink: 0;'
-      + '  box-shadow: 0 4px 14px rgba(var(--sb-accent-rgb), 0.36), inset 0 1px 0 rgba(255,255,255,0.45);'
+      + '  overflow: hidden;'
       + '}'
       + '#sidebar .mk-brand-meta {'
       + '  display: flex;'
       + '  flex-direction: column;'
       + '  min-width: 0;'
+      + '  width: 100%;'
       + '}'
       + '#sidebar .mk-brand-title {'
       + '  font-family: "Fraunces", Georgia, serif;'
-      + '  font-size: 15px;'
+      + '  font-size: 14.5px;'
       + '  font-weight: 800;'
       + '  color: var(--sb-text-hi);'
-      + '  line-height: 1.15;'
+      + '  line-height: 1.2;'
       + '  white-space: nowrap;'
+      + '  overflow: hidden;'
+      + '  text-overflow: ellipsis;'
       + '}'
       + '#sidebar .mk-brand-title span { color: var(--sb-accent); }'
       + '#sidebar .mk-brand-sub {'
@@ -163,6 +158,7 @@
       + '  white-space: nowrap;'
       + '  overflow: hidden;'
       + '  text-overflow: ellipsis;'
+      + '  margin-top: 1px;'
       + '}'
       /* Circular Collapse & Close Buttons */
       + '#sidebar .mk-rail-toggle, #sidebar .sidebar-close {'
@@ -178,15 +174,16 @@
       + '  justify-content: center !important;'
       + '  cursor: pointer;'
       + '  flex-shrink: 0;'
-      + '  transition: background .18s ease, color .18s ease, border-color .18s ease;'
+      + '  transition: background .16s ease, color .16s ease, border-color .16s ease;'
       + '}'
+      + '#sidebar .mk-rail-toggle { display: none; }'
       + '#sidebar .mk-rail-toggle:hover, #sidebar .sidebar-close:hover {'
       + '  background: rgba(var(--sb-accent-rgb), 0.16) !important;'
       + '  border-color: rgba(var(--sb-accent-rgb), 0.5) !important;'
       + '  color: var(--sb-accent) !important;'
       + '}'
-      + '#sidebar .mk-rail-toggle svg, #sidebar .sidebar-close svg { width: 14px; height: 14px; transition: transform .22s ease; }'
-      /* Server IP Pill + Bedrock Port Caption + Quick Action Pills */
+      + '#sidebar .mk-rail-toggle svg, #sidebar .sidebar-close svg { width: 14px; height: 14px; transition: transform .18s ease; }'
+      /* Server IP Pill + Bedrock Port Caption + 2-Pill Quick Dock (Join & Ranks) */
       + '#sidebar .mk-sb-hub {'
       + '  padding: 2px 12px 12px;'
       + '  display: flex;'
@@ -209,8 +206,7 @@
       + '  font-size: 12px;'
       + '  font-weight: 600;'
       + '  cursor: pointer;'
-      + '  box-shadow: inset 0 1px 0 rgba(255, 244, 226, 0.06);'
-      + '  transition: background .18s ease, border-color .18s ease;'
+      + '  transition: background .16s ease, border-color .16s ease;'
       + '}'
       + '#sidebar .mk-ip-pill:hover {'
       + '  background: rgba(var(--sb-accent-rgb), 0.14);'
@@ -248,35 +244,34 @@
       + '  cursor: pointer;'
       + '  padding: 1px 6px;'
       + '  border-radius: 9999px !important;'
-      + '  transition: color .18s ease;'
+      + '  transition: color .16s ease;'
       + '}'
       + '#sidebar .mk-bedrock-note:hover { color: var(--sb-accent); }'
       + '#sidebar .mk-quick-dock {'
       + '  display: grid;'
-      + '  grid-template-columns: repeat(3, 1fr);'
-      + '  gap: 6px;'
+      + '  grid-template-columns: repeat(2, 1fr);'
+      + '  gap: 7px;'
       + '}'
       + '#sidebar .mk-dock-pill {'
       + '  display: flex;'
       + '  align-items: center;'
       + '  justify-content: center;'
-      + '  gap: 5px;'
-      + '  padding: 6px 8px;'
+      + '  gap: 6px;'
+      + '  padding: 7px 10px;'
       + '  border-radius: 9999px !important;'
       + '  background: var(--sb-surface);'
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.18);'
       + '  color: var(--sb-text);'
       + '  text-decoration: none;'
-      + '  font-size: 11.5px;'
+      + '  font-size: 12px;'
       + '  font-weight: 700;'
-      + '  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .15s ease;'
+      + '  transition: background .16s ease, border-color .16s ease, color .16s ease;'
       + '}'
       + '#sidebar .mk-dock-pill svg { width: 13px; height: 13px; color: var(--sb-accent); flex-shrink: 0; }'
       + '#sidebar .mk-dock-pill:hover {'
       + '  background: var(--sb-surface-hi);'
       + '  border-color: rgba(var(--sb-accent-rgb), 0.45);'
       + '  color: var(--sb-text-hi);'
-      + '  transform: translateY(-1px);'
       + '}'
       /* Scrollable Navigation Area */
       + '#sidebar .sidebar-body {'
@@ -329,7 +324,7 @@
       + '  width: 12px;'
       + '  height: 12px;'
       + '  opacity: 0.75;'
-      + '  transition: transform .2s ease;'
+      + '  transition: transform .18s ease;'
       + '}'
       + '#sidebar .navgroup.is-collapsed .navgroup-chev { transform: rotate(-90deg); }'
       + '#sidebar .navgroup.is-collapsed .navgroup-items { display: none; }'
@@ -350,13 +345,12 @@
       + '  font-size: 13.5px;'
       + '  font-weight: 600;'
       + '  border: 1px solid transparent;'
-      + '  transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease !important;'
+      + '  transition: background .16s ease, color .16s ease, border-color .16s ease !important;'
       + '}'
       + '#sidebar .navlink:hover {'
       + '  background: rgba(var(--sb-accent-rgb), 0.1) !important;'
       + '  border-color: rgba(var(--sb-accent-rgb), 0.24) !important;'
       + '  color: var(--sb-text-hi) !important;'
-      + '  transform: translateX(3px);'
       + '}'
       + '#sidebar .mk-nav-ico {'
       + '  width: 30px !important;'
@@ -368,7 +362,7 @@
       + '  border: 1px solid rgba(var(--sb-accent-rgb), 0.18) !important;'
       + '  color: var(--sb-muted) !important;'
       + '  flex-shrink: 0;'
-      + '  transition: background .18s ease, color .18s ease, border-color .18s ease;'
+      + '  transition: background .16s ease, color .16s ease, border-color .16s ease;'
       + '}'
       + '#sidebar .mk-nav-ico svg {'
       + '  width: 14px !important;'
@@ -451,11 +445,10 @@
       + '  border-radius: 9999px !important;'
       + '  padding: 8px 12px !important;'
       + '  font-size: 12.5px !important;'
-      + '  transition: transform .18s ease, box-shadow .18s ease !important;'
+      + '  transition: background .16s ease, box-shadow .16s ease !important;'
       + '}'
       + '#sidebar .sidebar-discord-link:hover {'
-      + '  transform: translateY(-1px);'
-      + '  box-shadow: 0 6px 16px rgba(88, 101, 242, 0.34);'
+      + '  box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);'
       + '}'
       + '#sidebar .mk-store-link {'
       + '  display: inline-flex;'
@@ -470,30 +463,41 @@
       + '  font-weight: 700;'
       + '  text-decoration: none;'
       + '  white-space: nowrap;'
-      + '  transition: background .18s ease, transform .18s ease;'
+      + '  transition: background .16s ease;'
       + '}'
       + '#sidebar .mk-store-link:hover {'
       + '  background: rgba(var(--sb-accent-rgb), 0.26);'
-      + '  transform: translateY(-1px);'
       + '}'
-      /* Mobile Drawer Styling (Smooth Page Scroll Preserved) */
+      /* Mobile Drawer Styling (Smooth 60fps GPU Slide) */
       + '@media (max-width: 960px) {'
       + '  #sidebar .mk-rail-toggle { display: none !important; }'
       + '  #sidebar .sidebar-close { display: inline-flex !important; }'
       + '  #sidebar {'
-      + '    width: min(85vw, 316px) !important;'
-      + '    max-width: 316px !important;'
-      + '    border-radius: 0 26px 26px 0 !important;'
+      + '    width: min(85vw, 312px) !important;'
+      + '    max-width: 312px !important;'
+      + '    border-radius: 0 24px 24px 0 !important;'
+      + '    will-change: transform;'
+      + '    transition: transform .24s cubic-bezier(.22, 1, .36, 1) !important;'
       + '  }'
       + '  #sidebar .sidebar-head { padding: 16px 14px 12px !important; }'
       + '  #sidebar .navlink { min-height: 44px; }'
       + '  #sidebar .navgroup-toggle { min-height: 36px; }'
       + '  #sidebar .mk-ip-pill { min-height: 40px; }'
       + '}'
-      /* Desktop Styling & Circular Icon-Rail Mode */
+      /* Desktop Styling & Smooth Circular Icon-Rail Mode */
       + '@media (min-width: 961px) {'
       + '  #sidebar .sidebar-close { display: none !important; }'
       + '  #sidebar .mk-rail-toggle { display: inline-flex !important; }'
+      + '  #sidebar {'
+      + '    will-change: width;'
+      + '    transition: width .2s cubic-bezier(.22, 1, .36, 1), min-width .2s cubic-bezier(.22, 1, .36, 1) !important;'
+      + '  }'
+      + '  .shell {'
+      + '    transition: grid-template-columns .2s cubic-bezier(.22, 1, .36, 1);'
+      + '  }'
+      + '  html.mk-rail-animating #sidebar * {'
+      + '    transition: none !important;'
+      + '  }'
       + '  html.mk-rail-collapsed .shell {'
       + '    --sidebar-w: 68px;'
       + '    grid-template-columns: 68px minmax(0, 1fr) !important;'
@@ -520,7 +524,6 @@
       + '  html.mk-rail-collapsed #sidebar .sidebar-body { padding: 6px 8px 12px !important; gap: 4px; }'
       + '  html.mk-rail-collapsed #sidebar .navgroup.is-collapsed .navgroup-items { display: flex !important; }'
       + '  html.mk-rail-collapsed #sidebar .navlink { justify-content: center; padding: 4px !important; }'
-      + '  html.mk-rail-collapsed #sidebar .navlink:hover { transform: none; }'
       + '  html.mk-rail-collapsed #sidebar .mk-nav-ico { width: 36px !important; height: 36px !important; }'
       + '  html.mk-rail-collapsed #sidebar .navlink:hover::after {'
       + '    content: attr(data-tooltip);'
@@ -536,7 +539,7 @@
       + '    font-size: 12px;'
       + '    font-weight: 700;'
       + '    white-space: nowrap;'
-      + '    box-shadow: 0 8px 20px rgba(0,0,0,0.48);'
+      + '    box-shadow: 0 6px 16px rgba(0,0,0,0.45);'
       + '    z-index: 1000;'
       + '    pointer-events: none;'
       + '  }'
@@ -600,7 +603,6 @@
       + '  <div class="mk-quick-dock">'
       + '    <a class="mk-dock-pill" href="' + ROOT + 'getting-started/joining">' + icon('<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>') + '<span>Join</span></a>'
       + '    <a class="mk-dock-pill" href="' + ROOT + 'community/ranks">' + icon('<path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/>') + '<span>Ranks</span></a>'
-      + '    <a class="mk-dock-pill" href="' + VOTE_URL + '" target="_blank" rel="noopener">' + icon('<path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/>') + '<span>Vote</span></a>'
       + '  </div>'
       + '</div>';
   }
@@ -651,7 +653,6 @@
     + '<nav class="sidebar" id="sidebar" aria-label="Wiki navigation">'
     + '  <div class="sidebar-head">'
     + '    <a class="mk-brand-lockup" href="' + ROOT + '">'
-    + '      <span class="mk-brand-circle">M</span>'
     + '      <span class="mk-brand-meta">'
     + '        <span class="mk-brand-title"><span>Mokoko!</span> Community</span>'
     + '        <span class="mk-brand-sub">Chill survival · Server Wiki</span>'
@@ -721,12 +722,20 @@
     }).observe(sbPlayers, { childList: true, characterData: true, subtree: true });
   }
 
-  // ---- Desktop Circular Icon-Rail Collapse Toggle ----
+  // ---- Desktop Smooth Circular Icon-Rail Collapse Toggle ----
   var railToggle = document.getElementById('mkRailToggle');
+  var railAnimTimer = null;
   if (railToggle) {
     railToggle.addEventListener('click', function(){
-      var collapsed = !document.documentElement.classList.contains('mk-rail-collapsed');
-      document.documentElement.classList.toggle('mk-rail-collapsed', collapsed);
+      var rootEl = document.documentElement;
+      rootEl.classList.add('mk-rail-animating');
+      clearTimeout(railAnimTimer);
+      railAnimTimer = setTimeout(function(){
+        rootEl.classList.remove('mk-rail-animating');
+      }, 220);
+
+      var collapsed = !rootEl.classList.contains('mk-rail-collapsed');
+      rootEl.classList.toggle('mk-rail-collapsed', collapsed);
       railToggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
       railToggle.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
       try { window.localStorage.setItem('mokoko-sidebar-rail', collapsed ? '1' : '0'); } catch (e) {}
@@ -748,7 +757,7 @@
     });
   });
 
-  // ---- Mobile Swipe-to-Close & Auto-Center Active Page (Never Locks Page Scroll) ----
+  // ---- Mobile Swipe-to-Close & Auto-Center Active Page ----
   var sidebarEl = document.getElementById('sidebar');
   var sidebarBody = document.getElementById('mkSidebarBody');
 
