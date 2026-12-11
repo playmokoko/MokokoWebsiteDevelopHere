@@ -81,13 +81,14 @@
       display: none;
     }
 
+    /* Viewport-wide Snowfall Canvas (above cards, beneath topbar/sidebar/toast) */
     #snow-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      max-width: 100vw;
-      pointer-events: none;
-      z-index: 1;
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      pointer-events: none !important;
+      z-index: 12 !important;
     }
 
     .mk-no-scrollbar {
@@ -263,7 +264,6 @@
       50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .58)) drop-shadow(0 0 36px rgba(224, 99, 107, .34)); }
     }
 
-    /* Animated Heraldic Crest & Candlelight */
     .mk-crest-glow {
       animation: mkCrestPulse 3.6s ease-in-out infinite alternate;
     }
@@ -289,11 +289,89 @@
 
     /* Zero Tolerance Crimson Callout */
     .mk-crimson-callout {
+      position: relative;
+      z-index: 2;
       background: linear-gradient(165deg, rgba(224, 99, 107, .16), rgba(34, 24, 19, .94));
       border: 1px solid rgba(224, 99, 107, .48);
       outline: 1px dashed rgba(224, 99, 107, .28);
       outline-offset: -6px;
       box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 210, 210, .08);
+    }
+
+    /* Self-Contained Overworld vs. Resource World Tab Buttons */
+    #world-compare-tabs {
+      position: relative;
+      z-index: 3;
+    }
+    #world-compare-tabs .mk-wtab {
+      width: 100%;
+      min-height: 38px;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px;
+      padding: 8px 10px !important;
+      border-radius: 12px !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+      border: 1px solid rgba(242, 184, 87, 0.22) !important;
+      background: rgba(29, 19, 16, 0.92) !important;
+      color: #e2d2bb !important;
+      cursor: pointer !important;
+      pointer-events: auto !important;
+      user-select: none;
+      transition: background .18s ease, border-color .18s ease, color .18s ease !important;
+    }
+    #world-compare-tabs .mk-wtab:hover {
+      border-color: rgba(242, 184, 87, 0.48) !important;
+      color: #fff4e2 !important;
+    }
+    #world-compare-tabs .mk-wtab.is-active-overworld {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border-color: #f2b857 !important;
+      color: #f2b857 !important;
+    }
+    #world-compare-tabs .mk-wtab.is-active-resource {
+      background: rgba(125, 191, 138, 0.22) !important;
+      border-color: #7dbf8a !important;
+      color: #7dbf8a !important;
+    }
+
+    [data-theme="frost"] #world-compare-tabs .mk-wtab {
+      background: rgba(11, 26, 42, 0.92) !important;
+      border-color: rgba(125, 211, 252, 0.24) !important;
+      color: #cbd5e1 !important;
+    }
+    [data-theme="frost"] #world-compare-tabs .mk-wtab:hover {
+      border-color: rgba(125, 211, 252, 0.55) !important;
+      color: #f8fafc !important;
+    }
+    [data-theme="frost"] #world-compare-tabs .mk-wtab.is-active-overworld {
+      background: rgba(56, 189, 248, 0.22) !important;
+      border-color: #38bdf8 !important;
+      color: #7dd3fc !important;
+    }
+    [data-theme="frost"] #world-compare-tabs .mk-wtab.is-active-resource {
+      background: rgba(52, 211, 153, 0.22) !important;
+      border-color: #34d399 !important;
+      color: #34d399 !important;
+    }
+
+    [data-theme="light"] #world-compare-tabs .mk-wtab {
+      background: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] #world-compare-tabs .mk-wtab.is-active-overworld {
+      background: rgba(212, 148, 36, 0.2) !important;
+      border-color: #b56c12 !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] #world-compare-tabs .mk-wtab.is-active-resource {
+      background: rgba(43, 106, 61, 0.16) !important;
+      border-color: #2b6a3d !important;
+      color: #2b6a3d !important;
     }
 
     #rule-search::-webkit-search-cancel-button {
@@ -406,9 +484,7 @@
       background: rgba(251, 245, 235, 0.92);
       border-color: rgba(166, 114, 28, 0.28);
     }
-    [data-theme="light"] .mk-rules .nav-link {
-      color: #4a3525;
-    }
+    [data-theme="light"] .mk-rules .nav-link { color: #4a3525; }
     [data-theme="light"] .mk-rules .nav-link:hover {
       background: rgba(166, 114, 28, 0.08);
       color: #1f140d;
@@ -437,16 +513,10 @@
       border-color: rgba(166, 114, 28, 0.42);
       box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
     }
-    [data-theme="light"] .mk-rules .text-white {
-      color: #23160f !important;
-    }
+    [data-theme="light"] .mk-rules .text-white { color: #23160f !important; }
     [data-theme="light"] .mk-rules .text-slate-200,
-    [data-theme="light"] .mk-rules .text-slate-300 {
-      color: #4a3525 !important;
-    }
-    [data-theme="light"] .mk-rules .text-slate-400 {
-      color: #6e5440 !important;
-    }
+    [data-theme="light"] .mk-rules .text-slate-300 { color: #4a3525 !important; }
+    [data-theme="light"] .mk-rules .text-slate-400 { color: #6e5440 !important; }
     [data-theme="light"] .mk-rules .bg-night-950,
     [data-theme="light"] .mk-rules .bg-night-950\/70,
     [data-theme="light"] .mk-rules .bg-night-950\/75,
@@ -483,10 +553,7 @@
       }
       [data-theme="frost"] .mk-jumpbar { background: rgba(10, 23, 36, 0.98); }
       [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.98); }
-      .mk-title-glow {
-        filter: none;
-        animation: none;
-      }
+      .mk-title-glow { filter: none; animation: none; }
       .mk-rules-hero {
         box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 236, 200, .10);
       }
@@ -496,51 +563,25 @@
       .mk-rules .mk-glass-card {
         box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07);
       }
-      .mk-rules .mk-glass-hover {
-        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
-      }
-      .mk-rules .mk-glass-hover:hover {
-        transform: none;
-      }
-      .mk-brass-plaque {
-        box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55);
-      }
-      .mk-sheen-card::before {
-        display: none !important;
-      }
-      .mk-crest-glow {
-        animation: none;
-      }
-      .mk-rules .nav-link.active {
-        box-shadow: none !important;
-      }
-      .mk-rules .nav-link.active::after {
-        box-shadow: none;
-      }
+      .mk-rules .mk-glass-hover:hover { transform: none; }
+      .mk-brass-plaque { box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55); }
+      .mk-sheen-card::before { display: none !important; }
+      .mk-crest-glow { animation: none; }
+      .mk-rules .nav-link.active { box-shadow: none !important; }
+      .mk-rules .nav-link.active::after { box-shadow: none; }
       .mk-rules .nav-link,
       #srch,
       #snow-toggle,
       #pledge-btn,
-      #world-compare-tabs button,
       #rule-cats button {
         min-height: 40px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
       }
-      #world-compare-tabs button {
-        width: 100%;
-      }
     }
 
     @media (pointer: coarse) { .kb-hint { display: none !important; } }
-    @media (prefers-reduced-data: reduce) {
-      #snow-canvas { display: none; }
-      .mk-title-glow,
-      .mk-crest-glow {
-        animation: none !important;
-      }
-    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       .mk-sheen-card::before { display: none !important; }
@@ -563,9 +604,6 @@
           📜 Be respectful, play fair, and do not harvest terrain in the main Overworld (use the Resource World instead). Enable JavaScript for the interactive rule search and world guide.
         </p>
       </noscript>
-
-      <!-- Depth-Layered Snowfall Canvas -->
-      <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
       <!-- Centered Floating Glass Toast -->
       <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
@@ -662,22 +700,16 @@
             <div class="lg:col-span-5 flex flex-col items-center justify-center">
               <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-gold/25 p-4 text-center shadow-2xl">
                 <svg viewBox="0 0 180 156" class="w-full h-40 mx-auto" aria-hidden="true">
-                  <!-- Warm Aura -->
                   <circle class="mk-crest-glow" cx="90" cy="78" r="58" fill="#f2b857" opacity=".14"/>
-                  <!-- Shield Outer Frame -->
                   <path d="M90 16 L142 34 V78 C142 112 118 134 90 144 C62 134 38 112 38 78 V34 Z" fill="#261a15" stroke="#f2b857" stroke-width="3" stroke-linejoin="round"/>
-                  <!-- Shield Inner Stitched Trim -->
                   <path d="M90 23 L135 39 V78 C135 107 114 127 90 136 C66 127 45 107 45 78 V39 Z" fill="none" stroke="#f2b857" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>
-                  <!-- Quartered Heraldic Panels -->
                   <path d="M90 25 L133 40 V76 H90 Z" fill="#7dbf8a" opacity=".2"/>
                   <path d="M90 25 L47 40 V76 H90 Z" fill="#a5c9d9" opacity=".18"/>
                   <path d="M47 76 H90 V134 C67 125 47 106 47 76 Z" fill="#f2b857" opacity=".16"/>
                   <path d="M90 76 H133 C133 106 113 125 90 134 Z" fill="#e0636b" opacity=".2"/>
-                  <!-- Center Golden Heart / Pine Emblem -->
                   <circle cx="90" cy="76" r="20" fill="#140d0a" stroke="#f2b857" stroke-width="2"/>
                   <path d="M90 65 L96 75 H92 L98 85 H82 L88 75 H84 Z" fill="#7dbf8a"/>
                   <rect x="88.5" y="85" width="3" height="4" fill="#8a5a36"/>
-                  <!-- Crown Star -->
                   <polygon points="90,6 92.5,11 98,11.8 94,15.5 95,21 90,18.3 85,21 86,15.5 82,11.8 87.5,11" fill="#f2b857"/>
                 </svg>
 
@@ -729,10 +761,24 @@
             <div class="lg:w-[340px] shrink-0 rounded-2xl bg-night-950/85 border border-gold/25 p-4">
               <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2.5">Where Should I Gather Blocks?</div>
               <div class="grid grid-cols-2 gap-1.5 mb-3" id="world-compare-tabs" role="group" aria-label="World comparison">
-                <button type="button" data-wtab="overworld" aria-pressed="true" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-gold/20 border-gold text-gold">🏡 Overworld</button>
-                <button type="button" data-wtab="resource" aria-pressed="false" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-night-900 border-gold/20 text-slate-300 hover:border-pine/45 hover:text-white">⛏️ Resource World</button>
+                <button type="button" data-wtab="overworld" aria-pressed="true" onclick="window.mkSelectWorldTab && window.mkSelectWorldTab('overworld')" class="mk-wtab is-active-overworld">🏡 Overworld</button>
+                <button type="button" data-wtab="resource" aria-pressed="false" onclick="window.mkSelectWorldTab && window.mkSelectWorldTab('resource')" class="mk-wtab">⛏️ Resource World</button>
               </div>
-              <div id="world-compare-body"></div>
+              <div id="world-compare-body">
+                <div class="space-y-2 text-xs">
+                  <div class="rounded-xl bg-pine/10 border border-pine/30 p-2.5 space-y-1">
+                    <div class="font-mono font-bold text-pine uppercase text-[10px]">✅ Allowed</div>
+                    <div class="text-slate-200 leading-snug">• Building cozy homes, bases, and towns</div>
+                    <div class="text-slate-200 leading-snug">• Living, farming, and exploring</div>
+                    <div class="text-slate-200 leading-snug">• Protecting your builds with Land Claims</div>
+                  </div>
+                  <div class="rounded-xl bg-crimson/10 border border-crimson/30 p-2.5 space-y-1">
+                    <div class="font-mono font-bold text-crimson uppercase text-[10px]">❌ Not Allowed</div>
+                    <div class="text-slate-200 leading-snug">• Mass mining or digging massive holes</div>
+                    <div class="text-slate-200 leading-snug">• Stripping forests or harvesting terrain for blocks</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -884,6 +930,7 @@
 </div>
 
 <div id="backdropSlot"></div>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
 
 <script>
 (() => {
@@ -981,8 +1028,9 @@
   let toastTimer = null;
   function showToast(msg) {
     const t = $("toast");
-    if (!t) return;
-    $("toast-message").textContent = msg;
+    const m = $("toast-message");
+    if (!t || !m) return;
+    m.textContent = msg;
     t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
@@ -990,9 +1038,9 @@
     }, 2600);
   }
 
-  if (matchMedia("(hover: hover)").matches) {
+  if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
     document.addEventListener("mousemove", e => {
-      const card = e.target.closest(".mk-sheen-card");
+      const card = e.target.closest && e.target.closest(".mk-sheen-card");
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", (e.clientX - r.left) + "px");
@@ -1016,12 +1064,12 @@
   }
   if (pledgeBtn) {
     updatePledgeBtn();
-    pledgeBtn.onclick = () => {
+    pledgeBtn.addEventListener("click", () => {
       pledged = !pledged;
       try { localStorage.setItem("mk-rules-pledged", pledged ? "1" : "0"); } catch (e) {}
       updatePledgeBtn();
       showToast(pledged ? "🛡️ Thank you for keeping Mokoko cozy & fair!" : "Pledge reset");
-    };
+    });
   }
 
   // =========================================================================
@@ -1059,16 +1107,16 @@
     if (!tabsWrap || !bodyEl) return;
 
     tabsWrap.querySelectorAll("button[data-wtab]").forEach(btn => {
+      const isOverworld = btn.dataset.wtab === "overworld";
       const active = btn.dataset.wtab === curWorldTab;
       btn.setAttribute("aria-pressed", String(active));
-      btn.className = active
-        ? (curWorldTab === "overworld"
-            ? "px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-gold/20 border-gold text-gold"
-            : "px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-pine/20 border-pine text-pine")
-        : "px-2.5 py-2 rounded-xl text-xs font-bold border transition-colors bg-night-900 border-gold/20 text-slate-300 hover:border-pine/45 hover:text-white";
+      btn.classList.remove("is-active-overworld", "is-active-resource");
+      if (active) {
+        btn.classList.add(isOverworld ? "is-active-overworld" : "is-active-resource");
+      }
     });
 
-    const data = WORLD_GUIDE[curWorldTab];
+    const data = WORLD_GUIDE[curWorldTab] || WORLD_GUIDE.overworld;
     bodyEl.innerHTML = `
       <div class="space-y-2 text-xs">
         <div class="rounded-xl bg-pine/10 border border-pine/30 p-2.5 space-y-1">
@@ -1083,15 +1131,18 @@
     `;
   }
 
-  const worldTabs = $("world-compare-tabs");
-  if (worldTabs) {
-    worldTabs.addEventListener("click", e => {
-      const btn = e.target.closest("button[data-wtab]");
-      if (!btn) return;
-      curWorldTab = btn.dataset.wtab;
-      renderWorldCompare();
-    });
-  }
+  window.mkSelectWorldTab = function(tabName) {
+    if (!WORLD_GUIDE[tabName]) return;
+    curWorldTab = tabName;
+    renderWorldCompare();
+  };
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest && e.target.closest("#world-compare-tabs button[data-wtab]");
+    if (!btn) return;
+    e.preventDefault();
+    window.mkSelectWorldTab(btn.dataset.wtab);
+  });
 
   // =========================================================================
   // 4. SEARCHABLE RULEBOOK RENDERER
@@ -1182,43 +1233,36 @@
     });
   }
 
-  // Render interactive sections immediately so they never wait for slow external assets
+  // Render interactive sections right away
   renderWorldCompare();
   renderRules();
 
   // =========================================================================
-  // 5. SNOWFALL, KEYBOARD SHORTCUTS & ACCURATE SCROLL-SPY
+  // 5. SNOWFALL ENGINE (WORKS AFTER shell.js MOVES #snow-toggle)
   // =========================================================================
-  const isTouch = matchMedia("(hover: none)").matches;
+  const isTouch = window.matchMedia && window.matchMedia("(hover: none)").matches;
   const snowCanvas = $("snow-canvas");
   const snowCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
   let flakes = [];
   let snowAnimId = null;
   let snowEnabled = true;
-  let lastSnowW = 0;
-  let maxSnowH = 0;
   let snowResizeTimer = null;
 
-  function resizeSnow(force) {
+  function resizeSnow() {
     if (!snowCanvas) return;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    if (h > maxSnowH) {
-      maxSnowH = h;
-      snowCanvas.height = maxSnowH;
-    }
-    if (!force && w === lastSnowW) return;
-    lastSnowW = w;
     snowCanvas.width = w;
-    const maxCount = isTouch ? 18 : 48;
-    const count = Math.min(maxCount, Math.floor(w / 28));
+    snowCanvas.height = h;
+    const maxCount = isTouch ? 24 : 52;
+    const count = Math.max(14, Math.min(maxCount, Math.floor(w / 24)));
     flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * snowCanvas.width,
-      y: Math.random() * snowCanvas.height,
-      r: Math.random() * 2.2 + 1,
-      speedY: Math.random() * 0.35 + 0.12,
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.2 + 1.1,
+      speedY: Math.random() * 0.45 + 0.22,
       drift: Math.random() * 0.4 - 0.2,
-      opacity: Math.random() * 0.45 + 0.15
+      opacity: Math.random() * 0.48 + 0.22
     }));
   }
 
@@ -1228,32 +1272,44 @@
       return;
     }
     snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    const isFrost = document.documentElement.dataset.theme === "frost";
+    const theme = document.documentElement.dataset.theme;
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       snowCtx.beginPath();
       snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      snowCtx.fillStyle = isFrost
-        ? `rgba(224, 242, 254, ${f.opacity})`
-        : `rgba(255, 244, 226, ${f.opacity})`;
+      if (theme === "frost") {
+        snowCtx.fillStyle = `rgba(224, 242, 254, ${f.opacity})`;
+      } else if (theme === "light") {
+        snowCtx.fillStyle = `rgba(181, 108, 18, ${f.opacity * 0.65})`;
+      } else {
+        snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      }
       snowCtx.fill();
       f.y += f.speedY;
-      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
-      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
-      if (f.x > snowCanvas.width) f.x = 0;
-      if (f.x < 0) f.x = snowCanvas.width;
+      f.x += f.drift + Math.sin(f.y * 0.012) * 0.22;
+      if (f.y > snowCanvas.height + 6) {
+        f.y = -6;
+        f.x = Math.random() * snowCanvas.width;
+      }
+      if (f.x > snowCanvas.width + 6) f.x = -4;
+      if (f.x < -6) f.x = snowCanvas.width + 4;
     }
     snowAnimId = requestAnimationFrame(animateSnow);
   }
 
-  function setSnow(on) {
-    snowEnabled = on;
+  function syncSnowButtons() {
     const stBtn = $("snow-toggle");
-    if (stBtn) stBtn.setAttribute("aria-pressed", String(on));
-    if ($("snow-toggle-label")) $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (stBtn) stBtn.setAttribute("aria-pressed", String(snowEnabled));
+    const lbl = $("snow-toggle-label");
+    if (lbl) lbl.textContent = snowEnabled ? "Snow: On" : "Snow: Off";
+  }
+
+  function setSnow(on) {
+    snowEnabled = Boolean(on);
+    syncSnowButtons();
     if (!snowCanvas || !snowCtx) return;
-    if (on) {
-      if (!flakes.length) resizeSnow(true);
+    if (snowEnabled) {
+      if (!flakes.length || snowCanvas.width !== window.innerWidth) resizeSnow();
       snowCanvas.style.display = "block";
       cancelAnimationFrame(snowAnimId);
       snowAnimId = null;
@@ -1265,12 +1321,22 @@
       snowCanvas.style.display = "none";
     }
   }
-  if ($("snow-toggle")) $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+
+  // Delegated click listener so #snow-toggle works even after shell.js relocates it
+  document.addEventListener("click", e => {
+    const btn = e.target.closest && e.target.closest("#snow-toggle");
+    if (!btn) return;
+    e.preventDefault();
+    setSnow(!snowEnabled);
+  });
 
   window.addEventListener("resize", () => {
     clearTimeout(snowResizeTimer);
-    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+    snowResizeTimer = setTimeout(() => {
+      if (snowEnabled) resizeSnow();
+    }, 150);
   }, { passive: true });
+
   document.addEventListener("visibilitychange", () => {
     if (!snowEnabled) return;
     if (document.hidden) {
@@ -1281,21 +1347,101 @@
     }
   });
 
+  // =========================================================================
+  // 6. SECTION NAVIGATION, SCROLL-SPY, KEYBOARD SHORTCUTS & BACK-TO-TOP
+  // =========================================================================
+  let spyLocked = false;
+  let spyLockTimer = null;
+  let activeHref = null;
+
+  function getTopbarOffset() {
+    const bar = document.querySelector("header.topbar");
+    const rect = bar ? bar.getBoundingClientRect() : null;
+    return (rect && rect.height ? rect.bottom : 68) + 18;
+  }
+
+  function setActiveNavLink(href) {
+    if (href === activeHref) return;
+    activeHref = href;
+    const navContainer = $("desktop-nav");
+    const links = document.querySelectorAll("#desktop-nav a[href^='#']");
+    links.forEach(link => {
+      const isMatch = link.getAttribute("href") === href;
+      link.classList.toggle("active", isMatch);
+      if (isMatch) {
+        link.setAttribute("aria-current", "location");
+        if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+          const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+          navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function syncNavByScroll() {
+    if (spyLocked) return;
+    const links = Array.from(document.querySelectorAll("#desktop-nav a[href^='#']"));
+    const pairs = links
+      .map(link => {
+        const id = (link.dataset.section || link.getAttribute("href").slice(1));
+        return { link, href: "#" + id, target: $(id) };
+      })
+      .filter(p => p.target);
+    if (!pairs.length) return;
+
+    const triggerLine = getTopbarOffset() + 28;
+    let chosen = pairs[0].href;
+    for (let i = 0; i < pairs.length; i++) {
+      if (pairs[i].target.getBoundingClientRect().top <= triggerLine) {
+        chosen = pairs[i].href;
+      }
+    }
+    if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24)) {
+      chosen = pairs[pairs.length - 1].href;
+    }
+    setActiveNavLink(chosen);
+  }
+
+  function scrollToSectionById(sectionId) {
+    const target = $(sectionId);
+    if (!target) return;
+    const topY = target.getBoundingClientRect().top + window.pageYOffset - getTopbarOffset();
+    setActiveNavLink("#" + sectionId);
+    spyLocked = true;
+    clearTimeout(spyLockTimer);
+    spyLockTimer = setTimeout(() => {
+      spyLocked = false;
+      syncNavByScroll();
+    }, 800);
+    window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+    try { history.replaceState(null, "", "#" + sectionId); } catch (err) {}
+  }
+
+  // Delegated click handler so section pills scroll accurately even after shell.js docks them
+  document.addEventListener("click", e => {
+    const link = e.target.closest && e.target.closest("#desktop-nav a[href^='#']");
+    if (!link) return;
+    const id = link.dataset.section || link.getAttribute("href").slice(1);
+    if (!id || !$(id)) return;
+    e.preventDefault();
+    scrollToSectionById(id);
+  });
+
   if ($("srch")) {
-    $("srch").onclick = () => {
-      const dir = $("rules-directory");
-      if (dir) dir.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => { if ($("rule-search")) $("rule-search").focus({ preventScroll: true }); }, 260);
-    };
+    $("srch").addEventListener("click", () => {
+      scrollToSectionById("rules-directory");
+      setTimeout(() => { if ($("rule-search")) $("rule-search").focus({ preventScroll: true }); }, 280);
+    });
   }
 
   document.addEventListener("keydown", e => {
-    const tag = document.activeElement?.tagName;
+    const tag = document.activeElement && document.activeElement.tagName;
     if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
       e.preventDefault();
-      const dir = $("rules-directory");
-      if (dir) dir.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => { if ($("rule-search")) $("rule-search").focus({ preventScroll: true }); }, 220);
+      scrollToSectionById("rules-directory");
+      setTimeout(() => { if ($("rule-search")) $("rule-search").focus({ preventScroll: true }); }, 240);
     }
     if (e.key === "Escape" && document.activeElement === $("rule-search")) {
       $("rule-search").value = "";
@@ -1304,7 +1450,6 @@
     }
   });
 
-  // Back to Top
   const btt = $("btt");
   let bttShown = false;
   if (btt) {
@@ -1316,93 +1461,40 @@
       btt.classList.toggle("translate-y-6", !show);
       btt.classList.toggle("pointer-events-none", !show);
     }, { passive: true });
-    btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
-  // Topbar-Synced Jump Bar Scroll-Spy
-  function initScrollSpy() {
-    const navContainer = $("desktop-nav");
-    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
-    const pairs = desktopLinks
-      .map(link => ({ link, target: $(link.dataset.section) }))
-      .filter(p => p.target);
-    if (!pairs.length) return;
+  window.addEventListener("scroll", syncNavByScroll, { passive: true });
+  window.addEventListener("resize", syncNavByScroll, { passive: true });
 
-    let activeHref = null;
-    let spyLocked = false;
-    let lockTimer = null;
+  // Boot right after shell.js (defer) completes on DOMContentLoaded
+  function bootRulesPage() {
+    if (snowCanvas && snowCanvas.parentElement !== document.body) {
+      document.body.appendChild(snowCanvas);
+    }
+    renderWorldCompare();
+    renderRules();
+    syncNavByScroll();
 
-    const setActiveHref = href => {
-      if (href === activeHref) return;
-      activeHref = href;
-      pairs.forEach(({ link }) => {
-        const isMatch = link.getAttribute("href") === href;
-        link.classList.toggle("active", isMatch);
-        if (isMatch) {
-          link.setAttribute("aria-current", "location");
-          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
-            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
-            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-          }
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    };
-
-    const syncByScroll = () => {
-      if (spyLocked) return;
-      const bar = document.querySelector(".topbar");
-      const offset = (bar ? bar.getBoundingClientRect().bottom : 72) + 32;
-      let chosen = pairs[0].link.getAttribute("href");
-      for (let i = 0; i < pairs.length; i++) {
-        if (pairs[i].target.getBoundingClientRect().top <= offset) {
-          chosen = pairs[i].link.getAttribute("href");
-        }
-      }
-      if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24)) {
-        chosen = pairs[pairs.length - 1].link.getAttribute("href");
-      }
-      setActiveHref(chosen);
-    };
-
-    pairs.forEach(({ link }) => {
-      link.addEventListener("click", () => {
-        const targetHref = link.getAttribute("href");
-        setActiveHref(targetHref);
-        spyLocked = true;
-        clearTimeout(lockTimer);
-        lockTimer = setTimeout(() => {
-          spyLocked = false;
-          syncByScroll();
-        }, 850);
-      });
-    });
-
-    window.addEventListener("scroll", syncByScroll, { passive: true });
-    window.addEventListener("resize", syncByScroll, { passive: true });
-    syncByScroll();
-  }
-
-  function initRulesPage() {
-    initScrollSpy();
-    resizeSnow(true);
-
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
-    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
-
-    if (reducedMotion || reducedData || lowEndTouch) {
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
       setSnow(false);
     } else {
-      animateSnow();
+      resizeSnow();
+      setSnow(true);
+    }
+
+    // If opened with a hash (e.g. rules.html#overworld-shield), align below topbar
+    if (window.location.hash && window.location.hash.length > 1) {
+      const hashId = window.location.hash.slice(1);
+      if ($(hashId)) setTimeout(() => scrollToSectionById(hashId), 60);
     }
   }
 
-  if (document.readyState === "complete") {
-    initRulesPage();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootRulesPage);
   } else {
-    window.addEventListener("load", initRulesPage);
+    bootRulesPage();
   }
 })();
 </script>
